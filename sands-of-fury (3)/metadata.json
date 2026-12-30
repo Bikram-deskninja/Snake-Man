@@ -1,0 +1,6 @@
+{
+  "name": "Cobra-Man",
+  "description": "Cobra-Man: Venom Strike — fast-paced 2D side-scrolling serpent martial arts arcade fighter with wall acrobatics, auto-combos, boss fights, and upgrades.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
