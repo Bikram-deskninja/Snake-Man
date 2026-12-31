@@ -12,8 +12,8 @@ import com.unity3d.ads.UnityAdsShowOptions
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Live production Unity Ads rewarded-ad manager for Cobra-Man.
- * Test mode is strictly disabled (USE_TEST_MODE = false).
+ * Unity Ads rewarded-ad manager for Cobra-Man: Venom Strike.
+ * Set USE_TEST_MODE = false when releasing live production ads.
  */
 class UnityRewardedAdManager(
   private val activity: ComponentActivity
@@ -21,7 +21,7 @@ class UnityRewardedAdManager(
   companion object {
     const val UNITY_GAME_ID = "800571830"
     const val REWARDED_PLACEMENT_ID = "Rewarded_Android"
-    const val USE_TEST_MODE = false
+    const val USE_TEST_MODE = true
 
     private const val TAG = "UnityAdsManager"
     private const val INIT_RETRY_DELAY_MS = 15_000L
@@ -115,8 +115,13 @@ class UnityRewardedAdManager(
             isLoading = false
             isAdLoaded = false
             Log.w(TAG, "Rewarded ad failed to load ($placementId): $error - $message")
-            mainHandler.removeCallbacks(retryLoadRunnable)
-            mainHandler.postDelayed(retryLoadRunnable, LOAD_RETRY_DELAY_MS)
+            val isPlacementMissing = error == UnityAds.UnityAdsLoadError.INVALID_ARGUMENT ||
+              message.contains("PLACEMENT_NOT_FOUND", ignoreCase = true) ||
+              message.contains("Placement not found", ignoreCase = true)
+            if (!isPlacementMissing) {
+              mainHandler.removeCallbacks(retryLoadRunnable)
+              mainHandler.postDelayed(retryLoadRunnable, LOAD_RETRY_DELAY_MS)
+            }
           }
         }
       )
