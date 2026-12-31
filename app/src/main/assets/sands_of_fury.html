@@ -3911,9 +3911,10 @@
   function triggerAnacondaCrush(targets) {
     if (!targets || !targets.length) return;
     sfx.anacondaCrush();
-    addShake(18);
+    addShake(6);
     triggerFlash('#2eff94', 0.38);
-    hitStop = Math.max(hitStop, 0.08); // Crisp 80ms constriction impact freeze!
+    hitStop = Math.max(hitStop, 0.05); // Crisp 50ms constriction impact freeze!
+    spawnBurst(hero.x, hero.y - 112, 12, '#2eff94', 320); // Green energy burst from Cobra-Man!
     const dir = hero.facing;
     for (let idx = 0; idx < targets.length; idx++) {
       const t = targets[idx];
@@ -3922,10 +3923,12 @@
       anacondas.push({
         x: t.x, y: t.y, w: Math.max(240, t.w * 2.5), h: Math.max(200, t.h * 1.15),
         life: 0.56, maxLife: 0.56, target: t, facing: dir,
-        hideHero: isPrimary, launched: false
+        hideHero: isPrimary, launched: false,
+        pulse: 0, tickTimer: 0.10, tickFlash: 0, tickCount: 0
       });
+      spawnDust(t.x, GROUND_Y, 5, 160);
       t.bindTimer = 0;
-      t.vx = 0; t.vy = -60; t.warnZone = null;
+      t.vx = 0; t.vy = 0; t.warnZone = null;
       t.shieldUp = false; t.guardBrokenTimer = Math.max(t.guardBrokenTimer, 2.0);
       applyHitToEnemy(t, getBaseDmg() * 2.85, 80, -110, dir, {
         isHeavy: true, breaksShield: true, forceCrit: true,
@@ -4698,11 +4701,28 @@
     for (let i = anacondas.length - 1; i >= 0; i--) {
       const an = anacondas[i];
       an.life -= dt;
+      if (an.pulse > 0) an.pulse = Math.max(0, an.pulse - dt * 6);
+      if (an.tickFlash > 0) an.tickFlash = Math.max(0, an.tickFlash - dt);
       if (an.target && an.target.state !== 'dead') {
         if (!an.launched) {
           an.x = an.target.x;
           an.y = an.target.y;
-          an.target.vx *= 0.25;
+          an.target.vx = 0; an.target.vy = 0;
+          // Rhythmic squeeze damage ticks: each one pulses the compression + hit-flash!
+          an.tickTimer -= dt;
+          if (an.tickTimer <= 0) {
+            an.tickTimer = 0.13;
+            an.pulse = 1;
+            an.tickFlash = 0.10;
+            an.tickCount++;
+            const t2 = an.target;
+            const sd = Math.max(3, Math.round(getBaseDmg() * 0.32));
+            t2.hp -= sd;
+            t2.flashTimer = Math.max(t2.flashTimer, 0.09);
+            addFloater(t2.x + (Math.random() - 0.5) * 30, t2.y - t2.h - 6 - (an.tickCount % 2) * 13, `${sd}`, '#8dffbe', 0.9);
+            spawnBurst(an.x + (Math.random() - 0.5) * 70, an.y - 60 - Math.random() * 100, 3, '#5dffad', 170);
+            if (t2.hp <= 0) handleEnemyDeath(t2);
+          }
           if (an.life <= an.maxLife * 0.28) {
             an.launched = true;
             an.target.vx = (an.facing || 1) * (an.target.type === 'boss' ? 280 : 620);
@@ -6475,6 +6495,13 @@
 
       ctx.translate(e.x, e.y);
       ctx.scale(e.facing, 1);
+      // Anaconda Crush lock-in: squash X / stretch Y pulse toward the feet on each squeeze tick
+      const crushWrap = e.state !== 'dead' ? anacondas.find(a => !a.launched && a.target === e) : null;
+      if (crushWrap) {
+        const p = crushWrap.pulse || 0;
+        ctx.translate((Math.random() - 0.5) * 6 * p, (Math.random() - 0.5) * 5 * p);
+        ctx.scale(1 - 0.22 * p, 1 + 0.12 * p);
+      }
       const isHitFlash = e.flashTimer > 0, warn = e.state === 'windup';
       const bob = Math.sin(e.animT * (e.type === 'boss' ? 5 : 7)) * (e.state === 'hurt' ? 0 : 4);
       if (e.state === 'hurt' && e.type === 'boss') ctx.rotate(-0.14);
@@ -6752,6 +6779,108 @@
       }
       ctx.restore();
     }
+    // Giant Anaconda Crush — dimmed arena + dark back coils wrapping BEHIND the enemy
+    for (let ai = 0; ai < anacondas.length; ai++) {
+      const an = anacondas[ai];
+      const elapsed = an.maxLife - an.life;
+      const prog = Math.min(1, elapsed / an.maxLife);
+      const wrap = anacondaWrapPose(an, elapsed, prog);
+      if (ai === 0) {
+        const dim = Math.min(1, elapsed / 0.10) * Math.min(1, an.life / 0.15) * 0.30;
+        if (dim > 0.01) {
+          ctx.fillStyle = `rgba(0, 0, 0, ${dim.toFixed(3)})`;
+          ctx.fillRect(camX - 20, -20, VIEW_W + 40, VIEW_H + 40);
+        }
+      }
+      // Expanding ground shadow beneath the constricted enemy
+      if (ai === 0) {
+        ctx.save();
+        ctx.globalAlpha = 0.5 * wrap.alpha;
+        ctx.fillStyle = '#000';
+        ctx.beginPath();
+        ctx.ellipse(an.x, an.y + 6, 70 + prog * 150, 13 + prog * 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      drawCoilLayer(an, wrap, true);
+    }
+  }
+  function anacondaWrapPose(an, elapsed, prog) {
+    // Elastic scale-in on spawn: 0.4 -> 1.15 -> 1.0
+    let scale = 1.0;
+    const inT = elapsed / 0.22;
+    if (inT < 1) {
+      if (inT < 0.55) { const k = inT / 0.55; scale = 0.4 + 0.75 * (1 - Math.pow(1 - k, 3)); }
+      else { const k = (inT - 0.55) / 0.45; scale = 1.15 - 0.15 * k; }
+    }
+    const squeeze = 1.42 + Math.sin(prog * Math.PI * 5.0) * 0.14;
+    return {
+      scale, squeeze,
+      alpha: Math.min(1, (an.life / an.maxLife) * 2.2),
+      pulse: an.pulse || 0,
+      facing: an.facing || 1
+    };
+  }
+  function drawCoilLayer(an, wrap, back) {
+    ctx.save();
+    ctx.globalAlpha = wrap.alpha;
+    ctx.translate(an.x, an.y);
+    const f = wrap.facing, s = wrap.scale * wrap.squeeze * 0.72;
+    ctx.scale(f * s, s);
+    const p = wrap.pulse;
+    if (p > 0.02) ctx.translate((Math.random() - 0.5) * 6 * p, (Math.random() - 0.5) * 5 * p);
+    const coils = [
+      { x: -6, y: -38, rx: 78, ry: 26 },
+      { x: 4, y: -84, rx: 70, ry: 24 },
+      { x: -8, y: -128, rx: 62, ry: 22 }
+    ];
+    for (let c = 0; c < coils.length; c++) {
+      const co = coils[c];
+      const sq = 1 + p * (c % 2 === 0 ? -0.10 : 0.06);
+      ctx.beginPath();
+      ctx.ellipse(co.x + (back ? -f * 10 : f * 8), co.y, co.rx * sq, co.ry, co.x * 0.004, 0, Math.PI * 2);
+      if (back) {
+        ctx.fillStyle = '#0d5c38';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(6, 44, 26, 0.9)'; ctx.lineWidth = 5; ctx.stroke();
+      } else {
+        ctx.fillStyle = '#1f9e5c';
+        ctx.fill();
+        ctx.strokeStyle = '#3dff9a'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(co.x + f * 8, co.y - co.ry * 0.3, co.rx * sq * 0.62, co.ry * 0.34, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(120, 255, 190, 0.32)';
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  function drawAnacondaHead(an, wrap) {
+    ctx.save();
+    ctx.globalAlpha = wrap.alpha;
+    const f = wrap.facing, s = wrap.scale * wrap.squeeze * 0.72;
+    ctx.translate(an.x + f * 66 * s, an.y - 138 * s + Math.sin(worldTime * 7) * 6);
+    ctx.scale(f * s, s);
+    ctx.fillStyle = '#27b56b';
+    ctx.beginPath();
+    ctx.moveTo(-34, -12);
+    ctx.quadraticCurveTo(-8, -34, 44, -6);
+    ctx.quadraticCurveTo(10, 26, -34, 16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#3dff9a'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#ffe14d';
+    ctx.beginPath(); ctx.arc(16, -6, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1a0a04';
+    ctx.beginPath(); ctx.arc(18, -6, 2.6, 0, Math.PI * 2); ctx.fill();
+    const tongue = 16 + Math.abs(Math.sin(worldTime * 13)) * 14;
+    ctx.strokeStyle = '#ff4a3a'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(44, -2); ctx.lineTo(44 + tongue, 2);
+    ctx.moveTo(44 + tongue, 2); ctx.lineTo(44 + tongue + 7, -2);
+    ctx.moveTo(44 + tongue, 2); ctx.lineTo(44 + tongue + 7, 6);
+    ctx.stroke();
+    ctx.restore();
   }
   function drawSerpentFrontFX() {
     // Hyper-realistic Viper Pit erupting clusters (Viper Pit Summon!)
@@ -6789,24 +6918,24 @@
       ctx.beginPath(); ctx.moveTo(w.sx, w.sy); ctx.quadraticCurveTo(mx, my, w.tx, w.ty); ctx.stroke();
       ctx.restore();
     }
-    // Hyper-realistic Giant Anaconda Crush (1.4x-1.6x rapid squeeze inward -> outward!)
+    // Giant Anaconda Crush — bright front coils + crushing head IN FRONT of the enemy
     for (const an of anacondas) {
       const elapsed = an.maxLife - an.life;
       const prog = Math.min(1, elapsed / an.maxLife);
-      const squeeze = 1.42 + Math.sin(prog * Math.PI * 5.0) * 0.14;
-      ctx.save();
-      ctx.globalAlpha = Math.min(1, (an.life / an.maxLife) * 2.2);
-      ctx.translate(an.x, an.y);
-      ctx.scale((an.facing || 1) * squeeze, squeeze * (1 - Math.sin(prog * Math.PI * 5.0) * 0.06));
-      if (giantAnacondaCanvas) {
-        const gh = 198;
-        const gw = gh * (giantAnacondaCanvas.width / giantAnacondaCanvas.height);
-        ctx.drawImage(giantAnacondaCanvas, -gw * 0.5, -gh + 26, gw, gh);
-      } else {
-        ctx.strokeStyle = '#26e883'; ctx.lineWidth = 18;
-        ctx.beginPath(); ctx.ellipse(0, -100, 74, 88, 0, 0, Math.PI * 2); ctx.stroke();
+      const wrap = anacondaWrapPose(an, elapsed, prog);
+      drawCoilLayer(an, wrap, false);
+      drawAnacondaHead(an, wrap);
+      // Red squeeze hit-flash over the trapped enemy, synced to each damage tick
+      if (an.tickFlash > 0 && an.target && an.target.state !== 'dead') {
+        const t = an.target;
+        ctx.save();
+        ctx.globalAlpha = (an.tickFlash / 0.10) * 0.42;
+        ctx.fillStyle = '#ff3a2a';
+        ctx.beginPath();
+        ctx.roundRect(t.x - t.w * 0.5 - 6, t.y - t.h - 6, t.w + 12, t.h + 10, 12);
+        ctx.fill();
+        ctx.restore();
       }
-      ctx.restore();
     }
     // Homing venom orbs (King Cobra Overdrive)
     for (const vo of venomOrbs) {
