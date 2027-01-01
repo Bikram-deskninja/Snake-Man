@@ -585,14 +585,39 @@
   }
   .btn-replay-intro {
     position: fixed; top: calc(8px + var(--safe-top)); left: calc(10px + var(--safe-left));
-    z-index: 4; min-width: 48px; min-height: 48px; padding: 0 12px;
-    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    border-radius: 999px; background: rgba(8, 12, 16, 0.76);
-    border: 1.5px solid rgba(46, 255, 148, 0.62); color: #e8fff2;
-    font-size: 11px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;
+    z-index: 4; min-width: 48px; min-height: 48px; padding: 0 14px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: 999px;
+    background: linear-gradient(160deg, rgba(14, 24, 22, 0.88) 0%, rgba(6, 10, 12, 0.94) 100%);
+    border: 1.5px solid rgba(46, 255, 148, 0.68);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(160, 255, 210, 0.28);
+    color: #e8fff2;
+    font-size: 10.5px; font-weight: 900; letter-spacing: 1.3px; text-transform: uppercase;
     cursor: pointer; touch-action: manipulation;
+    transition: transform 0.12s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   }
-  .btn-replay-intro:active { transform: scale(0.95); }
+  .btn-replay-intro:hover { border-color: #7dffb6; box-shadow: 0 0 18px rgba(46, 255, 148, 0.42), inset 0 1px 0 rgba(200, 255, 225, 0.35); }
+  .btn-replay-intro:active { transform: scale(0.94); }
+  .home-scroll-hint {
+    position: fixed; right: calc(14px + var(--safe-right)); bottom: calc(34px + var(--safe-bottom));
+    z-index: 6; min-width: 48px; min-height: 48px; padding: 0 10px;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(14, 26, 22, 0.88) 0%, rgba(6, 12, 10, 0.94) 100%);
+    border: 1.5px solid rgba(60, 255, 143, 0.72);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 14px rgba(46, 255, 148, 0.28), inset 0 1px 0 rgba(180, 255, 220, 0.26);
+    color: #9dffcb; font-size: 8px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; touch-action: manipulation;
+    opacity: 1; transform: translateY(0);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    animation: homeScrollBounce 1.4s ease-in-out infinite;
+  }
+  .home-scroll-hint.hidden { opacity: 0; pointer-events: none; transform: translateY(8px); animation: none; }
+  .home-scroll-hint svg { width: 18px; height: 18px; display: block; }
+  @keyframes homeScrollBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
   #launchIntroOverlay {
     position: fixed; inset: 0; z-index: 9999; background: #000;
     display: flex; align-items: center; justify-content: center;
@@ -617,6 +642,21 @@
     background: rgba(6, 10, 12, 0.84); border: 1.5px solid rgba(46, 255, 148, 0.72);
   }
   .launch-intro-skip:active { color: #5cff9e; }
+  .launch-intro-unmute {
+    position: fixed; bottom: calc(12px + var(--safe-bottom)); left: calc(12px + var(--safe-left));
+    z-index: 10000; min-width: 48px; min-height: 48px; padding: 0 4px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: none; color: #fff6d6;
+    font-size: 11px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase;
+    cursor: pointer; touch-action: manipulation;
+  }
+  .launch-intro-unmute.hidden { display: none; }
+  .launch-intro-unmute > span {
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(6, 10, 12, 0.84); border: 1.5px solid rgba(46, 255, 148, 0.72);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .launch-intro-unmute:active { color: #5cff9e; }
   .title-block { text-align: center; }
   .title-sub { font-size: clamp(10px, 1.8vw, 13px); font-weight: 900; letter-spacing: 5px; color: var(--gold-bright); text-transform: uppercase; margin-bottom: 4px; }
   .title-main {
@@ -625,20 +665,34 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
     filter: drop-shadow(0 5px 0 rgba(36, 8, 4, 0.94));
   }
-  .start-stats { display: flex; gap: 12px; align-items: center; }
+  .start-stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
   .start-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: center; }
   .btn {
     border: none; border-radius: 14px; padding: 13px 28px; min-height: 48px;
-    font-size: 16px; font-weight: 900; letter-spacing: 1.8px; text-transform: uppercase;
+    font-size: 15px; font-weight: 900; letter-spacing: 1.9px; text-transform: uppercase;
     cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform 0.11s ease, border-color 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
   }
-  .btn:active { transform: scale(0.95); }
-  .btn-primary { background: linear-gradient(180deg, #ffd44d 0%, #ff7b1c 60%, #cc360d 100%); color: #260902; box-shadow: 0 5px 0 #701a05; border: 2px solid #ffea9c; }
-  .btn-secondary { background: rgba(34, 14, 10, 0.92); color: var(--gold-bright); border: 2px solid rgba(255, 190, 68, 0.65); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: scale(0.94); }
+  .btn-primary {
+    background: linear-gradient(180deg, #ffe066 0%, #ff8c1a 56%, #d9380b 100%);
+    color: #210701;
+    border: 2px solid #fff1b8;
+    box-shadow: 0 5px 0 #6b1804, 0 10px 26px rgba(255, 120, 24, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+  .btn-primary:hover { box-shadow: 0 5px 0 #6b1804, 0 12px 32px rgba(255, 155, 42, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.65); }
+  .btn-secondary {
+    background: linear-gradient(160deg, rgba(24, 28, 34, 0.9) 0%, rgba(10, 12, 16, 0.96) 100%);
+    color: #ffe399;
+    border: 1.5px solid rgba(255, 200, 82, 0.72);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 232, 168, 0.24);
+  }
+  .btn-secondary:hover { border-color: #ffe680; box-shadow: 0 0 20px rgba(255, 198, 72, 0.34), inset 0 1px 0 rgba(255, 242, 190, 0.36); }
   .btn-ad { background: linear-gradient(180deg, #74ff9c 0%, #19c75a 60%, #0d8237 100%); color: #062912; border: 2px solid #c9ffd8; box-shadow: 0 4px 0 #074a1e; }
   .btn-skip { background: transparent; color: rgba(255, 224, 180, 0.78); border: 1px solid rgba(255, 200, 130, 0.3); padding: 8px 18px; min-height: 40px; font-size: 12px; }
   .btn-sm { padding: 9px 16px; min-height: 42px; font-size: 12px; letter-spacing: 1px; }
-  .key-hint { font-size: 11px; color: rgba(255, 226, 175, 0.75); text-align: center; letter-spacing: 0.6px; }
+  .key-hint { font-size: 10.5px; color: rgba(226, 238, 232, 0.78); text-align: center; letter-spacing: 0.7px; padding-bottom: 10px; }
 
   .modal-card {
     width: min(640px, 94vw); max-height: 90vh; overflow-y: auto; border-radius: 22px; padding: 18px 22px;
@@ -981,68 +1035,108 @@
     text-transform: uppercase;
   }
   .chapter-strip {
-    width: min(720px, 95vw);
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px;
+    width: min(740px, 95vw);
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
     margin-top: 2px;
   }
-  @media (max-width: 600px) {
-    .chapter-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  @media (max-width: 680px) {
+    .chapter-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
   }
   .ch-card {
-    position: relative; min-height: 54px; padding: 6px 5px;
-    border-radius: 10px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    background: rgba(16, 10, 10, 0.88);
-    border: 1.5px solid rgba(255, 198, 88, 0.55);
-    color: #fff2cc; cursor: pointer; touch-action: manipulation;
-    transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
+    position: relative; min-height: 78px; padding: 7px 6px;
+    border-radius: 12px; overflow: hidden;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 2px;
+    background: linear-gradient(160deg, #161d22 0%, #090c10 100%);
+    border: 1.5px solid rgba(255, 204, 96, 0.52);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    color: #ffffff; cursor: pointer; touch-action: manipulation; text-align: left;
+    transition: transform 0.13s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .ch-card:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #ffe27a;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7), 0 0 16px rgba(255, 210, 88, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   }
   .ch-card:active:not(:disabled) { transform: scale(0.95); }
-  .ch-card .ch-num { font-size: 9px; font-weight: 900; letter-spacing: 1px; color: #ffcf68; text-transform: uppercase; }
-  .ch-card .ch-city { font-size: 11px; font-weight: 900; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .ch-card .ch-thumb {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center; display: block;
+    pointer-events: none; transition: transform 0.22s ease;
+  }
+  .ch-card:hover:not(:disabled) .ch-thumb { transform: scale(1.07); }
+  .ch-card .ch-scrim {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(6, 10, 14, 0.28) 0%, rgba(6, 10, 14, 0.64) 56%, rgba(4, 7, 10, 0.94) 100%);
+  }
+  .ch-card .ch-num,
+  .ch-card .ch-city,
+  .ch-card .ch-badge { position: relative; z-index: 2; }
+  .ch-card .ch-num {
+    font-size: 8.5px; font-weight: 900; letter-spacing: 1.1px;
+    color: #ffd86b; text-transform: uppercase;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+  }
+  .ch-card .ch-city {
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.35px;
+    color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
+  }
   .ch-card .ch-badge {
-    font-size: 8.5px; font-weight: 900; letter-spacing: 0.7px;
-    padding: 1px 6px; border-radius: 999px;
-    background: rgba(255, 198, 88, 0.18); color: #ffe299;
-    text-transform: uppercase;
+    position: absolute; top: 5px; right: 5px; z-index: 3;
+    font-size: 7.5px; font-weight: 900; letter-spacing: 0.65px;
+    padding: 2px 6px; border-radius: 999px;
+    background: rgba(10, 14, 18, 0.84);
+    border: 1px solid rgba(255, 210, 96, 0.62);
+    color: #ffe89e; text-transform: uppercase;
   }
   .ch-card.completed {
-    background: linear-gradient(180deg, rgba(10, 42, 26, 0.94) 0%, rgba(7, 22, 16, 0.96) 100%);
     border-color: #3cff8f;
-    box-shadow: 0 0 10px rgba(60, 255, 143, 0.28);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.62), 0 0 14px rgba(60, 255, 143, 0.32), inset 0 1px 0 rgba(160, 255, 210, 0.28);
   }
   .ch-card.completed .ch-badge {
-    background: linear-gradient(180deg, #5cff9e 0%, #19a850 100%);
-    color: #052110;
+    background: linear-gradient(180deg, #5cff9e 0%, #159e49 100%);
+    border-color: #c8ffe0; color: #041c0d;
   }
   .ch-card.current:not(.completed) {
-    border-color: #ffd84d;
-    background: linear-gradient(180deg, rgba(58, 28, 10, 0.94) 0%, rgba(28, 12, 6, 0.96) 100%);
+    border-color: #ffe266;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.64), 0 0 16px rgba(255, 212, 72, 0.42), inset 0 1px 0 rgba(255, 240, 180, 0.34);
   }
   .ch-card.locked {
-    opacity: 0.42; filter: grayscale(0.75);
-    border-color: rgba(255, 255, 255, 0.2);
+    filter: grayscale(0.72) brightness(0.68);
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
     cursor: not-allowed;
   }
-  .ch-card.locked .ch-badge { background: rgba(255,255,255,0.1); color: #c4c8cf; }
+  .ch-card.locked .ch-scrim {
+    background: linear-gradient(180deg, rgba(6, 8, 12, 0.48) 0%, rgba(4, 6, 10, 0.84) 100%);
+  }
+  .ch-card.locked .ch-badge {
+    background: rgba(14, 18, 22, 0.9);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #c8cfd8;
+  }
   /* Story & Prologue Archive Button + Modal */
   .btn-story-archive {
-    min-height: 44px; padding: 7px 18px; border-radius: 999px;
-    background: rgba(12, 26, 20, 0.9);
-    border: 1.5px solid rgba(92, 255, 162, 0.6);
-    color: #b5ffd6; font-size: 11px; font-weight: 900; letter-spacing: 1.4px;
+    min-height: 48px; padding: 8px 20px; border-radius: 999px;
+    background: linear-gradient(160deg, rgba(12, 30, 24, 0.92) 0%, rgba(6, 14, 12, 0.96) 100%);
+    border: 1.5px solid rgba(92, 255, 162, 0.68);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(160, 255, 210, 0.24);
+    color: #c6ffe0; font-size: 11px; font-weight: 900; letter-spacing: 1.4px;
     text-transform: uppercase; cursor: pointer; touch-action: manipulation;
+    transition: transform 0.12s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   }
-  .btn-story-archive:active { transform: scale(0.96); background: rgba(22, 52, 38, 0.96); }
+  .btn-story-archive:hover { border-color: #82ffbb; box-shadow: 0 0 18px rgba(60, 255, 143, 0.36); }
+  .btn-story-archive:active { transform: scale(0.95); background: rgba(22, 52, 38, 0.96); }
   .home-secondary-row {
     display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
-    width: min(720px, 95vw);
+    width: min(740px, 95vw);
   }
   .btn-museum {
-    min-height: 44px; padding: 7px 18px; border-radius: 999px;
-    background: linear-gradient(180deg, rgba(44, 30, 10, 0.94) 0%, rgba(18, 14, 8, 0.96) 100%);
-    border: 1.5px solid rgba(255, 216, 77, 0.72);
-    color: #ffe899; font-size: 11px; font-weight: 900; letter-spacing: 1.4px;
+    min-height: 48px; padding: 8px 20px; border-radius: 999px;
+    background: linear-gradient(160deg, rgba(42, 30, 12, 0.94) 0%, rgba(16, 12, 8, 0.97) 100%);
+    border: 1.5px solid rgba(255, 216, 77, 0.78);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 238, 175, 0.28);
+    color: #ffea9c; font-size: 11px; font-weight: 900; letter-spacing: 1.4px;
     text-transform: uppercase; cursor: pointer; touch-action: manipulation;
   }
   .btn-museum:active { transform: scale(0.96); background: rgba(68, 46, 12, 0.96); }
@@ -1056,6 +1150,10 @@
     background: linear-gradient(155deg, rgba(16, 18, 24, 0.97) 0%, rgba(9, 11, 16, 0.98) 100%);
     border: 1.5px solid rgba(212, 175, 55, 0.42);
     box-shadow: inset 0 1px 0 rgba(255, 232, 140, 0.14);
+  }
+  .museum-card.focused {
+    border-color: #ffd84d;
+    box-shadow: 0 0 20px rgba(255, 216, 77, 0.52), inset 0 1px 0 rgba(255, 240, 180, 0.34);
   }
   .museum-portrait-wrap {
     width: 82px; height: 110px; flex-shrink: 0; border-radius: 12px;
@@ -1166,72 +1264,178 @@
 
   /* ── Home Screen Suit Milestone Tracker ── */
   .suit-tracker {
-    width: min(720px, 95vw);
-    padding: 9px 12px 10px;
-    border-radius: 14px;
-    background: linear-gradient(160deg, rgba(16, 26, 22, 0.94) 0%, rgba(8, 12, 14, 0.97) 100%);
-    border: 1.5px solid rgba(60, 255, 143, 0.62);
-    display: flex; flex-direction: column; gap: 7px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(120, 255, 180, 0.22);
+    width: min(740px, 95vw);
+    padding: 10px 13px 11px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(14, 24, 24, 0.9) 0%, rgba(6, 10, 14, 0.95) 100%);
+    border: 1.5px solid rgba(60, 255, 143, 0.58);
+    display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(160, 255, 215, 0.24);
   }
   .suit-tracker-head {
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   }
   .suit-tracker-title {
-    font-size: 10.5px; font-weight: 900; letter-spacing: 1.5px; color: #66ffaa; text-transform: uppercase;
+    font-size: 10.5px; font-weight: 900; letter-spacing: 1.6px; color: #75ffb4; text-transform: uppercase;
   }
-  .suit-tracker-badges { display: flex; align-items: center; gap: 6px; }
+  .suit-tracker-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .suit-meta-pill {
-    font-size: 9.5px; font-weight: 900; letter-spacing: 0.9px; padding: 2px 9px; border-radius: 999px;
-    background: rgba(255, 198, 88, 0.16); border: 1px solid rgba(255, 200, 88, 0.52); color: #ffe49c;
-    text-transform: uppercase;
+    font-size: 9.5px; font-weight: 900; letter-spacing: 0.9px; padding: 3px 10px; border-radius: 999px;
+    background: rgba(255, 198, 88, 0.14); border: 1px solid rgba(255, 200, 88, 0.56); color: #ffe69e;
+    text-transform: uppercase; white-space: nowrap;
   }
   .suit-meta-pill.green {
-    background: rgba(60, 255, 143, 0.16); border-color: rgba(60, 255, 143, 0.62); color: #c4ffdc;
+    background: rgba(60, 255, 143, 0.14); border-color: rgba(60, 255, 143, 0.62); color: #c8ffdf;
+  }
+  .suit-meta-pill.ng-plus {
+    background: linear-gradient(90deg, rgba(168, 255, 46, 0.22), rgba(255, 216, 77, 0.28));
+    border-color: #ffe066; color: #fff6b8;
+    box-shadow: 0 0 12px rgba(255, 216, 77, 0.35);
+    animation: suitBadgePulse 1.8s ease-in-out infinite alternate;
   }
   .suit-progress-track {
     position: relative;
-    width: 100%; height: 10px;
+    width: 100%; height: 9px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(60, 255, 143, 0.34);
+    border: 1px solid rgba(60, 255, 143, 0.38);
     overflow: hidden;
-    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.65);
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.68);
   }
   .suit-progress-fill {
     height: 100%;
     width: 20%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #0e5a31 0%, #2eff94 60%, #ffe066 100%);
+    background: linear-gradient(90deg, #0e5a31 0%, #2eff94 58%, #ffe066 100%);
     box-shadow: 0 0 12px rgba(46, 255, 148, 0.78);
     transition: width 0.38s ease;
   }
   .suit-nodes-row {
     position: relative;
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
-    align-items: center;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
   }
   .suit-node {
-    position: relative; min-height: 48px; padding: 4px 4px; border-radius: 9px;
+    position: relative;
+    aspect-ratio: 3 / 4;
+    min-height: 92px;
+    max-height: 146px;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border-radius: 12px;
+    overflow: hidden;
     border: 1.5px solid rgba(255, 255, 255, 0.18);
-    background: rgba(16, 20, 24, 0.92);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    background: #0a0f14;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch;
     cursor: pointer; touch-action: manipulation;
+    transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .suit-node:hover { transform: translateY(-2px); }
+  .suit-node:active { transform: scale(0.95); }
+  .suit-node-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: top center;
+    display: block;
+    transition: transform 0.22s ease, opacity 0.2s ease;
+  }
+  .suit-node:hover .suit-node-img { transform: scale(1.04); }
+  .suit-node-scrim {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(6, 10, 14, 0.18) 0%, rgba(6, 10, 14, 0.08) 42%, rgba(4, 7, 10, 0.88) 84%, rgba(2, 4, 6, 0.96) 100%);
   }
   .suit-node.unlocked {
-    border-color: rgba(60, 255, 143, 0.75);
-    background: linear-gradient(180deg, rgba(16, 44, 29, 0.95) 0%, rgba(9, 26, 17, 0.96) 100%);
-    box-shadow: inset 0 1px 0 rgba(140, 255, 195, 0.25);
+    border-color: var(--suit-accent, rgba(60, 255, 143, 0.82));
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.5), 0 0 10px color-mix(in srgb, var(--suit-accent, #2eff94) 36%, transparent);
   }
-  .suit-node.equipped { border-color: #ffd84d; box-shadow: 0 0 12px rgba(255, 216, 77, 0.58); }
-  .suit-node.locked { opacity: 0.44; border-color: rgba(180, 195, 205, 0.22); }
-  .suit-swatch {
-    width: 24px; height: 24px; border-radius: 50%;
-    border: 1.5px solid rgba(255, 255, 255, 0.58);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; line-height: 1;
+  .suit-node.equipped {
+    border: 2px solid #ffd84d;
+    box-shadow: 0 0 16px rgba(255, 216, 77, 0.65), 0 0 8px rgba(46, 255, 148, 0.48), inset 0 0 0 1px rgba(255, 244, 184, 0.5);
   }
-  .suit-node-num { font-size: 8.5px; font-weight: 900; color: #dbe2ea; letter-spacing: 0.4px; }
+  .suit-node.trial-available {
+    border-color: var(--suit-accent, #42dcff);
+    box-shadow: 0 0 12px rgba(66, 220, 255, 0.28);
+  }
+  .suit-node.trial-available.crimson {
+    box-shadow: 0 0 12px rgba(255, 66, 82, 0.32);
+  }
+  .suit-node.trial-active {
+    border: 2px solid var(--suit-accent, #42dcff);
+    box-shadow: 0 0 16px rgba(66, 220, 255, 0.62);
+  }
+  .suit-node.locked .suit-node-img {
+    filter: grayscale(1) brightness(0.42) contrast(1.12);
+    opacity: 0.72;
+  }
+  .suit-node.locked {
+    border-color: rgba(180, 195, 205, 0.26);
+  }
+  .suit-node-top {
+    position: absolute; top: 4px; left: 4px; right: 4px; z-index: 2;
+    display: flex; align-items: center; justify-content: center; pointer-events: none;
+  }
+  .suit-node-badge {
+    padding: 2px 5px; border-radius: 999px;
+    font-size: 7.2px; font-weight: 900; letter-spacing: 0.35px; line-height: 1.1;
+    text-transform: uppercase; white-space: nowrap;
+    background: rgba(6, 10, 14, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #eef4fb;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  }
+  .suit-node-badge.equipped {
+    background: linear-gradient(90deg, #ffd84d, #2eff94);
+    border-color: #fff6c2; color: #0b160d; text-shadow: none;
+  }
+  .suit-node-badge.unlocked {
+    background: rgba(8, 28, 18, 0.9);
+    border-color: var(--suit-accent, #2eff94); color: #d8ffe9;
+  }
+  .suit-node-badge.trial {
+    background: rgba(8, 22, 34, 0.92);
+    border-color: var(--suit-accent, #42dcff); color: #b6f5ff;
+    animation: suitBadgePulse 1.35s ease-in-out infinite alternate;
+  }
+  .suit-node-badge.trial.crimson {
+    background: rgba(42, 8, 14, 0.92);
+    border-color: #ff5260; color: #ffd4d8;
+  }
+  .suit-node-badge.locked {
+    background: rgba(14, 16, 20, 0.92);
+    border-color: rgba(255, 200, 110, 0.44); color: #ffd791;
+  }
+  .suit-node-lock-center {
+    position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
+    z-index: 2; font-size: 18px; line-height: 1;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.95));
+    pointer-events: none;
+  }
+  .suit-node-meta {
+    position: relative; z-index: 2;
+    padding: 4px 3px 5px;
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    text-align: center; pointer-events: none;
+  }
+  .suit-node-num { font-size: 8px; font-weight: 900; color: #ffd84d; letter-spacing: 0.7px; line-height: 1; text-shadow: 0 1px 3px #000; }
+  .suit-node-name { font-size: 8.5px; font-weight: 900; color: #f6f9fc; letter-spacing: 0.25px; line-height: 1.05; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-shadow: 0 1px 4px #000; }
+  @keyframes suitBadgePulse {
+    from { opacity: 0.76; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1.03); }
+  }
+  @media (max-width: 480px) {
+    .suit-nodes-row { gap: 4px; }
+    .suit-node { min-height: 82px; border-radius: 9px; }
+    .suit-node-badge { font-size: 6.4px; padding: 1.5px 4px; }
+    .suit-node-name { font-size: 7.2px; }
+    .suit-node-lock-center { font-size: 15px; }
+  }
+  @media (max-height: 460px) and (orientation: landscape) {
+    .suit-node { aspect-ratio: 4 / 4.6; min-height: 76px; max-height: 102px; }
+  }
   .suit-tracker-foot {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   }
@@ -1241,28 +1445,31 @@
   .suit-next-preview strong { color: #ffe066; }
   .suit-next-preview .ab { color: #7dffb2; font-weight: 800; }
   .btn-wardrobe {
-    min-height: 48px; padding: 7px 16px; border-radius: 10px;
+    min-height: 48px; padding: 7px 18px; border-radius: 12px;
     border: 1.5px solid #ffd84d;
-    background: linear-gradient(180deg, rgba(64, 42, 8, 0.96) 0%, rgba(30, 18, 4, 0.98) 100%);
-    color: #ffe899; font-size: 11px; font-weight: 900; letter-spacing: 1.3px;
+    background: linear-gradient(180deg, rgba(72, 48, 10, 0.96) 0%, rgba(30, 18, 4, 0.98) 100%);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 238, 175, 0.28);
+    color: #ffe899; font-size: 11px; font-weight: 900; letter-spacing: 1.4px;
     text-transform: uppercase; cursor: pointer; touch-action: manipulation; flex-shrink: 0;
+    transition: transform 0.12s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   }
+  .btn-wardrobe:hover { border-color: #fff2a6; box-shadow: 0 0 18px rgba(255, 212, 72, 0.4); }
   .btn-wardrobe:active { transform: scale(0.95); }
 
   /* ── Home Screen Compact Replay-Motivation Banner ── */
   .replay-suit-banner {
-    width: min(720px, 95vw);
+    width: min(740px, 95vw);
     min-height: 48px;
-    padding: 8px 13px;
-    border-radius: 13px;
-    border: 1.5px solid rgba(46, 204, 113, 0.52);
-    background: linear-gradient(135deg, rgba(8, 22, 16, 0.92) 0%, rgba(16, 18, 14, 0.94) 100%);
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(212, 175, 55, 0.28);
+    padding: 9px 14px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(46, 204, 113, 0.56);
+    background: linear-gradient(135deg, rgba(10, 24, 18, 0.9) 0%, rgba(16, 18, 16, 0.94) 100%);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(212, 175, 55, 0.28);
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     cursor: pointer; touch-action: manipulation; text-align: left;
-    transition: border-color 0.16s ease, transform 0.12s ease;
+    transition: border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
   }
-  .replay-suit-banner:hover { border-color: rgba(212, 175, 55, 0.85); }
+  .replay-suit-banner:hover { border-color: rgba(255, 218, 96, 0.88); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(46, 255, 148, 0.2); }
   .replay-suit-banner:active { transform: scale(0.985); }
   .replay-banner-copy {
     flex: 1; min-width: 210px;
@@ -1374,6 +1581,28 @@
   .suit-equip-btn:disabled {
     background: rgba(38, 42, 48, 0.72); border-color: rgba(255, 255, 255, 0.14);
     color: #8f98a3; cursor: not-allowed; pointer-events: none;
+  }
+  .suit-equip-btn.trial {
+    background: linear-gradient(180deg, #1b9ee8 0%, #0d589c 100%);
+    border-color: #7ee8ff; color: #f0fcff;
+  }
+  .suit-equip-btn.trial.crimson {
+    background: linear-gradient(180deg, #d92638 0%, #820e1b 100%);
+    border-color: #ff8c96; color: #fff2f4;
+  }
+  .suit-trial-card {
+    display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  }
+  .suit-trial-portrait {
+    width: 112px; height: 150px; border-radius: 14px;
+    object-fit: cover; object-position: top center;
+    border: 2px solid #ffd84d;
+    box-shadow: 0 0 24px rgba(255, 216, 77, 0.45);
+  }
+  .suit-trial-perk {
+    font-size: 11.5px; color: #a8ffd0; font-weight: 800; line-height: 1.35;
+    padding: 6px 12px; border-radius: 10px;
+    background: rgba(14, 34, 24, 0.85); border: 1px solid rgba(60, 255, 143, 0.35);
   }
 
   /* ── Cinematic Studio Splash Screen (Desk Ninja Studios) ── */
@@ -1739,24 +1968,22 @@
 
   <div id="adToast" aria-live="polite">Ad Ready Soon</div>
 
-  <!-- First-Time App Launch Intro (5-Avatar Cinematic) -->
-  <div id="launchIntroOverlay" class="hidden" role="dialog" aria-label="Cobra-Man 5-Avatar Intro Video">
-    <video id="launchIntroVideo" class="launch-intro-video" playsinline webkit-playsinline autoplay preload="none"></video>
+  <!-- First-Time App Launch Intro (Single Cinematic Video) -->
+  <div id="launchIntroOverlay" class="hidden" role="dialog" aria-label="Cobra-Man Intro Video">
+    <video id="launchIntroVideo" class="launch-intro-video" src="cobra_man_assets/videos/game_intro.webm" playsinline webkit-playsinline autoplay preload="none"></video>
+    <button type="button" id="btnLaunchIntroUnmute" class="launch-intro-unmute hidden" aria-label="Tap for sound"><span>TAP FOR SOUND</span></button>
     <button type="button" id="btnSkipLaunchIntro" class="launch-intro-skip" aria-label="Skip intro video"><span>SKIP</span></button>
   </div>
 
   <!-- Start Screen -->
   <div id="startScreen" class="overlay">
     <div class="home-bg-layer" aria-hidden="true">
-      <video id="homeBgVideo" class="home-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata">
-        <source src="cobra_man_assets/videos/avatars_intro.webm" type="video/webm" />
-        <source src="cobra_man_assets/videos/avatars_intro.mp4" type="video/mp4" />
-      </video>
+      <video id="homeBgVideo" class="home-bg-video" autoplay muted playsinline webkit-playsinline preload="metadata"></video>
       <div class="home-bg-scrim"></div>
     </div>
-    <button type="button" id="btnReplayIntro" class="btn-replay-intro" aria-label="Replay 5-Avatar intro video" title="Replay Intro">
+    <button type="button" id="btnReplayIntro" class="btn-replay-intro" aria-label="Replay intro video" title="Replay Intro">
       <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      <span>INTRO</span>
+      <span>REPLAY INTRO</span>
     </button>
     <div class="title-block">
       <div class="title-sub">Ancient Fortress Fighter</div>
@@ -1788,6 +2015,7 @@
         <div class="suit-tracker-badges">
           <span class="suit-meta-pill green" id="suitCountBadge">SUITS UNLOCKED: 1 / 5</span>
           <span class="suit-meta-pill" id="suitRunTierBadge">RUN 1 · NG</span>
+          <span class="suit-meta-pill ng-plus hidden" id="suitNgPlusBadge">NEW GAME+</span>
         </div>
       </div>
       <div class="suit-progress-track" id="suitProgressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1">
@@ -1804,6 +2032,10 @@
       <button type="button" class="btn-story-archive" id="btnStoryArchive">STORY &amp; PROLOGUE</button>
     </div>
     <div class="key-hint">Touch Controls · Keys: A/D Move · J Strike · K Heavy · W Jump · L Dodge/Shield</div>
+    <button type="button" id="homeScrollHint" class="home-scroll-hint hidden" aria-label="Scroll down for more">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      <span>MORE</span>
+    </button>
   </div>
 
   <div id="wardrobeModal" class="overlay hidden">
@@ -1821,6 +2053,19 @@
       <p class="modal-sub">Read-only showcase of all 5 Cobra-Man suits — weapons, fighting styles, Power Shrine upgrades &amp; unlock tiers.</p>
       <div class="museum-grid" id="museumGrid"></div>
       <div class="btn-row"><button class="btn btn-primary btn-sm" id="btnCloseMuseum">BACK</button></div>
+    </div>
+  </div>
+
+  <div id="suitPromoModal" class="overlay hidden">
+    <div class="modal-card suit-trial-card">
+      <h2 class="modal-title" id="suitPromoTitle">SUIT UNLOCKED!</h2>
+      <img id="suitPromoImg" class="suit-trial-portrait" src="" alt="Suit portrait">
+      <p class="modal-sub" id="suitPromoSub"></p>
+      <div class="suit-trial-perk" id="suitPromoPerk"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary btn-sm" id="btnSuitPromoPrimary">EQUIP NOW</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnSuitPromoClose">CLOSE</button>
+      </div>
     </div>
   </div>
 
@@ -2123,7 +2368,7 @@
     cx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
     return c;
   }
-  // Soften harsh 1px cutout halos & extract bright emerald scale/eye glow layer ONCE on load
+  // Gently trim cutout fringe while preserving rich, solid opaque emerald scales
   function softenCoilEdges(srcCanvas) {
     const w = srcCanvas.width, h = srcCanvas.height;
     const sctx = srcCanvas.getContext('2d', { willReadFrequently: true });
@@ -2142,21 +2387,21 @@
         if (copy[(p - w) * 4 + 3] < 24) tn++;
         if (copy[(p + w) * 4 + 3] < 24) tn++;
         if (tn >= 3) {
-          d[i + 3] = Math.round(a * 0.28);
+          d[i + 3] = Math.round(a * 0.62);
         } else if (tn >= 1) {
           const r = copy[i], g = copy[i + 1], b = copy[i + 2];
-          // Gently trim white/grey outer cutout fringe while preserving rich emerald scales
+          // Trim only bright desaturated outer halo pixels; keep emerald scales rich & opaque (0.94-1.0)
           const lum = (r + g + b) / 3;
           const sat = Math.max(r, g, b) - Math.min(r, g, b);
-          if (lum > 145 && sat < 34) d[i + 3] = Math.round(a * 0.35);
-          else d[i + 3] = Math.round(a * (tn >= 2 ? 0.62 : 0.84));
+          if (lum > 168 && sat < 28) d[i + 3] = Math.round(a * 0.68);
+          else d[i + 3] = Math.round(a * (tn >= 2 ? 0.92 : 0.98));
         }
       }
     }
     sctx.putImageData(img, 0, 0);
     return srcCanvas;
   }
-  // Pre-split coil canvas into rear-half (back), foreground wraps (front), and additive scale/eye highlights (glow)
+  // Pre-split coil canvas into rear-half (back), solid crisp foreground wraps (front), and vibrant scale/eye highlights (glow)
   function buildCoilLayers(srcCanvas, bands, isAnaconda) {
     const w = srcCanvas.width, h = srcCanvas.height;
     const makeLayer = () => {
@@ -2168,26 +2413,22 @@
     const front = makeLayer(), fctx = front.getContext('2d');
     const glow = makeLayer(), gctx = glow.getContext('2d');
 
-    // Back layer: darkened full silhouette scaled/shifted slightly behind enemy so rear arcs wrap shoulders & legs
+    // Back layer: rich darkened silhouette behind enemy so rear coils wrap shoulders & legs with high contrast
     bctx.drawImage(srcCanvas, 0, 0);
-    // Punch soft sinusoidal window out of the center front bands so back coils read cleanly behind the body
     bctx.globalCompositeOperation = 'source-atop';
-    bctx.fillStyle = 'rgba(4, 22, 12, 0.44)';
+    bctx.fillStyle = 'rgba(2, 16, 8, 0.36)';
     bctx.fillRect(0, 0, w, h);
     bctx.globalCompositeOperation = 'source-over';
 
-    // Front layer: clip diagonal sinusoidal wrap ribbons with soft feathered edges so enemy shows through between coils!
+    // Front layer: bold, solid wrap ribbons (0.82-1.0 opacity) so Anaconda Crush & Snake Tie read crisp and powerful
     const tmp = makeLayer(), tctx = tmp.getContext('2d');
     tctx.drawImage(srcCanvas, 0, 0);
-    // Create alpha mask in 'fctx': alternating thick wrap ribbons (opaque) + tapered open windows (semi-transparent)
     const bandH = h / bands;
     for (let y = 0; y < h; y++) {
       const ny = y / Math.max(1, h - 1);
-      // Keep bottom anchor & top snake head crisp while letting middle torso show through between coils
-      const headBoost = isAnaconda ? Math.max(0, 1 - ny / 0.34) : Math.max(0, 1 - ny / 0.22);
+      const headBoost = isAnaconda ? Math.max(0, 1 - ny / 0.42) : Math.max(0, 1 - ny / 0.30);
       const wave = 0.5 + 0.5 * Math.sin((y / bandH) * Math.PI * 2 + (isAnaconda ? 0.8 : 0.25));
-      // Smooth cubic feather: front ribbons = 1.0, between-coil gaps = 0.14 (keeps continuous organic wrap look)
-      const maskA = Math.min(1, Math.max(isAnaconda ? 0.12 : 0.10, Math.pow(wave, 1.35) * 1.15 + headBoost * 0.92));
+      const maskA = Math.min(1, Math.max(isAnaconda ? 0.82 : 0.78, Math.pow(wave, 1.05) * 0.32 + 0.74 + headBoost * 0.45));
       fctx.fillStyle = `rgba(255,255,255,${maskA.toFixed(3)})`;
       fctx.fillRect(0, y, w, 1);
     }
@@ -2196,19 +2437,19 @@
     fctx.globalCompositeOperation = 'source-over';
     tmp.width = 0; tmp.height = 0;
 
-    // Glow layer: keep ONLY bright lime-emerald scale highlights & glowing eyes for subtle additive sheen
+    // Glow layer: vibrant emerald scale highlights & glowing eyes for high-contrast rim/core sheen
     gctx.drawImage(srcCanvas, 0, 0);
     try {
       const gd = gctx.getImageData(0, 0, w, h);
       const px = gd.data;
       for (let i = 0; i < px.length; i += 4) {
         const a = px[i + 3];
-        if (a < 32) { px[i + 3] = 0; continue; }
+        if (a < 28) { px[i + 3] = 0; continue; }
         const r = px[i], g = px[i + 1], b = px[i + 2];
-        const isEmeraldHighlight = (g > 158 && (g - r) > 26 && (g - b) > 10);
-        const isEyeCore = (r > 205 && g > 215 && b > 120);
+        const isEmeraldHighlight = (g > 138 && (g - r) > 22 && (g - b) > 8);
+        const isEyeCore = (r > 195 && g > 205 && b > 110);
         if (isEmeraldHighlight || isEyeCore) {
-          px[i + 3] = Math.round(a * (isEyeCore ? 0.95 : 0.58));
+          px[i + 3] = Math.round(a * (isEyeCore ? 1.0 : 0.88));
         } else {
           px[i + 3] = 0;
         }
@@ -2323,12 +2564,13 @@
     } catch (_) {}
     return [];
   }
-  // Flip to false before release so suits unlock one-by-one from localStorage campaignCompletions
-  const UNLOCK_ALL_SUITS_FOR_TESTING = true;
+  // Hybrid Suit Unlock & Replay Progression (persisted cleanly in localStorage)
+  const UNLOCK_ALL_SUITS_FOR_TESTING = false;
   const SUIT_STORYBOARD_SRC = 'cobra_man_assets/suits/cobra_man_other_costumes.webp';
   const SUIT_CATALOG = [
     {
-      id: 'classic_viper', idx: 0, runReq: 0,
+      id: 'classic_viper', idx: 0, runReq: 0, hasFreeTrial: false, shortName: 'VIPER',
+      portrait: 'cobra_man_assets/suits/portrait_classic_viper.webp',
       name: 'Classic Viper', weapon: 'Martial Arts',
       fightingStyle: 'Close-quarters martial arts, wrist snake grapple & Anaconda Crush',
       shrinePowerSummary: 'King Cobra Overdrive, Medusa Gaze, Viper Pit, Venom Spit, Hypnotic Rattle & Fanged Whip',
@@ -2338,49 +2580,94 @@
       emblemOuter: '#2eff94', emblemInner: '#D4AF37', swatch: '#0E3B23', trim: '#D4AF37', icon: '🐍'
     },
     {
-      id: 'cyber_cobalt', idx: 1, runReq: 1,
+      id: 'cyber_cobalt', idx: 1, runReq: 1, hasFreeTrial: true, shortName: 'COBALT',
+      portrait: 'cobra_man_assets/suits/portrait_cyber_cobalt.webp',
       name: 'Cyber Cobalt', weapon: 'Viper Blaster',
       fightingStyle: 'Ranged Gun-Fu firing undulating cyan energy-snakes with chain shock',
       shrinePowerSummary: 'Overcharge Rounds, Twin-Barrel Split, Chain Volt Ammo & Explosive Plasma Core',
-      perk: 'Static Discharge', ability: 'Gun-Fu Snake Gun ranged energy-snakes · Static Discharge chain shock',
+      perk: 'Rapid Recharge', ability: 'Viper Blaster Gun-Fu · -20% Skill Cooldown & Static Discharge shock',
       sheet: 'cobra_man_assets/suits/cyber_cobalt.webp', portraitSlice: 1,
       tint: '#1c7cff', tintAlpha: 0.36, aura: 'rgba(54, 188, 255, 0.30)',
       emblemOuter: '#42dcff', emblemInner: '#e8f9ff', swatch: '#155ec2', trim: '#66f0ff', icon: '💠'
     },
     {
-      id: 'crimson_fang', idx: 2, runReq: 2,
+      id: 'crimson_fang', idx: 2, runReq: 1, hasFreeTrial: true, shortName: 'CRIMSON',
+      portrait: 'cobra_man_assets/suits/portrait_crimson_fang.webp',
       name: 'Crimson Fang', weapon: 'Crimson Bow & Arrows',
       fightingStyle: 'Acrobatic archery — piercing arrows & 3-arrow fan volleys; crits heal 3% HP',
       shrinePowerSummary: 'Electric Arrows, Bomb Blaster Arrows, Piercing Volley & Crimson Draw',
-      perk: 'Vampiric Strikes', ability: 'Piercing Bow & 3-Arrow Volley · Crits heal 3% HP',
+      perk: 'Lethal Precision', ability: 'Piercing Bow & Volley · +20% Damage & Vampiric crits (3% HP)',
       sheet: 'cobra_man_assets/suits/crimson_fang.webp', portraitSlice: 2,
       tint: '#d91f2e', tintAlpha: 0.35, aura: 'rgba(255, 62, 72, 0.28)',
       emblemOuter: '#ff4252', emblemInner: '#ffd866', swatch: '#991420', trim: '#ff7078', icon: '🏹'
     },
     {
-      id: 'biohazard_neon', idx: 3, runReq: 3,
+      id: 'biohazard_neon', idx: 3, runReq: 1, hasFreeTrial: false, shortName: 'BIOHAZARD',
+      portrait: 'cobra_man_assets/suits/portrait_biohazard_neon.webp',
       name: 'Biohazard Neon', weapon: 'Toxic Saber & Riot Shield',
       fightingStyle: 'Fast acid-pool saber slashes; hold/dodge raises Riot Shield (70% block & reflect)',
       shrinePowerSummary: 'Acid-Edge Mastery, Phantom Flurry, Reflective Aegis & Venom Riposte',
-      perk: 'Toxic Cloud & Shield', ability: 'Acid-pool sword slashes · Hold/Dodge blocks 70% & reflects shots',
+      perk: 'Toxic Aura & Shield', ability: 'Passive Toxic DoT Aura · Acid-pool saber & 70% Shield Reflect',
       sheet: 'cobra_man_assets/suits/biohazard_neon.webp', portraitSlice: 3,
       tint: '#94ff1a', tintAlpha: 0.34, aura: 'rgba(156, 255, 36, 0.28)',
       emblemOuter: '#a8ff2e', emblemInner: '#1c2b00', swatch: '#4a8c00', trim: '#c6ff4d', icon: '☣'
     },
     {
-      id: 'golden_sovereign', idx: 4, runReq: 4,
+      id: 'golden_sovereign', idx: 4, runReq: 2, hasFreeTrial: false, shortName: 'SOVEREIGN',
+      portrait: 'cobra_man_assets/suits/portrait_golden_sovereign.webp',
       name: 'Sovereign Gold', weapon: 'Royal Battle Axe',
       fightingStyle: 'Heavy two-handed greataxe cleaves, shockwave slams & +25% armor reduction',
       shrinePowerSummary: 'Seismic Cleave, Whirlwind Edge, Gilded Juggernaut & Royal Shatter',
-      perk: 'Royal Guard', ability: 'Two-handed Axe cleaves & shockwave slam · +25% armor reduction',
+      perk: 'Max Power · Royal Guard', ability: '+25% DMG, +20% Venom, +25% Armor & Golden Axe Shockwaves',
       sheet: 'cobra_man_assets/suits/golden_sovereign.webp', portraitSlice: 4,
       tint: '#ffc026', tintAlpha: 0.36, aura: 'rgba(255, 204, 58, 0.30)',
       emblemOuter: '#ffe066', emblemInner: '#fff8d4', swatch: '#b88200', trim: '#ffe680', icon: '👑'
     }
   ];
+  const VALID_SUIT_IDS = SUIT_CATALOG.map(s => s.id);
+  function readSuitArrayLS(key, fallback = []) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(key) || 'null');
+      if (Array.isArray(raw)) return [...new Set(raw.filter(id => VALID_SUIT_IDS.includes(id)))];
+    } catch (_) {}
+    return [...fallback];
+  }
+  function readGameClearsLS(legacyComps = 0) {
+    let ls = 0;
+    try {
+      const n = parseInt(localStorage.getItem('gameClears') || '0', 10);
+      if (Number.isFinite(n) && n >= 0) ls = n;
+    } catch (_) {}
+    return Math.max(ls, Number.isFinite(legacyComps) ? Math.max(0, Math.floor(legacyComps)) : 0);
+  }
+  function readActiveTrialLS() {
+    try {
+      const v = String(localStorage.getItem('activeTrialSuit') || '').trim();
+      return VALID_SUIT_IDS.includes(v) ? v : '';
+    } catch (_) { return ''; }
+  }
+  function persistSuitProgress() {
+    try {
+      const unlocked = [...new Set(['classic_viper', ...(Array.isArray(save.unlockedSuits) ? save.unlockedSuits : [])].filter(id => VALID_SUIT_IDS.includes(id)))];
+      const used = [...new Set((Array.isArray(save.usedFreeTrials) ? save.usedFreeTrials : []).filter(id => VALID_SUIT_IDS.includes(id)))];
+      const clears = Math.max(0, Math.floor(save.gameClears || save.campaignCompletions || 0));
+      const trial = VALID_SUIT_IDS.includes(save.activeTrialSuit) ? save.activeTrialSuit : '';
+      save.unlockedSuits = unlocked;
+      save.usedFreeTrials = used;
+      save.gameClears = clears;
+      save.campaignCompletions = clears;
+      save.activeTrialSuit = trial;
+      localStorage.setItem('unlockedSuits', JSON.stringify(unlocked));
+      localStorage.setItem('usedFreeTrials', JSON.stringify(used));
+      localStorage.setItem('gameClears', String(clears));
+      localStorage.setItem('activeTrialSuit', trial);
+    } catch (_) {}
+  }
   const defaultSave = () => ({
     coins: 0, level: 1, bestCombo: 0, muted: false, musicMuted: false, pendingUpgradeGuide: false,
-    campaignCompletions: 0, equippedSuit: 'classic_viper', runUnlockedSkills: [],
+    campaignCompletions: 0, gameClears: 0,
+    unlockedSuits: ['classic_viper'], usedFreeTrials: [], activeTrialSuit: '',
+    equippedSuit: 'classic_viper', runUnlockedSkills: [],
     upgrades: { hp: 0, dmg: 0, venom: 0, skills: 0 }
   });
   function loadSave() {
@@ -2391,15 +2678,33 @@
         const rawSk = JSON.parse(localStorage.getItem('runUnlockedSkills') || '[]');
         if (Array.isArray(rawSk)) standaloneSkills = rawSk;
       } catch (_) {}
+      const lsClears = readGameClearsLS(p && p.campaignCompletions);
+      const lsUnlocked = readSuitArrayLS('unlockedSuits', (p && Array.isArray(p.unlockedSuits)) ? p.unlockedSuits : []);
+      const unlockedSet = new Set(['classic_viper', ...lsUnlocked]);
+      if (lsClears >= 1) {
+        unlockedSet.add('cyber_cobalt');
+        unlockedSet.add('crimson_fang');
+        unlockedSet.add('biohazard_neon');
+      }
+      if (lsClears >= 2) unlockedSet.add('golden_sovereign');
+      const unlockedArr = [...unlockedSet];
+      const usedTrials = [...new Set([...readSuitArrayLS('usedFreeTrials'), ...((p && Array.isArray(p.usedFreeTrials)) ? p.usedFreeTrials : [])])].filter(id => VALID_SUIT_IDS.includes(id));
+      const activeTrial = readActiveTrialLS() || ((p && VALID_SUIT_IDS.includes(p.activeTrialSuit)) ? p.activeTrialSuit : '');
+      const cleanTrial = (activeTrial && !unlockedArr.includes(activeTrial)) ? activeTrial : '';
       if (!p) {
         const ds = defaultSave();
+        ds.gameClears = lsClears;
+        ds.campaignCompletions = lsClears;
+        ds.unlockedSuits = unlockedArr;
+        ds.usedFreeTrials = usedTrials;
+        ds.activeTrialSuit = cleanTrial;
         ds.runUnlockedSkills = [...new Set(standaloneSkills.filter(id => VALID_SKILL_IDS.includes(id)))];
         return ds;
       }
       const up = p.upgrades || {};
       const legacyCrit = Number.isFinite(up.crit) ? up.crit : 0;
-      const comps = Number.isFinite(p.campaignCompletions) ? Math.max(0, Math.floor(p.campaignCompletions)) : 0;
-      const eq = SUIT_CATALOG.some(s => s.id === p.equippedSuit && (UNLOCK_ALL_SUITS_FOR_TESTING || comps >= s.runReq)) ? p.equippedSuit : 'classic_viper';
+      const canUseEq = (sid) => UNLOCK_ALL_SUITS_FOR_TESTING || unlockedArr.includes(sid) || cleanTrial === sid;
+      const eq = (SUIT_CATALOG.some(s => s.id === p.equippedSuit) && canUseEq(p.equippedSuit)) ? p.equippedSuit : 'classic_viper';
       const mergedSkills = [
         ...(Array.isArray(p.runUnlockedSkills) ? p.runUnlockedSkills : []),
         ...standaloneSkills
@@ -2412,7 +2717,11 @@
         muted: !!p.muted,
         musicMuted: !!p.musicMuted,
         pendingUpgradeGuide: !!p.pendingUpgradeGuide,
-        campaignCompletions: comps,
+        campaignCompletions: lsClears,
+        gameClears: lsClears,
+        unlockedSuits: unlockedArr,
+        usedFreeTrials: usedTrials,
+        activeTrialSuit: cleanTrial,
         equippedSuit: eq,
         runUnlockedSkills: runSkills,
         upgrades: {
@@ -2425,25 +2734,72 @@
     } catch (_) { return defaultSave(); }
   }
   let save = loadSave();
+  persistSuitProgress();
   function persist() {
     try {
       const cleanSkills = Array.isArray(save.runUnlockedSkills)
         ? [...new Set(save.runUnlockedSkills.filter(id => VALID_SKILL_IDS.includes(id)))]
         : [];
       save.runUnlockedSkills = cleanSkills;
+      persistSuitProgress();
       localStorage.setItem(SAVE_KEY, JSON.stringify(save));
       localStorage.setItem('runUnlockedSkills', JSON.stringify(cleanSkills));
     } catch (_) {}
   }
+  function isSuitPermanentlyUnlocked(suit) {
+    if (!suit) return false;
+    if (suit.id === 'classic_viper') return true;
+    if (UNLOCK_ALL_SUITS_FOR_TESTING) return true;
+    const clears = Math.max(save.gameClears || 0, save.campaignCompletions || 0);
+    if (clears >= suit.runReq && suit.runReq > 0) return true;
+    return Array.isArray(save.unlockedSuits) && save.unlockedSuits.includes(suit.id);
+  }
+  function isSuitTrialActive(suit) {
+    return !!(suit && !isSuitPermanentlyUnlocked(suit) && save.activeTrialSuit === suit.id);
+  }
+  function hasUnusedFreeTrial(suit) {
+    if (!suit || !suit.hasFreeTrial || isSuitPermanentlyUnlocked(suit)) return false;
+    return !(Array.isArray(save.usedFreeTrials) && save.usedFreeTrials.includes(suit.id));
+  }
+  function isSuitUnlocked(suit) {
+    return isSuitPermanentlyUnlocked(suit) || isSuitTrialActive(suit);
+  }
   function getEquippedSuit() {
     const s = SUIT_CATALOG.find(item => item.id === save.equippedSuit);
-    return (s && (UNLOCK_ALL_SUITS_FOR_TESTING || (save.campaignCompletions || 0) >= s.runReq)) ? s : SUIT_CATALOG[0];
+    return (s && isSuitUnlocked(s)) ? s : SUIT_CATALOG[0];
   }
-  function isSuitUnlocked(suit) { return UNLOCK_ALL_SUITS_FOR_TESTING || (save.campaignCompletions || 0) >= suit.runReq; }
   function getUnlockedSuitCount() {
-    return UNLOCK_ALL_SUITS_FOR_TESTING
-      ? SUIT_CATALOG.length
-      : Math.min(SUIT_CATALOG.length, (save.campaignCompletions || 0) + 1);
+    return SUIT_CATALOG.filter(s => isSuitPermanentlyUnlocked(s)).length;
+  }
+  function activateSuitTrial(suit, fromAd = false) {
+    if (!suit || !suit.hasFreeTrial) return false;
+    if (!fromAd) {
+      if (!Array.isArray(save.usedFreeTrials)) save.usedFreeTrials = [];
+      if (!save.usedFreeTrials.includes(suit.id)) save.usedFreeTrials.push(suit.id);
+    }
+    save.activeTrialSuit = suit.id;
+    save.equippedSuit = suit.id;
+    hero.maxHp = getMaxHp();
+    resetHeroActionState({ clearInputs: true });
+    persist();
+    ensureEquippedSuitSheet();
+    sfx.fanfare();
+    showAdToast(fromAd ? `1-LEVEL AD TRIAL: ${suit.name.toUpperCase()}!` : `FREE 1-LEVEL TRIAL: ${suit.name.toUpperCase()}!`);
+    if (typeof renderSuitMilestoneTracker === 'function') renderSuitMilestoneTracker();
+    if (typeof renderWardrobe === 'function') renderWardrobe();
+    return true;
+  }
+  function consumeActiveSuitTrialAfterLevel() {
+    const tid = save.activeTrialSuit;
+    if (!tid) return null;
+    const trialSuit = SUIT_CATALOG.find(s => s.id === tid);
+    save.activeTrialSuit = '';
+    if (!trialSuit || !isSuitPermanentlyUnlocked(trialSuit)) {
+      save.equippedSuit = 'classic_viper';
+      ensureEquippedSuitSheet();
+    }
+    persist();
+    return trialSuit || null;
   }
   function getChapterDifficulty(lv) {
     const c = Math.max(1, Math.min(6, lv | 0));
@@ -2462,17 +2818,24 @@
     return 120 + save.upgrades.hp * 35;
   }
   function getBaseDmg() {
-    return Math.round(16 + save.upgrades.dmg * 6);
+    let d = 16 + save.upgrades.dmg * 6;
+    const sid = getEquippedSuit().id;
+    if (sid === 'crimson_fang') d *= 1.20; // Lethal Precision perk
+    else if (sid === 'golden_sovereign') d *= 1.25; // Max Power perk
+    return Math.round(d);
   }
   function getVenomMult() {
     let m = 1.0 + (save.upgrades.venom || 0) * 0.15;
-    if (getEquippedSuit().id === 'classic_viper') m *= 1.15; // Venom Surge perk
+    const sid = getEquippedSuit().id;
+    if (sid === 'classic_viper') m *= 1.15; // Venom Surge perk
+    else if (sid === 'golden_sovereign') m *= 1.20; // Royal Venom boost
     return m;
   }
   function getCritChance() { return 0.12 + (save.upgrades.skills || 0) * 0.05; }
   function getHeavyMult() { return 1.0 + (save.upgrades.skills || 0) * 0.08; }
   function getCooldownMult() {
     let m = 1.0;
+    if (getEquippedSuit().id === 'cyber_cobalt') m *= 0.80; // Rapid Recharge perk (-20% skill cooldown)
     if (typeof overdriveTimer !== 'undefined' && overdriveTimer > 0) m *= 0.60;
     return m;
   }
@@ -2604,7 +2967,7 @@
   const sfx = {
     ctx: null, noiseBuf: null, reverb: null, distCurve: null, guitarCurve: null,
     sfxGain: null, bgmGain: null, masterCompressor: null,
-    _activeVoices: 0, _maxVoices: 10, _lastAt: {},
+    _activeVoices: 0, _maxVoices: 16, _lastAt: {},
     unlock() {
       try {
         if (!this.ctx) {
@@ -2623,7 +2986,7 @@
 
           // Separated SFX bus & dedicated anti-mud musicGain bus (never bypasses masterCompressor!)
           this.sfxGain = this.ctx.createGain();
-          this.sfxGain.gain.value = save.muted ? 0.0 : 1.0;
+          this.sfxGain.gain.value = save.muted ? 0.0 : 1.18;
           this.sfxGain.connect(this.masterCompressor);
 
           // Anti-mud mid-scoop EQ: -4dB @ 1000Hz (Q=1.0) so punches, snake hisses & clangs cut straight through
@@ -2674,9 +3037,13 @@
           this.distCurve = mkCurve(22);
           this.guitarCurve = mkCurve(42);
         }
-        if (this.ctx.state === 'suspended') this.ctx.resume();
+        if (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted') {
+          this.ctx.resume().catch(() => {});
+        }
         this.syncBuses();
-        musicManager.ensureStarted();
+        if (typeof musicManager !== 'undefined' && musicManager && musicManager.ensureStarted) {
+          musicManager.ensureStarted();
+        }
       } catch (_) {}
     },
     syncBuses() {
@@ -2685,15 +3052,23 @@
       const vidPaused = (typeof musicManager !== 'undefined' && musicManager && musicManager.pausedForVideo);
       const vidMusicOn = (typeof musicManager !== 'undefined' && musicManager && musicManager.videoScoreActive);
       if (this.sfxGain) {
-        this.sfxGain.gain.setTargetAtTime((save.muted || vidPaused) ? 0.0 : 1.0, now, 0.025);
+        this.sfxGain.gain.setTargetAtTime((save.muted || vidPaused) ? 0.0 : 1.18, now, 0.025);
       }
       if (this.musicGain) {
         const bgmTarget = (save.muted || save.musicMuted || (vidPaused && !vidMusicOn)) ? 0.0 : 1.0;
         this.musicGain.gain.setTargetAtTime(bgmTarget, now, 0.06);
       }
     },
+    _isVideoMuted() {
+      return typeof musicManager !== 'undefined' && musicManager && musicManager.pausedForVideo;
+    },
     _acquire(tag, minGapMs = 36, holdMs = 180) {
-      if (!this.ctx || this.ctx.state !== 'running' || save.muted) return false;
+      if (save.muted || this._isVideoMuted()) return false;
+      if (!this.ctx) return false;
+      if (this.ctx.state !== 'running') {
+        try { this.ctx.resume().catch(() => {}); } catch (_) {}
+        return false;
+      }
       const now = performance.now();
       if (this._lastAt[tag] && (now - this._lastAt[tag]) < minGapMs) return false;
       if (this._activeVoices >= this._maxVoices) return false;
@@ -2702,7 +3077,35 @@
       setTimeout(() => { if (this._activeVoices > 0) this._activeVoices--; }, holdMs);
       return true;
     },
-    _ready() { return !save.muted && this.ctx && this.ctx.state === 'running' && this._acquire('fx', 22, 160); },
+    _ready(tag = 'fx', minGapMs = 22, holdMs = 160) {
+      return !save.muted && !this._isVideoMuted() && !!this.ctx && this._acquire(tag, minGapMs, holdMs);
+    },
+    _readyAbility(tag, minGapMs = 24, holdMs = 260, retryFn = null) {
+      if (save.muted || this._isVideoMuted()) return false;
+      if (!this.ctx) {
+        try { this.unlock(); } catch (_) {}
+        if (!this.ctx) return false;
+      }
+      if (this.ctx.state !== 'running') {
+        try {
+          const p = this.ctx.resume();
+          if (retryFn && p && typeof p.then === 'function') {
+            p.then(() => {
+              if (!save.muted && !this._isVideoMuted() && this.ctx && this.ctx.state === 'running') {
+                retryFn();
+              }
+            }).catch(() => {});
+          }
+        } catch (_) {}
+        return false;
+      }
+      const now = performance.now();
+      if (this._lastAt[tag] && (now - this._lastAt[tag]) < minGapMs) return false;
+      this._lastAt[tag] = now;
+      this._activeVoices = Math.min(this._maxVoices + 4, this._activeVoices + 1);
+      setTimeout(() => { if (this._activeVoices > 0) this._activeVoices--; }, holdMs);
+      return true;
+    },
     // Disconnect one-shot source & auxiliary nodes once playback finishes to prevent WebView audio graph leaks
     _cleanupOnEnd(node, extras) {
       if (!node) return;
@@ -3105,8 +3508,306 @@
       });
       // Falling stone debris clatter
       this.stoneCrunch();
+    },
+    lightning(intensity = 1) {
+      if (!this._readyAbility('lightning', 32, 260)) return;
+      const t = this.ctx.currentTime;
+      const out = this.sfxGain || this.ctx.destination;
+      const vol = Math.max(0.5, Math.min(1.3, intensity));
+      // Electric arc pitch-snap sawtooth
+      const o = this.ctx.createOscillator(); const bp = this.ctx.createBiquadFilter(); const g = this.ctx.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(2400, t);
+      o.frequency.setValueAtTime(720, t + 0.025);
+      o.frequency.setValueAtTime(2950, t + 0.055);
+      o.frequency.exponentialRampToValueAtTime(160, t + 0.22);
+      bp.type = 'bandpass'; bp.frequency.setValueAtTime(1850, t); bp.Q.value = 1.6;
+      g.gain.setValueAtTime(0.30 * vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+      o.connect(bp); bp.connect(g); g.connect(out);
+      const r = this._sendRev(g, 0.26);
+      this._cleanupOnEnd(o, [bp, g, r]);
+      o.start(t); o.stop(t + 0.26);
+      // High-voltage crackle noise burst
+      if (this.noiseBuf) {
+        const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
+        const hp = this.ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2600;
+        const ng = this.ctx.createGain();
+        ng.gain.setValueAtTime(0.34 * vol, t);
+        ng.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+        src.connect(hp); hp.connect(ng); ng.connect(out);
+        this._cleanupOnEnd(src, [hp, ng]);
+        src.start(t); src.stop(t + 0.16);
+      }
+      // Sub-punch snap for thunder weight
+      const sub = this.ctx.createOscillator(); const sg = this.ctx.createGain();
+      sub.type = 'sine'; sub.frequency.setValueAtTime(135, t); sub.frequency.exponentialRampToValueAtTime(38, t + 0.16);
+      sg.gain.setValueAtTime(0.34 * vol, t); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      sub.connect(sg); sg.connect(out);
+      this._cleanupOnEnd(sub, [sg]);
+      sub.start(t); sub.stop(t + 0.20);
+    },
+    anacondaSlam() {
+      if (!this._readyAbility('anaconda_slam', 45, 360)) return;
+      if (typeof musicManager !== 'undefined') musicManager.duck(0.36, 120, 260);
+      const t = this.ctx.currentTime;
+      const out = this.sfxGain || this.ctx.destination;
+      const sub = this.ctx.createOscillator(); const sg = this.ctx.createGain();
+      sub.type = 'sine'; sub.frequency.setValueAtTime(132, t); sub.frequency.exponentialRampToValueAtTime(30, t + 0.36);
+      sg.gain.setValueAtTime(0.76, t); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.40);
+      sub.connect(sg); sg.connect(out);
+      const r = this._sendRev(sg, 0.38);
+      this._cleanupOnEnd(sub, [sg, r]);
+      sub.start(t); sub.stop(t + 0.42);
+      if (this.noiseBuf) {
+        const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
+        const lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(1150, t); lp.frequency.exponentialRampToValueAtTime(180, t + 0.24);
+        const ng = this.ctx.createGain(); ng.gain.setValueAtTime(0.48, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+        src.connect(lp); lp.connect(ng); ng.connect(out);
+        this._cleanupOnEnd(src, [lp, ng]);
+        src.start(t); src.stop(t + 0.28);
+      }
+    },
+    explosion(intensity = 1) {
+      if (!this._readyAbility('explosion', 40, 380)) return;
+      if (typeof musicManager !== 'undefined') musicManager.duck(0.38, 130, 280);
+      const t = this.ctx.currentTime;
+      const out = this.sfxGain || this.ctx.destination;
+      const vol = Math.max(0.55, Math.min(1.25, intensity));
+      const sub = this.ctx.createOscillator(); const sg = this.ctx.createGain();
+      sub.type = 'sine'; sub.frequency.setValueAtTime(140, t); sub.frequency.exponentialRampToValueAtTime(24, t + 0.44);
+      sg.gain.setValueAtTime(0.74 * vol, t); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+      sub.connect(sg); sg.connect(out);
+      const r = this._sendRev(sg, 0.42);
+      this._cleanupOnEnd(sub, [sg, r]);
+      sub.start(t); sub.stop(t + 0.50);
+      if (this.noiseBuf) {
+        const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
+        const lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(2200, t); lp.frequency.exponentialRampToValueAtTime(140, t + 0.36);
+        const ng = this.ctx.createGain(); ng.gain.setValueAtTime(0.56 * vol, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+        src.connect(lp); lp.connect(ng); ng.connect(out);
+        this._cleanupOnEnd(src, [lp, ng]);
+        src.start(t); src.stop(t + 0.40);
+      }
+    },
+    // Helper layers used by centralized playAbilitySFX(abilityName, phase)
+    _tone(type, f0, f1, dur, vol, delay = 0, outNode = null, rev = 0) {
+      const t0 = this.ctx.currentTime + delay;
+      const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(Math.max(20, f0), t0);
+      if (f1 != null && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur);
+      g.gain.setValueAtTime(0.001, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.012, dur * 0.2));
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+      o.connect(g); g.connect(outNode || this.sfxGain || this.ctx.destination);
+      const r = rev > 0 ? this._sendRev(g, rev) : null;
+      this._cleanupOnEnd(o, [g, r]);
+      o.start(t0); o.stop(t0 + dur + 0.02);
+    },
+    _noise(filterType, f0, f1, q, dur, vol, delay = 0, rev = 0) {
+      if (!this.noiseBuf) return;
+      const t0 = this.ctx.currentTime + delay;
+      const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
+      const f = this.ctx.createBiquadFilter(); f.type = filterType; f.Q.value = q;
+      f.frequency.setValueAtTime(Math.max(40, f0), t0);
+      if (f1 != null && f1 !== f0) f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.014, dur * 0.2));
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+      src.connect(f); f.connect(g); g.connect(this.sfxGain || this.ctx.destination);
+      const r = rev > 0 ? this._sendRev(g, rev) : null;
+      this._cleanupOnEnd(src, [f, g, r]);
+      src.start(t0); src.stop(t0 + dur + 0.02);
+    },
+    _fmClang(carHz, modHz, modAmt, dur, vol, delay = 0, rev = 0.34) {
+      const t0 = this.ctx.currentTime + delay;
+      const mod = this.ctx.createOscillator(); const mg = this.ctx.createGain();
+      const car = this.ctx.createOscillator(); const cg = this.ctx.createGain();
+      const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = carHz * 1.15; bp.Q.value = 3.0;
+      mod.type = 'square'; mod.frequency.value = modHz;
+      mg.gain.setValueAtTime(modAmt, t0); mg.gain.exponentialRampToValueAtTime(12, t0 + dur);
+      car.type = 'triangle'; car.frequency.setValueAtTime(carHz, t0); car.frequency.exponentialRampToValueAtTime(carHz * 0.92, t0 + dur);
+      cg.gain.setValueAtTime(vol, t0); cg.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+      mod.connect(mg); mg.connect(car.frequency); car.connect(bp); bp.connect(cg); cg.connect(this.sfxGain || this.ctx.destination);
+      const r = rev > 0 ? this._sendRev(cg, rev) : null;
+      this._cleanupOnEnd(mod, [mg]);
+      this._cleanupOnEnd(car, [bp, cg, r]);
+      mod.start(t0); car.start(t0); mod.stop(t0 + dur + 0.02); car.stop(t0 + dur + 0.02);
+    },
+    playAbilitySFX(abilityName, phase = 'cast', _retried = false) {
+      const key = String(abilityName || '').toLowerCase().trim().replace(/\s+/g, '_');
+      const ph = phase === 'hit' || phase === 'impact' ? 'hit' : 'cast';
+      const tag = `ab_${key}_${ph}`;
+      const minGap = (key === 'viper_blaster' || key === 'crimson_bow' || key === 'toxic_saber') ? 40 : 48;
+      const retry = _retried ? null : () => this.playAbilitySFX(abilityName, phase, true);
+      if (!this._readyAbility(tag, minGap, ph === 'hit' ? 360 : 280, retry)) return false;
+      const duck = (amt = 0.36, hold = 120, rec = 250) => {
+        if (typeof musicManager !== 'undefined' && musicManager && musicManager.duck) musicManager.duck(amt, hold, rec);
+      };
+      switch (key) {
+        case 'fang_breaker':
+          if (ph === 'cast') {
+            // Sharp metallic fang slash + upward rush whoosh
+            this._noise('bandpass', 3200, 520, 2.2, 0.22, 0.50, 0, 0.22);
+            this._fmClang(1260, 610, 420, 0.22, 0.38, 0.01, 0.28);
+            this._tone('sawtooth', 520, 150, 0.16, 0.22, 0.02);
+          } else {
+            // Heavy low-end bone-crunch thud + metallic shatter ring
+            duck(0.42, 140, 280);
+            this._tone('sine', 148, 30, 0.36, 0.85, 0, null, 0.38);
+            this._noise('bandpass', 920, 260, 1.3, 0.16, 0.68, 0, 0.32);
+            this._noise('bandpass', 2400, 680, 1.8, 0.10, 0.52, 0.03);
+            this._fmClang(980, 490, 520, 0.28, 0.42, 0.0, 0.38);
+          }
+          break;
+        case 'serpent_spit':
+          if (ph === 'cast') {
+            // Pressurized hiss / launch whoosh
+            this._noise('bandpass', 2100, 5800, 2.8, 0.26, 0.54, 0, 0.22);
+            this._noise('highpass', 3800, 2100, 1.2, 0.18, 0.32, 0.06);
+            this._tone('triangle', 320, 920, 0.12, 0.24, 0);
+            this._tone('sine', 180, 68, 0.14, 0.34, 0.05);
+          } else {
+            // Sizzling acid/venom splat impact
+            duck(0.32, 100, 220);
+            this._tone('sine', 290, 62, 0.18, 0.52, 0);
+            this._noise('highpass', 3200, 1900, 1.1, 0.34, 0.48, 0.01, 0.28);
+            this._noise('bandpass', 1500, 4200, 3.4, 0.18, 0.36, 0.05);
+            this._tone('sawtooth', 760, 210, 0.14, 0.18, 0.02);
+            this._noise('highpass', 4800, 2600, 1.5, 0.16, 0.28, 0.14);
+          }
+          break;
+        case 'venom_parry':
+          if (ph === 'cast') {
+            // Crisp metallic clang/deflect ring + rising guard hum
+            this._fmClang(1420, 720, 540, 0.32, 0.50, 0, 0.40);
+            this._tone('sine', 2140, 1980, 0.28, 0.28, 0.01);
+            this._noise('highpass', 3200, 5600, 1.6, 0.14, 0.24, 0);
+          } else {
+            // Deflect ring + electric counter-pulse burst
+            duck(0.36, 120, 250);
+            this._fmClang(1640, 810, 620, 0.28, 0.52, 0, 0.42);
+            this._tone('sawtooth', 2600, 220, 0.24, 0.34, 0.02);
+            this._tone('sine', 165, 36, 0.26, 0.68, 0.01, null, 0.32);
+            this._noise('highpass', 2800, 1200, 1.4, 0.20, 0.46, 0.02);
+          }
+          break;
+        case 'coil_storm':
+          if (ph === 'cast') {
+            // Swirling wind / energy hum rising into charge
+            this._noise('bandpass', 420, 2900, 2.6, 0.34, 0.46, 0, 0.32);
+            this._tone('sawtooth', 180, 880, 0.30, 0.24, 0);
+            this._tone('sine', 360, 1320, 0.28, 0.22, 0.02);
+          } else {
+            // Rapid multi-hit whip/crack bursts + thunder discharge
+            duck(0.42, 160, 300);
+            this._tone('sine', 150, 30, 0.38, 0.78, 0, null, 0.40);
+            for (let i = 0; i < 4; i++) {
+              const d = i * 0.055;
+              this._noise('highpass', 2400 + i * 380, 1200, 1.6, 0.09, 0.46 - i * 0.06, d, 0.18);
+              this._tone('sawtooth', 1950 + (i % 2) * 520, 260, 0.11, 0.26 - i * 0.03, d);
+            }
+            this._fmClang(1120, 560, 440, 0.20, 0.32, 0.04, 0.30);
+          }
+          break;
+        case 'tidal_venom':
+          if (ph === 'cast') {
+            // Deep surging wave crash build + resonant hiss crest
+            duck(0.32, 120, 260);
+            this._noise('lowpass', 280, 1950, 1.0, 0.36, 0.56, 0, 0.40);
+            this._tone('sine', 78, 126, 0.26, 0.46, 0);
+            this._noise('bandpass', 1800, 3800, 2.2, 0.28, 0.36, 0.05);
+          } else {
+            // Booming sub-bass splash / shockwave impact
+            duck(0.44, 150, 300);
+            this._tone('sine', 120, 26, 0.46, 0.88, 0, null, 0.46);
+            this._noise('lowpass', 2400, 220, 0.9, 0.40, 0.62, 0, 0.44);
+            this._noise('highpass', 2600, 900, 1.2, 0.26, 0.42, 0.03);
+            this._tone('triangle', 220, 54, 0.24, 0.34, 0.01);
+          }
+          break;
+        case 'anaconda_crush':
+          if (ph === 'cast') {
+            this._noise('bandpass', 1800, 4400, 2.5, 0.20, 0.44, 0);
+            this._tone('sawtooth', 980, 190, 0.16, 0.28, 0);
+          } else {
+            duck(0.44, 160, 300);
+            this._tone('sine', 128, 28, 0.52, 0.86, 0, null, 0.45);
+            [0.0, 0.085, 0.19].forEach((delay, idx) => {
+              this._noise('bandpass', 580 + idx * 320, 260, 1.4, 0.11, idx === 0 ? 0.62 : 0.40, delay, 0.22);
+            });
+          }
+          break;
+        case 'snake_tie':
+          if (ph === 'cast') {
+            this._tone('sawtooth', 1750, 280, 0.14, 0.30, 0);
+            this._noise('highpass', 1900, 3800, 1.8, 0.11, 0.40, 0.03);
+          } else {
+            this._tone('triangle', 260, 58, 0.14, 0.52, 0);
+            this._noise('bandpass', 1950, 740, 2.0, 0.10, 0.42, 0);
+          }
+          break;
+        case 'royal_slam':
+          if (ph === 'cast') {
+            this._noise('bandpass', 980, 240, 1.3, 0.24, 0.48, 0, 0.24);
+            this._fmClang(680, 340, 300, 0.20, 0.30, 0.01, 0.28);
+          } else {
+            duck(0.42, 140, 280);
+            this._tone('sine', 122, 26, 0.42, 0.84, 0, null, 0.44);
+            this._noise('lowpass', 1400, 180, 1.1, 0.32, 0.58, 0, 0.36);
+            this._fmClang(840, 420, 420, 0.28, 0.38, 0, 0.42);
+          }
+          break;
+        case 'viper_blaster':
+          if (ph === 'cast') {
+            this._tone('sawtooth', 1680, 240, 0.13, 0.30, 0);
+            this._tone('square', 920, 180, 0.09, 0.16, 0);
+            this._noise('highpass', 2800, 1400, 1.8, 0.07, 0.22, 0);
+          } else {
+            this._tone('sawtooth', 2200, 210, 0.14, 0.26, 0);
+            this._noise('highpass', 2600, 1600, 1.6, 0.10, 0.30, 0);
+          }
+          break;
+        case 'crimson_bow':
+          if (ph === 'cast') {
+            this._tone('triangle', 540, 160, 0.10, 0.32, 0);
+            this._noise('bandpass', 3600, 920, 2.6, 0.12, 0.32, 0.01);
+          } else {
+            this._tone('triangle', 220, 62, 0.12, 0.48, 0);
+            this._noise('bandpass', 1800, 640, 1.6, 0.08, 0.36, 0);
+          }
+          break;
+        case 'toxic_saber':
+          if (ph === 'cast') {
+            this._noise('bandpass', 2600, 740, 2.2, 0.16, 0.38, 0);
+            this._tone('sawtooth', 420, 960, 0.11, 0.16, 0);
+          } else {
+            this._noise('highpass', 3000, 1800, 1.4, 0.18, 0.34, 0);
+            this._tone('sine', 190, 54, 0.12, 0.42, 0);
+          }
+          break;
+        case 'king_cobra':
+          duck(0.36, 120, 250);
+          this._tone('sawtooth', 165, 58, 0.34, 0.42, 0, null, 0.38);
+          this._noise('bandpass', 2400, 4800, 2.4, 0.22, 0.38, 0.02);
+          this._tone('sine', 784, 1046.5, 0.22, 0.20, 0.03, null, 0.32);
+          break;
+        default:
+          this.whoosh('heavy');
+          return false;
+      }
+      return true;
     }
   };
+  function playAbilitySFX(abilityName, phase = 'cast') {
+    try {
+      sfx.unlock();
+      return sfx.playAbilitySFX(abilityName, phase);
+    } catch (_) {
+      return false;
+    }
+  }
 
   /* ───── 0 KB PROCEDURAL WEB AUDIO SOUNDTRACK ENGINE ─────
      - Anti-mud mix: musicMidScoop (-4dB @ 1kHz, Q=1.0) -> musicDuckGain -> musicGain -> masterCompressor
@@ -3265,24 +3966,41 @@
     pausedForVideo: false,
     videoScoreActive: false,
 
-    pauseForVideo(scoreCue = null) {
+    pauseForVideo() {
       this.pausedForVideo = true;
-      if (scoreCue) {
-        this.videoScoreActive = true;
-        sfx.syncBuses();
-        const sameAtmo = (this.mode === 'atmo' && this.atmoKey === (scoreCue === 'cutscene' ? 'trailer' : scoreCue) && this.atmoBus);
-        this.play(scoreCue, { forceRestart: !sameAtmo });
-      } else {
-        this.videoScoreActive = false;
-        sfx.syncBuses();
-        this.syncVolume();
+      this.videoScoreActive = false;
+      // Immediately mute background siren/alarm & music bus so video audio plays cleanly
+      sfx.syncBuses();
+      this.syncVolume();
+      if (this.atmoBus && sfx.ctx) {
+        try {
+          const now = sfx.ctx.currentTime;
+          this.atmoBus.gain.cancelScheduledValues(now);
+          this.atmoBus.gain.setTargetAtTime(0.0001, now, 0.03);
+        } catch (_) {}
+      }
+      if (this.activeBus && sfx.ctx) {
+        try {
+          const now = sfx.ctx.currentTime;
+          this.activeBus.gain.cancelScheduledValues(now);
+          this.activeBus.gain.setTargetAtTime(0.0001, now, 0.03);
+        } catch (_) {}
       }
     },
     resumeFromVideo() {
+      if (!this.pausedForVideo && !this.videoScoreActive) return;
       this.pausedForVideo = false;
       this.videoScoreActive = false;
       sfx.syncBuses();
       this.syncVolume();
+      if (this.atmoBus && sfx.ctx && !this._isMutedNow()) {
+        try {
+          const prof = ATMOSPHERIC_CUES[this.atmoKey] || ATMOSPHERIC_CUES.trailer;
+          const now = sfx.ctx.currentTime;
+          this.atmoBus.gain.cancelScheduledValues(now);
+          this.atmoBus.gain.setTargetAtTime(prof.vol, now, 0.14);
+        } catch (_) {}
+      }
     },
 
     // Transient ducking: duck musicDuckGain by 35% for 120ms, recover smoothly over 250ms
@@ -3936,9 +4654,19 @@
   }
   function pruneBuffer() { while (buffer.length && buffer[0].expires < nowMs) buffer.shift(); }
 
+  const _touchCleanups = [];
   function bindTouchBtn(id, onDown, onUp) {
     const el = document.getElementById(id);
+    if (!el) return;
     const activeIds = new Set();
+    const forceRelease = () => {
+      if (activeIds.size > 0 || el.classList.contains('pressed')) {
+        activeIds.clear();
+        el.classList.remove('pressed');
+        if (onUp) onUp();
+      }
+    };
+    _touchCleanups.push(forceRelease);
     el.addEventListener('pointerdown', (e) => {
       e.preventDefault(); sfx.unlock();
       activeIds.add(e.pointerId); el.classList.add('pressed');
@@ -3946,14 +4674,30 @@
       onDown();
     }, { passive: false });
     const up = (e) => {
-      if (!activeIds.has(e.pointerId) && e.type !== 'pointercancel') return;
-      activeIds.delete(e.pointerId);
-      if (activeIds.size === 0) { el.classList.remove('pressed'); if (onUp) onUp(); }
+      if (e && !activeIds.has(e.pointerId) && e.type !== 'pointercancel' && e.type !== 'lostpointercapture') return;
+      if (e && e.pointerId != null) activeIds.delete(e.pointerId);
+      if (activeIds.size === 0 || (e && (e.type === 'pointercancel' || e.type === 'lostpointercapture'))) {
+        activeIds.clear();
+        el.classList.remove('pressed');
+        if (onUp) onUp();
+      }
     };
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
     el.addEventListener('lostpointercapture', up);
   }
+  function releaseAllTouchInputs() {
+    for (let i = 0; i < _touchCleanups.length; i++) _touchCleanups[i]();
+    input.left = false; input.right = false; input.dodgeHeld = false;
+    strikeHeld = false;
+    buffer.length = 0;
+    heldKeys.clear();
+    document.querySelectorAll('.super-skill-btn.pressed, .ctrl-btn.pressed').forEach(b => b.classList.remove('pressed'));
+  }
+  window.addEventListener('blur', () => {
+    releaseAllTouchInputs();
+    resetHeroActionState({ clearInputs: false });
+  });
   bindTouchBtn('btnLeft', () => { input.left = true; }, () => { input.left = false; });
   bindTouchBtn('btnRight', () => { input.right = true; }, () => { input.right = false; });
   let strikeHeld = false;
@@ -4056,13 +4800,14 @@
   /* ═══════════════════════════════════════════════════════════
    *  WORLD STATE & FIXED-SIZE ZERO-CHURN OBJECT POOLS
    * ═══════════════════════════════════════════════════════════ */
-  const PARTICLE_POOL_SIZE = 60;
-  const FLOATER_POOL_SIZE = 15;
+  const PARTICLE_POOL_SIZE = 96;
+  const FLOATER_POOL_SIZE = 16;
   const PROJECTILE_POOL_SIZE = 28;
   const VENOM_ORB_POOL_SIZE = 24;
-  const MAX_SLASHES = 10;
-  const MAX_SHOCKWAVES = 8;
-  const MAX_IMPACTS = 6;
+  const MAX_SLASHES = 14;
+  const MAX_SHOCKWAVES = 12;
+  const MAX_IMPACTS = 10;
+  const MAX_SCORCHES = 6;
   const MAX_AFTERIMAGES = 6;
   const RAIN_DROP_COUNT = 44;
 
@@ -4091,7 +4836,7 @@
   let minigunRecoil = 0, minigunShotCount = 0, minigunFiringFlash = 0, minigunBarrelAngle = 0, minigunAimAngle = 0;
   let adToastTimer = null;
   let spikes = [], enemies = [];
-  let slashes = [], lightnings = [], shockwaves = [], impacts = [], coins = [];
+  let slashes = [], lightnings = [], shockwaves = [], impacts = [], coins = [], groundScorches = [];
   let dustMotes = [], pendingWaves = [], waveIndex = 0;
   let torchSpots = [150, 420, 690, 960, 1230];
   let bannerSpots = [285, 555, 825, 1095];
@@ -4099,7 +4844,7 @@
 
   // Pre-allocated fixed-size object pools (zero per-frame {} allocation, zero .shift()/.splice() churn)
   const particles = Array.from({ length: PARTICLE_POOL_SIZE }, () => ({
-    active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 0.5, r: 3, color: '#fff', grav: 400, shard: false, dust: false, ang: 0
+    active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 0.5, r: 3, color: '#fff', grav: 400, shard: false, dust: false, spark: false, ang: 0
   }));
   let particleCursor = 0;
   const floaters = Array.from({ length: FLOATER_POOL_SIZE }, () => ({
@@ -4125,7 +4870,12 @@
     for (let i = 0; i < FLOATER_POOL_SIZE; i++) floaters[i].active = false;
     for (let i = 0; i < PROJECTILE_POOL_SIZE; i++) projectiles[i].active = false;
     for (let i = 0; i < VENOM_ORB_POOL_SIZE; i++) { venomOrbs[i].active = false; venomOrbs[i].target = null; }
+    groundScorches.length = 0;
     particleCursor = 0; floaterCursor = 0; projectileCursor = 0; venomOrbCursor = 0;
+  }
+  function spawnGroundScorch(x, r = 90, color = '#2eff94') {
+    if (groundScorches.length >= MAX_SCORCHES) groundScorches.shift();
+    groundScorches.push({ x, r, color, life: 1.6, maxLife: 1.6 });
   }
   function allocParticle() {
     for (let i = 0; i < PARTICLE_POOL_SIZE; i++) {
@@ -4239,15 +4989,34 @@
     x: 200, y: GROUND_Y, vx: 0, vy: 0, w: 74, h: 204,
     facing: 1, grounded: true, onWall: 0, wallStickTimer: 0, coyoteTimer: 0, jumpsLeft: 2,
     hp: 120, maxHp: 120, hpTrail: 120, invuln: 0, hurtTimer: 0,
-    action: 'idle', atkType: null, atkTimer: 0, atkDur: 0, atkHitIds: new Set(),
+    action: 'idle', atkType: null, atkTimer: 0, atkDur: 0, atkStartedAt: 0, isRangedShot: false, atkHitIds: new Set(),
     comboStep: 0, comboReset: 0, wallKickWindow: 0,
-    dodgeTimer: 0, dodgeCooldown: 0, dodgeDidParry: false, parryBuff: 0, rageTimer: 0,
+    dodgeTimer: 0, dodgeStartedAt: 0, dodgeCooldown: 0, dodgeDidParry: false, parryBuff: 0, rageTimer: 0,
+    hurtStartedAt: 0,
     wristThrowTimer: 0, wristThrowMax: 0.38,
     skillAnim: null, venomParryTimer: 0, viperBlastFlash: 0,
     bowDrawFlash: 0, riotShieldActive: false, axeSlamFlash: 0,
     viperShotCount: 0, riposteCharged: false,
     pose: 'idle', animT: 0, afterimages: []
   };
+  function resetHeroActionState({ clearInputs = false } = {}) {
+    hero.action = 'idle';
+    hero.atkType = null;
+    hero.atkTimer = 0;
+    hero.atkDur = 0;
+    hero.atkStartedAt = 0;
+    hero.isRangedShot = false;
+    hero.atkHitIds.clear();
+    hero.hurtTimer = 0;
+    hero.hurtStartedAt = 0;
+    hero.dodgeTimer = 0;
+    hero.dodgeStartedAt = 0;
+    hero.skillAnim = null;
+    hero.riotShieldActive = false;
+    hero.wristThrowTimer = 0;
+    if (clearInputs) releaseAllTouchInputs();
+    else document.querySelectorAll('.super-skill-btn.pressed, .ctrl-btn.pressed').forEach(b => b.classList.remove('pressed'));
+  }
 
   const BOSS_NAMES = ['SHADOW FANG', 'THE ARMORY WARDEN', 'BIO-LAB ABOMINATION', 'IRON VIPER MECH', 'DOCK CAPTAIN VANE', 'DR. FANG (APEX MECH)'];
   const ROOM_META = [
@@ -4292,9 +5061,9 @@
 
     const lv = save.level, scale = 1 + (lv - 1) * 0.28;
     hero.x = 180; hero.y = GROUND_Y; hero.vx = 0; hero.vy = 0; hero.facing = 1;
-    hero.grounded = true; hero.onWall = 0; hero.jumpsLeft = 2; hero.action = 'idle';
-    hero.atkType = null; hero.atkTimer = 0; hero.dodgeTimer = 0; hero.hurtTimer = 0;
-    hero.invuln = 0.5; hero.comboStep = 0; hero.wallKickWindow = 0; hero.wristThrowTimer = 0;
+    hero.grounded = true; hero.onWall = 0; hero.jumpsLeft = 2;
+    resetHeroActionState({ clearInputs: true });
+    hero.invuln = 0.5; hero.comboStep = 0; hero.wallKickWindow = 0;
     hero.maxHp = getMaxHp();
     hero.hp = (idx === 0 || idx === 3) ? hero.maxHp : Math.min(hero.maxHp, hero.hp + Math.round(hero.maxHp * 0.25));
     hero.hpTrail = hero.hp;
@@ -4533,47 +5302,49 @@
     p.x = src.x; p.y = src.y; p.vx = src.vx; p.vy = src.vy;
     p.life = src.life; p.maxLife = src.maxLife || src.life || 0.5;
     p.r = src.r; p.color = src.color; p.grav = src.grav || 0;
-    p.shard = !!src.shard; p.dust = !!src.dust; p.ang = src.ang || 0;
+    p.shard = !!src.shard; p.dust = !!src.dust; p.spark = !!src.spark; p.ang = src.ang || 0;
   }
-  function spawnBurst(x, y, count, color, speed = 260, upBias = 0) {
-    const n = Math.min(count, 14);
+  function spawnBurst(x, y, count, color, speed = 260, upBias = 0, opts = {}) {
+    const n = Math.min(count, 18);
+    const asSparks = opts.spark !== false && speed >= 220;
     for (let i = 0; i < n; i++) {
-      const ang = Math.random() * Math.PI * 2;
-      const spd = (0.3 + Math.random() * 0.95) * speed;
+      const ang = opts.dir != null ? (opts.dir + (Math.random() - 0.5) * (opts.spread || 1.35)) : (Math.random() * Math.PI * 2);
+      const spd = (0.38 + Math.random() * 0.92) * speed;
       const p = allocParticle();
       p.active = true; p.x = x; p.y = y; p.vx = Math.cos(ang) * spd; p.vy = Math.sin(ang) * spd - upBias;
-      p.life = 0.2 + Math.random() * 0.3; p.maxLife = 0.5; p.r = 2.8 + Math.random() * 4.2;
-      p.color = color; p.grav = 400; p.shard = false; p.dust = false; p.ang = 0;
+      p.life = (asSparks ? 0.16 : 0.22) + Math.random() * 0.24; p.maxLife = 0.46; p.r = (asSparks ? 2.6 : 3.2) + Math.random() * 3.8;
+      p.color = color; p.grav = asSparks ? 520 : 400; p.shard = false; p.dust = false; p.spark = asSparks; p.ang = 0;
     }
   }
   function spawnDebris(x, y, count, mat = 'wood') {
-    const n = Math.min(count, 12);
-    const palette = mat === 'wood' ? ['#a6672d', '#6e3d18', '#d49552'] : ['#c79b68', '#8c603d', '#e6c598'];
+    const n = Math.min(count, 14);
+    const palette = mat === 'wood' ? ['#b87333', '#6e3d18', '#e6a55c']
+      : (mat === 'metal' ? ['#d4e4f2', '#6d7c8a', '#ffe899'] : ['#d9b280', '#8c603d', '#f2dbb8']);
     for (let i = 0; i < n; i++) {
       const p = allocParticle();
       p.active = true;
-      p.x = x + (Math.random() - 0.5) * 34; p.y = y - Math.random() * 50;
-      p.vx = (Math.random() - 0.5) * 380; p.vy = -180 - Math.random() * 240;
-      p.life = 0.42 + Math.random() * 0.32; p.maxLife = 0.74;
-      p.r = 4 + Math.random() * 6; p.color = palette[i % palette.length]; p.grav = 760;
-      p.shard = true; p.dust = false; p.ang = Math.random() * 6;
+      p.x = x + (Math.random() - 0.5) * 34; p.y = y - Math.random() * 48;
+      p.vx = (Math.random() - 0.5) * 420; p.vy = -200 - Math.random() * 260;
+      p.life = 0.38 + Math.random() * 0.32; p.maxLife = 0.7;
+      p.r = 4 + Math.random() * 6; p.color = palette[i % palette.length]; p.grav = 820;
+      p.shard = true; p.dust = false; p.spark = false; p.ang = Math.random() * 6;
     }
   }
   function spawnDust(x, y, count = 5, spread = 170) {
-    const n = Math.min(count, 8);
+    const n = Math.min(count, 10);
     for (let i = 0; i < n; i++) {
       const p = allocParticle();
       p.active = true;
-      p.x = x + (Math.random() - 0.5) * 44; p.y = y - 6;
-      p.vx = (Math.random() - 0.5) * spread; p.vy = -26 - Math.random() * 100;
-      p.life = 0.26 + Math.random() * 0.26; p.maxLife = 0.52;
-      p.r = 8 + Math.random() * 10; p.color = 'rgba(222, 168, 108, 0.5)'; p.grav = -18;
-      p.shard = false; p.dust = true; p.ang = 0;
+      p.x = x + (Math.random() - 0.5) * 48; p.y = y - 6;
+      p.vx = (Math.random() - 0.5) * spread; p.vy = -30 - Math.random() * 110;
+      p.life = 0.26 + Math.random() * 0.28; p.maxLife = 0.54;
+      p.r = 9 + Math.random() * 11; p.color = 'rgba(222, 184, 132, 0.56)'; p.grav = -20;
+      p.shard = false; p.dust = true; p.spark = false; p.ang = 0;
     }
   }
   function addImpactFlash(x, y, heavy = false, color = '#ffe56b') {
     if (impacts.length >= MAX_IMPACTS) impacts.shift();
-    impacts.push({ x, y, r: heavy ? 22 : 12, maxR: heavy ? 110 : 66, color, life: heavy ? 0.19 : 0.13, maxLife: heavy ? 0.19 : 0.13, heavy, rot: Math.random() * Math.PI });
+    impacts.push({ x, y, r: heavy ? 28 : 16, maxR: heavy ? 132 : 78, color, life: heavy ? 0.21 : 0.14, maxLife: heavy ? 0.21 : 0.14, heavy, rot: Math.random() * Math.PI });
   }
   function addFloater(x, y, text, color = '#fff', scale = 1) {
     let f = null;
@@ -4697,7 +5468,7 @@
 
   /* ───── COBRA-MAN SERPENT ABILITY HELPERS ───── */
   function fireWristSnake(isMulti = false) {
-    sfx.wristWhip();
+    playAbilitySFX('snake_tie', 'cast');
     heroEyeGleam = 0.45;
     hero.wristThrowTimer = 0.38;
     hero.wristThrowMax = 0.38;
@@ -4737,10 +5508,11 @@
         });
       });
       if (isMulti && hits.length >= 2) {
-        sfx.anacondaCrush();
+        playAbilitySFX('anaconda_crush', 'hit');
         addFloater(hero.x + dir * 95, hero.y - 220, 'FANGED SLAM!', '#6dffea', 1.32);
         addShake(10);
       } else {
+        playAbilitySFX('snake_tie', 'hit');
         addFloater(hero.x + dir * 60, hero.y - 210, 'YANK!', '#4cff9f', 1.18);
         addShake(6);
       }
@@ -4761,10 +5533,11 @@
 
   function triggerAnacondaCrush(targets) {
     if (!targets || !targets.length) return;
-    sfx.anacondaCrush();
-    addShake(18);
-    triggerFlash('#2eff94', 0.38);
-    hitStop = Math.max(hitStop, 0.04); // Crisp 40ms constriction impact freeze!
+    playAbilitySFX('anaconda_crush', 'cast');
+    playAbilitySFX('anaconda_crush', 'hit');
+    addShake(20);
+    triggerFlash('#2eff94', 0.44);
+    hitStop = Math.max(hitStop, 0.048); // Crisp 48ms constriction impact freeze!
     const dir = hero.facing;
     for (let idx = 0; idx < targets.length; idx++) {
       const t = targets[idx];
@@ -4772,12 +5545,18 @@
       const isPrimary = idx === 0;
       anacondas.push({
         x: t.x, y: t.y, w: Math.max(240, t.w * 2.5), h: Math.max(200, t.h * 1.15),
-        life: 0.56, maxLife: 0.56, target: t, facing: dir,
+        life: 0.62, maxLife: 0.62, target: t, facing: dir,
         hideHero: isPrimary, launched: false
       });
       t.bindTimer = 0;
       t.vx = 0; t.vy = -60; t.warnZone = null;
       t.shieldUp = false; t.guardBrokenTimer = Math.max(t.guardBrokenTimer, 2.0);
+      spawnGroundScorch(t.x, 128, '#2eff94');
+      addShockwave({ x: t.x, y: GROUND_Y, r: 22, maxR: 280, speed: 780, color: '#3dff9a', dmg: 0, hitIds: new Set(), fromPlayer: true });
+      addShockwave({ x: t.x, y: t.y - t.h * 0.5, r: 18, maxR: 185, speed: 690, color: '#eaff99', dmg: 0, radial: true, hitIds: new Set() });
+      spawnBurst(t.x, t.y - t.h * 0.5, 16, '#62ffad', 390, 110, { spark: true });
+      spawnDebris(t.x, GROUND_Y - 12, 8, 'stone');
+      spawnDust(t.x, GROUND_Y, 8, 260);
       applyHitToEnemy(t, getBaseDmg() * 2.85, 80, -110, dir, {
         isHeavy: true, breaksShield: true, forceCrit: true,
         sparkColor: '#ffea66', textColor: '#75ffb2', noProc: true
@@ -4892,9 +5671,11 @@
       const isOver = activePower === 'overcharge_rounds';
       const isSplit = activePower === 'twin_barrel_split';
       const boltCount = isSplit ? (isHeavyShot ? 3 : 2) : (type === 'c4' ? 2 : 1);
-      hero.action = 'attack'; hero.atkType = isHeavyShot ? 'c4' : type;
+      hero.action = 'attack'; hero.atkType = isHeavyShot ? 'c4' : (ATTACK_DEFS[type] ? type : 'c1');
       hero.atkDur = (isHeavyShot ? 0.28 : 0.19) * (isOver ? 0.62 : 1.0);
       hero.atkTimer = hero.atkDur;
+      hero.atkStartedAt = nowMs;
+      hero.isRangedShot = true;
       hero.atkHitIds.clear();
       hero.vx *= 0.35;
       fireViperBlasterBolt(isHeavyShot, boltCount);
@@ -4909,9 +5690,11 @@
       const isFastDraw = activePower === 'crimson_draw';
       const isExtraVolley = activePower === 'piercing_volley';
       const arrowCount = isVolley ? (isExtraVolley ? 4 : 3) : (isExtraVolley ? 2 : 1);
-      hero.action = 'attack'; hero.atkType = isVolley ? 'heavy' : type;
+      hero.action = 'attack'; hero.atkType = isVolley ? 'heavy' : (ATTACK_DEFS[type] ? type : 'c1');
       hero.atkDur = (isVolley ? 0.30 : 0.20) * (isFastDraw ? 0.68 : 1.0);
       hero.atkTimer = hero.atkDur;
+      hero.atkStartedAt = nowMs;
+      hero.isRangedShot = true;
       hero.atkHitIds.clear();
       hero.bowDrawFlash = 0.22;
       hero.vx *= 0.30;
@@ -4935,7 +5718,7 @@
       }
       if (boundTargets.length > 0) {
         hero.action = 'attack'; hero.atkType = 'c4';
-        hero.atkDur = 0.34; hero.atkTimer = 0.34; hero.atkHitIds.clear();
+        hero.atkDur = 0.34; hero.atkTimer = 0.34; hero.atkStartedAt = nowMs; hero.isRangedShot = true; hero.atkHitIds.clear();
         triggerAnacondaCrush(boundTargets);
         return;
       }
@@ -4945,18 +5728,19 @@
       const isFanged = activePower === 'fanged_whip';
 
       if (isFanged && (midLongTarget || closeTarget)) {
-        hero.action = 'attack'; hero.atkType = 'whip'; hero.atkDur = 0.28; hero.atkTimer = 0.28; hero.atkHitIds.clear();
+        hero.action = 'attack'; hero.atkType = 'whip'; hero.atkDur = 0.28; hero.atkTimer = 0.28; hero.atkStartedAt = nowMs; hero.isRangedShot = true; hero.atkHitIds.clear();
         fireWristSnake(true);
         return;
       }
       if (!hero.grounded || (!closeTarget && midLongTarget) || (!closeTarget && barricade && !barricade.broken && Math.abs(barricade.x - hero.x) < 600 && Math.abs(barricade.x - hero.x) > 155)) {
-        hero.action = 'attack'; hero.atkType = 'whip'; hero.atkDur = 0.28; hero.atkTimer = 0.28; hero.atkHitIds.clear();
+        hero.action = 'attack'; hero.atkType = 'whip'; hero.atkDur = 0.28; hero.atkTimer = 0.28; hero.atkStartedAt = nowMs; hero.isRangedShot = true; hero.atkHitIds.clear();
         fireWristSnake(false);
         return;
       }
       if (closeTarget) {
-        hero.action = 'attack'; hero.atkType = 'whip'; hero.atkDur = 0.28; hero.atkTimer = 0.28; hero.atkHitIds.clear();
-        sfx.serpentHiss();
+        hero.action = 'attack'; hero.atkType = 'whip'; hero.atkDur = 0.28; hero.atkTimer = 0.28; hero.atkStartedAt = nowMs; hero.isRangedShot = true; hero.atkHitIds.clear();
+        playAbilitySFX('snake_tie', 'cast');
+        playAbilitySFX('snake_tie', 'hit');
         closeTarget.bindTimer = 2.5; closeTarget.vx = 0; closeTarget.warnZone = null;
         closeTarget.shieldUp = false; closeTarget.guardBrokenTimer = 3.0;
         addFloater(closeTarget.x, closeTarget.y - closeTarget.h - 24, 'BOUND! (HEAVY=CRUSH)', '#48ff9f', 1.18);
@@ -4965,15 +5749,17 @@
       }
     }
 
-    const def = ATTACK_DEFS[type];
+    const safeType = ATTACK_DEFS[type] ? type : 'c1';
+    const def = ATTACK_DEFS[safeType];
     const bioFlurry = eqId === 'biohazard_neon' && activePower === 'phantom_flurry';
     const bioAcid = eqId === 'biohazard_neon' && activePower === 'acid_edge_mastery';
-    const goldJugg = eqId === 'golden_sovereign' && activePower === 'gilded_juggernaut' && (type === 'heavy' || type === 'c4');
-    const goldWhirl = eqId === 'golden_sovereign' && activePower === 'whirlwind_edge' && (type === 'heavy' || type === 'c4');
+    const goldJugg = eqId === 'golden_sovereign' && activePower === 'gilded_juggernaut' && (safeType === 'heavy' || safeType === 'c4');
+    const goldWhirl = eqId === 'golden_sovereign' && activePower === 'whirlwind_edge' && (safeType === 'heavy' || safeType === 'c4');
     const goldSeismic = eqId === 'golden_sovereign' && activePower === 'seismic_cleave';
     const spdMult = getHeroSpeedMult() * (eqId === 'biohazard_neon' ? (bioFlurry ? 1.62 : 1.24) : (eqId === 'golden_sovereign' ? (goldJugg ? 1.26 : 0.84) : 1.0));
-    hero.action = 'attack'; hero.atkType = type;
-    hero.atkDur = def.dur / spdMult; hero.atkTimer = hero.atkDur;
+    hero.action = 'attack'; hero.atkType = safeType;
+    hero.atkDur = Math.max(0.08, def.dur / spdMult); hero.atkTimer = hero.atkDur;
+    hero.atkStartedAt = nowMs; hero.isRangedShot = false;
     hero.atkHitIds.clear();
     sfx.whoosh(eqId === 'golden_sovereign' ? 'heavy' : def.whoosh);
     if (type === 'c3' && activePower === 'hypno_rattle') emitHypnoRattle();
@@ -4986,6 +5772,7 @@
       addFloater(hero.x, hero.y - 210, 'VIPER DIVE!', '#6effb0', 1.25);
     } else if (eqId === 'biohazard_neon') {
       // ── 04. BIOHAZARD NEON: Fast Glowing Green Toxic Saber Slashes ──
+      playAbilitySFX('toxic_saber', 'cast');
       const isFlurryDash = bioFlurry && type === 'c3';
       hero.vx = hero.facing * (isFlurryDash ? 760 : def.lunge * (bioFlurry ? 1.28 : 1.12));
       if (isFlurryDash) {
@@ -5018,7 +5805,9 @@
         hero.axeSlamFlash = 0.34;
         const slamX = goldWhirl ? hero.x : (hero.x + hero.facing * 118);
         addShake(goldSeismic ? 16 : 12);
-        sfx.stoneCrunch(true);
+        spawnGroundScorch(slamX, goldSeismic ? 150 : 112, '#ffe066');
+        playAbilitySFX('royal_slam', 'cast');
+        playAbilitySFX('royal_slam', 'hit');
         addShockwave({
           x: slamX, y: GROUND_Y, r: 24,
           maxR: goldSeismic ? 440 : 280,
@@ -5068,7 +5857,7 @@
     if (input.left && !input.right) hero.facing = -1;
     else if (input.right && !input.left) hero.facing = 1;
     hero.action = 'dodge'; hero.atkType = null;
-    hero.dodgeTimer = 0.25;
+    hero.dodgeTimer = 0.25; hero.dodgeStartedAt = nowMs;
     hero.invuln = Math.max(hero.invuln, 0.30);
     hero.dodgeCooldown = 0.34 * getCooldownMult();
     hero.dodgeDidParry = false; hero.vx = hero.facing * 600;
@@ -5252,17 +6041,23 @@
       e.vx += dir * kbX * 0.16;
       if (e.bossPhase === 1 && e.hp > 0 && e.hp <= e.maxHp * 0.5) {
         e.bossPhase = 2; e.state = 'phase2'; e.stateTimer = 0.95; e.vx = 0; e.warnZone = null;
-        sfx.bossRoar(); addShake(15); triggerFlash('#ff3b1f', 0.4);
+        sfx.bossRoar(); addShake(16); triggerFlash('#ff3b1f', 0.42);
+        spawnGroundScorch(e.x, 155, '#ff4b1f');
         addShockwave({ x: e.x, y: GROUND_Y, r: 28, maxR: 380, speed: 740, color: '#ff4b1f', dmg: 0, hitIds: new Set(), fromPlayer: false });
         addFloater(e.x, e.y - e.h - 24, 'PHASE II · FURY!', '#ff6242', 1.5);
       }
     }
 
-    hitStop = Math.max(hitStop, isHeavy ? 0.036 : 0.026);
-    addShake(isHeavy ? 9 : 4);
-    addImpactFlash(hitPtX, hitPtY, isHeavy, opts.sparkColor || (crit ? '#fff166' : '#3dff9a'));
-    spawnBurst(hitPtX, hitPtY, isHeavy ? 8 : 5, opts.sparkColor || (crit ? '#ffe852' : '#4dff9a'), isHeavy ? 340 : 230, 70);
-    addShockwave({ x: hitPtX, y: hitPtY, r: 10, maxR: isHeavy ? 88 : 50, speed: isHeavy ? 520 : 380, color: isHeavy ? '#75ffb2' : '#36e885', dmg: 0, radial: true, hitIds: new Set() });
+    hitStop = Math.max(hitStop, opts.hitStop || (isHeavy ? 0.044 : 0.030));
+    addShake(isHeavy ? 11 : 4.5);
+    const spCol = opts.sparkColor || (crit ? '#fff166' : '#3dff9a');
+    addImpactFlash(hitPtX, hitPtY, isHeavy, spCol);
+    spawnBurst(hitPtX, hitPtY, isHeavy ? 13 : 7, spCol, isHeavy ? 420 : 280, 65, { spark: true, dir: dir > 0 ? 0 : Math.PI, spread: isHeavy ? 2.6 : 1.7 });
+    if (isHeavy) {
+      spawnDebris(hitPtX, hitPtY, 5, (e.type === 'riot' || e.type === 'brute' || isBoss) ? 'metal' : 'stone');
+      addSlash(hitPtX, hitPtY, dir, 72, -0.75, 0.65, spCol, 0.14, 18);
+    }
+    addShockwave({ x: hitPtX, y: hitPtY, r: 10, maxR: isHeavy ? 108 : 58, speed: isHeavy ? 600 : 430, color: isHeavy ? '#a6ffd2' : '#36e885', dmg: 0, radial: true, hitIds: new Set() });
     addFloater(e.x, e.y - e.h - 10, crit ? `${dmg}!` : `${dmg}`, crit ? '#ffe44d' : (opts.textColor || '#d4ffe8'), crit ? 1.38 : (isHeavy ? 1.2 : 1.02));
     sfx.hit(isHeavy, comboCount);
     // Ringy FM/bandpass metallic clang on armored enemies & mech bosses (Armory Warden, Iron Viper Mech, Dr. Fang's Apex Mech)
@@ -5274,6 +6069,7 @@
     // King Cobra Overdrive: spit homing venom orbs on every hit!
     if (!opts.noProc && activePower === 'king_cobra') {
       e.poisonTimer = Math.max(e.poisonTimer, 4.0);
+      playAbilitySFX('king_cobra', 'hit');
       spawnVenomOrb(hero.x + hero.facing * 24, hero.y - 165, hero.facing * 320, -180, e, 1.5, Math.max(6, Math.round(getBaseDmg() * 0.65 * getVenomMult())));
     }
 
@@ -5303,7 +6099,9 @@
       slowMoTimer = 0.85; hitStop = 0.08; addShake(18); triggerFlash('#ffcf5e', 0.6);
       sfx.bossRoar(); sfx.meteor();
       dropCoins(e.x, e.y - 60, Math.round(e.coins * getCoinMult()));
-      spawnBurst(e.x, e.y - 140, 14, '#2eff94', 460, 180);
+      spawnBurst(e.x, e.y - 140, 18, '#2eff94', 480, 180, { spark: true });
+      spawnDebris(e.x, e.y - 90, 12, 'metal');
+      spawnGroundScorch(e.x, 165, '#2eff94');
       const bossNameKey = String(e.bossName || '').trim().toLowerCase();
       const bossLevel = BOSS_LEVEL_BY_NAME[bossNameKey] || Number(e.chapterId) || Number(activeChapterId) || Number(save.level) || 1;
       if (bossLevel >= 1 && bossLevel <= 5) {
@@ -5311,11 +6109,16 @@
       }
       console.log('[SKILLS]', { level: bossLevel, bossName: e.bossName || '', bossDefeated: true, runUnlockedSkills: [...(save.runUnlockedSkills || [])] });
     } else {
+      hitStop = Math.max(hitStop, 0.048);
+      addShake(e.isElite ? 11 : 7);
       dropCoins(e.x, e.y, Math.round(e.coins * getCoinMult()));
       const orbChance = e.isElite ? 0.48 : (e.type === 'monk' ? 0.75 : 0.16);
       if (Math.random() < orbChance) dropHealthOrb(e.x, e.y, e.isElite ? 0.22 : 0.15);
-      spawnBurst(e.x, e.y - 95, e.isElite ? 12 : 10, e.isElite ? '#ff624a' : '#3dff9a', 290, 120);
-      spawnDust(e.x, GROUND_Y, 5, 180);
+      addImpactFlash(e.x, e.y - 95, true, e.isElite ? '#ff7552' : '#4dffaa');
+      spawnBurst(e.x, e.y - 95, e.isElite ? 16 : 12, e.isElite ? '#ff624a' : '#3dff9a', 360, 125, { spark: true });
+      spawnDebris(e.x, e.y - 60, e.isElite ? 8 : 5, e.type === 'riot' || e.type === 'brute' ? 'metal' : 'stone');
+      spawnDust(e.x, GROUND_Y, 7, 220);
+      addShockwave({ x: e.x, y: e.y - 80, r: 12, maxR: 135, speed: 620, color: e.isElite ? '#ff9466' : '#5dffb5', dmg: 0, radial: true, hitIds: new Set() });
     }
   }
   function damageHero(amount, fromX) {
@@ -5323,7 +6126,7 @@
       addFloater(hero.x, hero.y - 228, 'VENOM PARRY!', '#ffe866', 1.28);
       spawnBurst(hero.x + hero.facing * 42, hero.y - 118, 12, '#6effb0', 310);
       addShockwave({ x: hero.x, y: hero.y - 112, r: 16, maxR: 220, speed: 680, color: '#6effb0', dmg: 0, radial: true, hitIds: new Set() });
-      sfx.clang(); sfx.lightning();
+      playAbilitySFX('venom_parry', 'hit');
       triggerFlash('#6effb0', 0.22);
       addShake(8);
       // Counter-strike nearby attacker with green serpent lightning
@@ -5376,7 +6179,8 @@
     roomDamageTaken = true;
     hero.invuln = 0.62;
     if (!hasHyperArmor) {
-      hero.hurtTimer = 0.25; hero.action = 'hurt'; hero.atkType = null;
+      hero.hurtTimer = 0.25; hero.hurtStartedAt = nowMs; hero.action = 'hurt'; hero.atkType = null;
+      hero.isRangedShot = false;
       hero.vx = dir * 260; hero.vy = -180; hero.grounded = false;
     }
     comboCount = 0; comboTimer = 0;
@@ -5417,8 +6221,27 @@
       bossShieldTimer = Math.max(0, bossShieldTimer - rawDt);
       if (bossShieldTimer <= 0) bossShieldHp = 0;
     }
-    // Keep Biohazard Neon Riot Shield state synced
-    hero.riotShieldActive = getEquippedSuit().id === 'biohazard_neon' && (!!input.dodgeHeld || hero.action === 'dodge');
+    // Keep Biohazard Neon Riot Shield state synced + passive Toxic Aura DoT
+    const eqSuitIdNow = getEquippedSuit().id;
+    hero.riotShieldActive = eqSuitIdNow === 'biohazard_neon' && (!!input.dodgeHeld || hero.action === 'dodge');
+    if (eqSuitIdNow === 'biohazard_neon' && enemies.length > 0) {
+      suitAuraTick += rawDt;
+      if (suitAuraTick >= 0.9) {
+        suitAuraTick = 0;
+        const auraDmg = Math.max(4, Math.round(getBaseDmg() * 0.32 * getVenomMult()));
+        for (let i = 0; i < enemies.length; i++) {
+          const e = enemies[i];
+          if (e.state === 'dead' || Math.abs(e.x - hero.x) > 195) continue;
+          e.poisonTimer = Math.max(e.poisonTimer || 0, 2.2);
+          e.hp -= auraDmg;
+          spawnBurst(e.x, e.y - e.h * 0.55, 4, '#a8ff2e', 150, 40, { spark: false });
+          addFloater(e.x, e.y - e.h - 14, `-${auraDmg}`, '#b8ff42', 0.88);
+          if (e.hp <= 0) handleEnemyDeath(e);
+        }
+      }
+    } else {
+      suitAuraTick = 0;
+    }
     if (minigunCooldown > 0) minigunCooldown = Math.max(0, minigunCooldown - rawDt);
     if (minigunIntroTimer > 0) minigunIntroTimer = Math.max(0, minigunIntroTimer - rawDt);
     if (minigunRecoil > 0) minigunRecoil = Math.max(0, minigunRecoil - rawDt * 42);
@@ -5560,7 +6383,7 @@
           lightnings.push({ pts: buildBolt(hero.x + hero.facing * 42, hero.y - 118, p.x, p.y), life: 0.22, maxLife: 0.22, color: isRiot ? '#a8ff2e' : '#4dff9a' });
           spawnBurst(p.x, p.y, isAegis ? 13 : 10, isRiot ? '#a8ff2e' : '#6effb0', 280);
           addFloater(p.x, p.y - 26, isAegis ? 'AEGIS REFLECT!' : (isRiot ? 'DEFLECT!' : 'REFLECT!'), isRiot ? '#c6ff4d' : '#ffe866', 1.2);
-          sfx.clang(); sfx.serpentHiss();
+          playAbilitySFX('venom_parry', 'hit');
         }
       }
     }
@@ -5595,10 +6418,13 @@
           execTidalVenomWave();
         }
       }
-      if (sa.elapsed >= sa.dur) {
+      const saMaxMs = Math.max(1200, ((Number.isFinite(sa.dur) ? sa.dur : 0.6) * 1000) + 600);
+      if (!Number.isFinite(sa.dur) || sa.elapsed >= sa.dur || (nowMs - (sa.startedAt || nowMs)) > saMaxMs) {
         hero.skillAnim = null;
         if (hero.action === 'skill') hero.action = 'idle';
       }
+    } else if (hero.action === 'skill') {
+      hero.action = 'idle';
     }
     if (hero.rageTimer > 0) {
       hero.rageTimer = Math.max(0, hero.rageTimer - dt);
@@ -5622,14 +6448,25 @@
     if (hero.action === 'attack' && hero.atkType !== 'walldive' && hero.dodgeCooldown <= 0) {
       if (consumeInput(['dodge'])) startDodge();
     }
-    if (hero.action === 'hurt') { hero.hurtTimer -= dt; if (hero.hurtTimer <= 0) hero.action = 'idle'; }
-    else if (hero.action === 'dodge') { hero.dodgeTimer -= dt; checkPerfectDodge(); if (hero.dodgeTimer <= 0) { hero.action = 'idle'; hero.vx *= 0.45; } }
+    if (hero.action === 'hurt') {
+      hero.hurtTimer -= dt;
+      if (hero.hurtTimer <= 0 || !Number.isFinite(hero.hurtTimer) || (hero.hurtStartedAt && nowMs - hero.hurtStartedAt > 1100)) {
+        hero.hurtTimer = 0; hero.hurtStartedAt = 0; hero.action = 'idle';
+      }
+    }
+    else if (hero.action === 'dodge') {
+      hero.dodgeTimer -= dt; checkPerfectDodge();
+      if (hero.dodgeTimer <= 0 || !Number.isFinite(hero.dodgeTimer) || (hero.dodgeStartedAt && nowMs - hero.dodgeStartedAt > 900)) {
+        hero.dodgeTimer = 0; hero.dodgeStartedAt = 0; hero.action = 'idle'; hero.vx *= 0.45;
+      }
+    }
     else if (hero.action === 'attack') {
       hero.atkTimer -= dt;
-      const def = ATTACK_DEFS[hero.atkType];
+      const def = ATTACK_DEFS[hero.atkType] || ATTACK_DEFS.c1;
+      hero.atkDur = Math.max(0.05, Number.isFinite(hero.atkDur) && hero.atkDur > 0 ? hero.atkDur : def.dur);
       const elapsed = hero.atkDur - hero.atkTimer;
       const prog = elapsed / Math.max(0.001, hero.atkDur);
-      if (prog >= def.activeStart / def.dur && prog <= def.activeEnd / def.dur) {
+      if (!hero.isRangedShot && prog >= def.activeStart / def.dur && prog <= def.activeEnd / def.dur) {
         const eqId = getEquippedSuit().id;
         const bioAcid = eqId === 'biohazard_neon' && activePower === 'acid_edge_mastery';
         const goldWhirl = eqId === 'golden_sovereign' && activePower === 'whirlwind_edge' && (hero.atkType === 'heavy' || hero.atkType === 'c4');
@@ -5680,11 +6517,15 @@
         }
       }
       if (hero.atkType === 'dive' && hero.grounded && elapsed > 0.06) {
-        spawnDust(hero.x, GROUND_Y, 6, 220);
+        spawnDust(hero.x, GROUND_Y, 8, 250);
+        spawnGroundScorch(hero.x, 78, '#ffe066');
         if (activePower === 'viper_pit') spawnViperPit();
         hero.atkTimer = 0;
       }
-      if (hero.atkTimer <= 0) { hero.action = 'idle'; hero.atkType = null; }
+      const atkMaxMs = Math.max(900, hero.atkDur * 1000 + 450);
+      if (hero.atkTimer <= 0 || !Number.isFinite(hero.atkTimer) || (hero.atkStartedAt && (nowMs - hero.atkStartedAt) > atkMaxMs)) {
+        hero.action = 'idle'; hero.atkType = null; hero.atkTimer = 0; hero.atkStartedAt = 0; hero.isRangedShot = false;
+      }
     }
 
     const canCancelCombo = hero.action === 'attack' && ['c1','c2','c3'].includes(hero.atkType) && hero.atkTimer < hero.atkDur * 0.28;
@@ -6842,6 +7683,7 @@
     for (let i = slashes.length - 1; i >= 0; i--) { slashes[i].life -= dt; if (slashes[i].life <= 0) slashes.splice(i, 1); }
     for (let i = lightnings.length - 1; i >= 0; i--) { lightnings[i].life -= dt; if (lightnings[i].life <= 0) lightnings.splice(i, 1); }
     for (let i = impacts.length - 1; i >= 0; i--) { impacts[i].life -= dt; if (impacts[i].life <= 0) impacts.splice(i, 1); }
+    for (let i = groundScorches.length - 1; i >= 0; i--) { groundScorches[i].life -= dt; if (groundScorches[i].life <= 0) groundScorches.splice(i, 1); }
   }
   function updateCamera(dt) {
     let focusX = hero.x + hero.facing * (VIEW_W * 0.12);
@@ -6931,6 +7773,20 @@
     drawArenaArchitecture();
     drawSpikes();
     drawHazards();
+    // Crisp ground scorch/crater rings from heavy slams & Anaconda Crush
+    for (let i = 0; i < groundScorches.length; i++) {
+      const sc = groundScorches[i];
+      const a = Math.max(0, Math.min(1, sc.life / sc.maxLife));
+      ctx.save();
+      ctx.globalAlpha = a * 0.72;
+      ctx.fillStyle = 'rgba(8, 12, 10, 0.86)';
+      ctx.beginPath(); ctx.ellipse(sc.x, GROUND_Y + 4, sc.r, 18, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = sc.color;
+      ctx.globalAlpha = a * 0.88;
+      ctx.lineWidth = 3.5 * a + 1;
+      ctx.beginPath(); ctx.ellipse(sc.x, GROUND_Y + 4, sc.r * 0.86, 13, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
     drawCrates();
     drawBarricade();
     drawShrine();
@@ -7697,6 +8553,7 @@
                   applyHitToEnemy(ne, Math.max(4, Math.round(b.dmg * chainMult)), b.dir * 85, -35, b.dir, {
                     sparkColor: '#66f2ff', textColor: '#8cf4ff', noProc: true
                   });
+                  playAbilitySFX('viper_blaster', 'hit');
                   sfx.lightning();
                 }
               }
@@ -7704,7 +8561,7 @@
               if (b.isEmpCore) {
                 addShockwave({ x: b.x, y: b.y, r: 16, maxR: 168, speed: 680, color: '#42dcff', dmg: 0, radial: true, hitIds: new Set() });
                 spawnBurst(b.x, b.y, 12, '#6ef6ff', 330);
-                addShake(9); sfx.explosion ? sfx.explosion() : sfx.lightning();
+                addShake(9); sfx.explosion(1.0);
                 addFloater(b.x, b.y - 34, 'EMP BLAST!', '#96f8ff', 1.16);
                 for (const ne of enemies) {
                   if (ne.id === e.id || ne.state === 'dead') continue;
@@ -7735,7 +8592,7 @@
             if (b.isBombArrow) {
               addShockwave({ x: b.x, y: b.y, r: 16, maxR: 158, speed: 690, color: '#ff7028', dmg: 0, radial: true, hitIds: new Set() });
               spawnBurst(b.x, b.y, 12, '#ff8e38', 350, 90);
-              addShake(8); sfx.stoneCrunch(true);
+              addShake(8); sfx.explosion(0.9);
               for (const ne of enemies) {
                 if (ne.id === e.id || ne.state === 'dead') continue;
                 if (Math.hypot(ne.x - b.x, (ne.y - ne.h * 0.5) - b.y) < 158) {
@@ -8050,7 +8907,7 @@
           ctx.beginPath(); ctx.ellipse(54, -116 + bobY, 26, 62, 0, -1.2, 1.2); ctx.stroke();
           ctx.restore();
         }
-      } else {
+      } else if (heroFrames[idx]) {
         drawSuitTintedTile(heroFrames[idx], -dw * 0.5, -dh + botPad * drawScale + 2 + bobY + extraY, dw, dh);
         drawRiotShieldBarrier(bobY + extraY);
       }
@@ -8266,7 +9123,7 @@
       const anProg = isCrushed ? Math.min(1, (activeAn.maxLife - activeAn.life) / activeAn.maxLife) : 0;
       const anSqueeze = isCrushed ? (1.38 + Math.sin(anProg * Math.PI * 5.0) * 0.14) : 1;
 
-      // PASS 1 (BACK SANDWICH): Draw darkened rear snake coils BEHIND enemy shoulders/back!
+      // PASS 1 (BACK SANDWICH): High-contrast rear snake coils BEHIND enemy shoulders/back!
       if (isBound && serpentBindLayers.length > 0) {
         const layer = serpentBindLayers[e.id % serpentBindLayers.length];
         const bsx = 1.04 + coilBreath * 0.05;
@@ -8275,17 +9132,27 @@
         const bh = Math.max(138, e.h * 0.94);
         ctx.save();
         ctx.translate(e.x, e.y - e.h * 0.46);
+        ctx.fillStyle = 'rgba(0, 14, 7, 0.34)';
+        ctx.beginPath(); ctx.ellipse(0, 0, bw * 0.46, bh * 0.52, 0, 0, Math.PI * 2); ctx.fill();
         ctx.scale((e.facing < 0 ? -1 : 1) * bsx, bsy);
-        ctx.globalAlpha = alpha * 0.92;
+        ctx.globalAlpha = alpha * 1.0;
         ctx.drawImage(layer.back, -bw * 0.5, -bh * 0.54, bw, bh);
         ctx.restore();
       } else if (isCrushed && anacondaLayers) {
         const gh = 204;
         const gw = gh * (anacondaLayers.w / anacondaLayers.h);
+        const anFade = Math.min(1, (activeAn.life / activeAn.maxLife) * 4.5);
         ctx.save();
         ctx.translate(activeAn.x, activeAn.y);
+        // Dramatic dark contrast vignette & emerald rim behind active Anaconda Crush
+        ctx.globalAlpha = alpha * anFade * 0.65;
+        ctx.fillStyle = 'rgba(0, 12, 6, 0.72)';
+        ctx.beginPath(); ctx.ellipse(0, -110, gw * 0.72, gh * 0.85, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(56, 255, 152, 0.55)';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(0, -108, gw * 0.62, gh * 0.74, 0, 0, Math.PI * 2); ctx.stroke();
         ctx.scale((activeAn.facing || 1) * (anSqueeze * 1.04), anSqueeze * (1.01 - Math.sin(anProg * Math.PI * 5.0) * 0.05));
-        ctx.globalAlpha = alpha * Math.min(1, (activeAn.life / activeAn.maxLife) * 2.4) * 0.94;
+        ctx.globalAlpha = alpha * anFade;
         ctx.drawImage(anacondaLayers.back, -gw * 0.5, -gh + 26, gw, gh);
         ctx.restore();
       }
@@ -8335,14 +9202,14 @@
         for (let b = 0; b < bandCnt; b++) {
           const by = -e.h * (0.28 + b * (isCrushed ? 0.20 : 0.24)) + (isCrushed ? Math.sin(anProg * Math.PI * 5.0 + b) * 3 : coilBreath * 2);
           const tilt = (b % 2 === 0 ? 1 : -1) * (isCrushed ? 0.12 : 0.08);
-          ctx.strokeStyle = isCrushed ? 'rgba(3, 18, 9, 0.52)' : 'rgba(3, 18, 9, 0.42)';
-          ctx.lineWidth = isCrushed ? 15 : 11;
+          ctx.strokeStyle = isCrushed ? 'rgba(2, 16, 8, 0.72)' : 'rgba(2, 16, 8, 0.60)';
+          ctx.lineWidth = isCrushed ? 16 : 12;
           ctx.beginPath();
           ctx.ellipse(0, by, e.w * 0.46, isCrushed ? 9 : 7, tilt, 0.15, Math.PI - 0.15);
           ctx.stroke();
-          // Subtle emerald rim bounce highlight right along coil edge
-          ctx.strokeStyle = isCrushed ? 'rgba(84, 255, 162, 0.26)' : 'rgba(72, 255, 148, 0.20)';
-          ctx.lineWidth = 2.5;
+          // Crisp vibrant emerald rim bounce highlight right along coil edge
+          ctx.strokeStyle = isCrushed ? 'rgba(92, 255, 168, 0.72)' : 'rgba(84, 255, 158, 0.62)';
+          ctx.lineWidth = 3.2;
           ctx.beginPath();
           ctx.ellipse(0, by - 4, e.w * 0.44, isCrushed ? 8 : 6, tilt, 0.28, Math.PI - 0.28);
           ctx.stroke();
@@ -8368,7 +9235,7 @@
         ctx.restore();
       }
 
-      // PASS 3 (FRONT SANDWICH): Foreground coils wrapping OVER enemy + pulsing additive emerald scale/eye sheen!
+      // PASS 3 (FRONT SANDWICH): Bold solid foreground coils wrapping OVER enemy + vibrant emerald scale/eye sheen!
       if (isBound) {
         ctx.save();
         if (serpentBindLayers.length > 0) {
@@ -8379,9 +9246,10 @@
           const bh = Math.max(132, e.h * 0.90);
           ctx.translate(e.x, e.y - e.h * 0.44);
           ctx.scale((e.facing < 0 ? -1 : 1) * bsx, bsy);
+          ctx.globalAlpha = Math.min(1, alpha);
           ctx.drawImage(layer.front, -bw * 0.5, -bh * 0.52, bw, bh);
           ctx.globalCompositeOperation = 'lighter';
-          ctx.globalAlpha = 0.16 + Math.sin(worldTime * 12 + e.id) * 0.07;
+          ctx.globalAlpha = Math.min(0.68, 0.42 + Math.sin(worldTime * 12 + e.id) * 0.14);
           ctx.drawImage(layer.glow, -bw * 0.5, -bh * 0.52, bw, bh);
         } else if (serpentBindFrames.length > 0) {
           const coil = serpentBindFrames[e.id % serpentBindFrames.length];
@@ -8493,14 +9361,25 @@
     for (const im of impacts) {
       const p = im.life / im.maxLife, r = im.r + (im.maxR - im.r) * (1 - p);
       ctx.save(); ctx.translate(im.x, im.y); ctx.rotate(im.rot); ctx.globalAlpha = p;
-      const spikes = im.heavy ? 10 : 8;
+      // High-contrast outer dark rim halo so bright impacts pop over sunlit arenas
+      ctx.fillStyle = 'rgba(10, 6, 12, 0.52)';
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2); ctx.fill();
+      const spikes = im.heavy ? 12 : 8;
       ctx.beginPath();
       for (let i = 0; i < spikes * 2; i++) {
-        const ang = (i / (spikes * 2)) * Math.PI * 2, rad = i % 2 === 0 ? r : r * 0.42;
+        const ang = (i / (spikes * 2)) * Math.PI * 2, rad = i % 2 === 0 ? r * 1.06 : r * 0.34;
         i === 0 ? ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad) : ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
       }
       ctx.closePath(); ctx.fillStyle = im.color; ctx.fill();
-      ctx.fillStyle = '#ffffff'; ctx.scale(0.55, 0.55); ctx.fill();
+      // Sharp cross-flare directional rays for heavy strikes
+      if (im.heavy) {
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.5, 5.5 * p);
+        ctx.beginPath();
+        ctx.moveTo(-r * 1.38, 0); ctx.lineTo(r * 1.38, 0);
+        ctx.moveTo(0, -r * 0.92); ctx.lineTo(0, r * 0.92);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#ffffff'; ctx.scale(0.56, 0.56); ctx.fill();
       ctx.restore();
     }
   }
@@ -8583,12 +9462,12 @@
   function drawSlashes() {
     for (const s of slashes) {
       const p = s.life / s.maxLife;
-      ctx.save(); ctx.translate(s.x, s.y); ctx.scale(s.facing, 1); ctx.globalAlpha = p; ctx.lineCap = 'round';
-      ctx.strokeStyle = 'rgba(217, 38, 38, 0.65)'; ctx.lineWidth = s.thick * 1.45 * p;
+      ctx.save(); ctx.translate(s.x, s.y); ctx.scale(s.facing, 1); ctx.globalAlpha = Math.min(1, p * 1.15); ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(10, 6, 12, 0.55)'; ctx.lineWidth = s.thick * 1.62 * p;
       ctx.beginPath(); ctx.arc(0, 0, s.r, s.a0, s.a1, s.a1 < s.a0); ctx.stroke();
-      ctx.strokeStyle = s.color; ctx.lineWidth = s.thick * 0.82 * p;
+      ctx.strokeStyle = s.color; ctx.lineWidth = s.thick * 0.96 * p;
       ctx.beginPath(); ctx.arc(0, 0, s.r, s.a0, s.a1, s.a1 < s.a0); ctx.stroke();
-      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = s.thick * 0.32 * p;
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = s.thick * 0.38 * p;
       ctx.beginPath(); ctx.arc(0, 0, s.r, s.a0, s.a1, s.a1 < s.a0); ctx.stroke();
       ctx.restore();
     }
@@ -8625,15 +9504,19 @@
       ctx.beginPath(); ctx.ellipse(dc.x, dc.y - 98, 42 + Math.sin(worldTime * 16) * 5, 86, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
-    // Emerald poison venom clouds
+    // Emerald poison venom clouds (solid high-contrast toxin clouds)
     for (const vc of venomClouds) {
-      const a = Math.min(1, vc.life / 0.8);
+      const a = Math.min(1, vc.life / 0.65);
       ctx.save();
-      ctx.globalAlpha = a * 0.42;
-      ctx.fillStyle = '#4aff5c';
-      ctx.beginPath(); ctx.arc(vc.x, vc.y, vc.r * (0.9 + Math.sin(worldTime * 5) * 0.08), 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#a8ff45';
-      ctx.beginPath(); ctx.arc(vc.x + Math.sin(worldTime * 4) * 28, vc.y - 18, vc.r * 0.56, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = a * 0.56;
+      ctx.fillStyle = '#0d3d1c';
+      ctx.beginPath(); ctx.arc(vc.x, vc.y, vc.r * (0.98 + Math.sin(worldTime * 5) * 0.08), 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = a * 0.72;
+      ctx.fillStyle = '#38eb52';
+      ctx.beginPath(); ctx.arc(vc.x, vc.y, vc.r * (0.86 + Math.sin(worldTime * 5) * 0.08), 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = a * 0.86;
+      ctx.fillStyle = '#b4ff4f';
+      ctx.beginPath(); ctx.arc(vc.x + Math.sin(worldTime * 4) * 26, vc.y - 18, vc.r * 0.52, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
     // Towering 15-ft hyper-realistic King Cobra rising directly behind Cobra-Man!
@@ -8647,11 +9530,14 @@
       if (kingCobraCanvas) {
         const kh = 378;
         const kw = kh * (kingCobraCanvas.width / kingCobraCanvas.height);
-        const pulse = 0.88 + Math.sin(worldTime * 8) * 0.08;
+        const pulse = Math.min(1, 0.96 + Math.sin(worldTime * 8) * 0.04);
+        ctx.globalAlpha = 0.36;
+        ctx.fillStyle = '#001a0b';
+        ctx.beginPath(); ctx.ellipse(swayX, -kh * 0.52, kw * 0.44, kh * 0.46, 0, 0, Math.PI * 2); ctx.fill();
         ctx.globalAlpha = pulse;
         ctx.drawImage(kingCobraCanvas, -kw * 0.60 + swayX, -kh + 10, kw, kh);
       } else {
-        ctx.globalAlpha = 0.45;
+        ctx.globalAlpha = 0.78;
         ctx.fillStyle = '#1ec46c';
         ctx.beginPath(); ctx.ellipse(0, -220, 88, 120, 0, 0, Math.PI * 2); ctx.fill();
       }
@@ -8779,24 +9665,31 @@
       }
       ctx.restore();
     }
-    // Glowing emerald venom whip tethers connecting hooked enemies back to Cobra-Man's wrists!
+    // High-contrast emerald venom whip tethers connecting hooked enemies back to Cobra-Man's wrists!
     for (const w of whips) {
       if (!w.isPull && !w.isTwin) continue;
       const a = Math.max(0, w.life / w.maxLife);
       ctx.save();
-      ctx.globalAlpha = Math.min(0.85, a * 1.35);
+      ctx.globalAlpha = Math.min(1, a * 1.5);
       const mx = (w.sx + w.tx) * 0.5, my = (w.sy + w.ty) * 0.5 + Math.sin(worldTime * 34) * 20;
-      ctx.strokeStyle = w.isTwin ? 'rgba(54, 255, 212, 0.85)' : 'rgba(46, 255, 148, 0.72)';
-      ctx.lineWidth = w.isTwin ? 6 : 4; ctx.lineCap = 'round';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(4, 30, 16, 0.82)';
+      ctx.lineWidth = w.isTwin ? 13 : 10;
+      ctx.beginPath(); ctx.moveTo(w.sx, w.sy); ctx.quadraticCurveTo(mx, my, w.tx, w.ty); ctx.stroke();
+      ctx.strokeStyle = w.isTwin ? '#36ffd4' : '#2eff94';
+      ctx.lineWidth = w.isTwin ? 8 : 6;
+      ctx.beginPath(); ctx.moveTo(w.sx, w.sy); ctx.quadraticCurveTo(mx, my, w.tx, w.ty); ctx.stroke();
+      ctx.strokeStyle = '#eafff5';
+      ctx.lineWidth = w.isTwin ? 3 : 2.2;
       ctx.beginPath(); ctx.moveTo(w.sx, w.sy); ctx.quadraticCurveTo(mx, my, w.tx, w.ty); ctx.stroke();
       ctx.restore();
     }
-    // Hyper-realistic Giant Anaconda Crush — FRONT wrap coils + additive emerald scale/eye sheen (rear coils already drawn behind enemy in drawEnemies!)
+    // High-contrast Giant Anaconda Crush — solid FRONT wrap coils + vibrant emerald scale/eye sheen
     for (const an of anacondas) {
       const elapsed = an.maxLife - an.life;
       const prog = Math.min(1, elapsed / an.maxLife);
       const squeeze = 1.40 + Math.sin(prog * Math.PI * 5.0) * 0.14;
-      const fade = Math.min(1, (an.life / an.maxLife) * 2.2);
+      const fade = Math.min(1, (an.life / an.maxLife) * 4.5);
       ctx.save();
       ctx.globalAlpha = fade;
       ctx.translate(an.x, an.y);
@@ -8806,14 +9699,16 @@
         const gw = gh * (anacondaLayers.w / anacondaLayers.h);
         ctx.drawImage(anacondaLayers.front, -gw * 0.5, -gh + 26, gw, gh);
         ctx.globalCompositeOperation = 'lighter';
-        ctx.globalAlpha = fade * (0.18 + Math.sin(worldTime * 16) * 0.08);
+        ctx.globalAlpha = fade * Math.min(0.72, 0.48 + Math.sin(worldTime * 16) * 0.14);
         ctx.drawImage(anacondaLayers.glow, -gw * 0.5, -gh + 26, gw, gh);
       } else if (giantAnacondaCanvas) {
         const gh = 198;
         const gw = gh * (giantAnacondaCanvas.width / giantAnacondaCanvas.height);
         ctx.drawImage(giantAnacondaCanvas, -gw * 0.5, -gh + 26, gw, gh);
       } else {
-        ctx.strokeStyle = '#26e883'; ctx.lineWidth = 18;
+        ctx.strokeStyle = '#072e18'; ctx.lineWidth = 24;
+        ctx.beginPath(); ctx.ellipse(0, -100, 74, 88, 0, 0, Math.PI); ctx.stroke();
+        ctx.strokeStyle = '#26ff8d'; ctx.lineWidth = 16;
         ctx.beginPath(); ctx.ellipse(0, -100, 74, 88, 0, 0, Math.PI); ctx.stroke();
       }
       ctx.restore();
@@ -8873,8 +9768,25 @@
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate((p.ang || 0) + (1 - a) * 7);
+        ctx.fillStyle = 'rgba(10, 6, 8, 0.55)';
+        ctx.fillRect(-p.r * 1.1 - 1, -p.r * 0.42 - 1, p.r * 2.2 + 2, p.r * 0.84 + 2);
+        ctx.fillStyle = p.color;
         ctx.fillRect(-p.r * 1.1, -p.r * 0.42, p.r * 2.2, p.r * 0.84);
         ctx.restore();
+      } else if (p.spark) {
+        const spd = Math.hypot(p.vx, p.vy);
+        const len = Math.max(8, Math.min(28, spd * 0.048));
+        const ux = spd > 1 ? p.vx / spd : 1, uy = spd > 1 ? p.vy / spd : 0;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = Math.max(1.8, p.r * (0.45 + 0.55 * a));
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(p.x - ux * len, p.y - uy * len);
+        ctx.lineTo(p.x + ux * 2, p.y + uy * 2);
+        ctx.stroke();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(1, ctx.lineWidth * 0.42);
+        ctx.stroke();
       } else {
         ctx.beginPath(); ctx.arc(p.x, p.y, p.dust ? p.r * (1.2 - 0.3 * a) : p.r * (0.4 + 0.6 * a), 0, Math.PI * 2); ctx.fill();
       }
@@ -9095,6 +10007,7 @@
     if (typeof renderSuitMilestoneTracker === 'function') renderSuitMilestoneTracker();
     const bannerPill = document.getElementById('replayBannerPill');
     if (bannerPill) bannerPill.textContent = `SUITS UNLOCKED: ${getUnlockedSuitCount()} / 5`;
+    if (typeof updateHomeScrollHint === 'function') setTimeout(updateHomeScrollHint, 80);
     sfx.syncBuses();
     rockMusic.syncVolume();
   }
@@ -9221,15 +10134,75 @@
     c.fillRect(1.0, -3.2, 1.6, 1.3);
     c.restore();
   }
+  let suitPromoPrimaryFn = null;
+  function closeSuitPromoModal() {
+    const m = document.getElementById('suitPromoModal');
+    if (m) m.classList.add('hidden');
+    suitPromoPrimaryFn = null;
+    syncMenuStats();
+  }
+  function openSuitPromoModal({ title, suit, sub, perkText, primaryLabel, onPrimary, closeLabel = 'CLOSE' }) {
+    const m = document.getElementById('suitPromoModal');
+    if (!m || !suit) return;
+    const tEl = document.getElementById('suitPromoTitle');
+    const iEl = document.getElementById('suitPromoImg');
+    const sEl = document.getElementById('suitPromoSub');
+    const pEl = document.getElementById('suitPromoPerk');
+    const b1 = document.getElementById('btnSuitPromoPrimary');
+    const b2 = document.getElementById('btnSuitPromoClose');
+    if (tEl) tEl.textContent = title || suit.name.toUpperCase();
+    if (iEl) {
+      iEl.src = suit.portrait;
+      iEl.alt = `${suit.name} portrait`;
+      iEl.style.borderColor = suit.emblemOuter || '#ffd84d';
+    }
+    if (sEl) sEl.textContent = sub || '';
+    if (pEl) pEl.textContent = perkText || suit.ability || '';
+    if (b1) b1.textContent = primaryLabel || 'EQUIP NOW';
+    if (b2) b2.textContent = closeLabel;
+    suitPromoPrimaryFn = onPrimary || null;
+    m.classList.remove('hidden');
+  }
+  (function wireSuitPromoButtons() {
+    const b1 = document.getElementById('btnSuitPromoPrimary');
+    const b2 = document.getElementById('btnSuitPromoClose');
+    if (b1) b1.addEventListener('click', () => {
+      sfx.unlock();
+      const fn = suitPromoPrimaryFn;
+      closeSuitPromoModal();
+      if (fn) fn();
+    });
+    if (b2) b2.addEventListener('click', () => {
+      sfx.unlock();
+      closeSuitPromoModal();
+    });
+  })();
+  function promptSuitAdTrial(suit) {
+    if (!suit || !suit.hasFreeTrial) return;
+    openSuitPromoModal({
+      title: `${suit.name.toUpperCase()} · 1-LEVEL TRIAL`,
+      suit,
+      sub: `Your free trial has been used. Watch 1 short rewarded ad to unlock ${suit.name} for 1 full level, or clear the game once to unlock it permanently!`,
+      perkText: `${suit.weapon} · ${suit.ability}`,
+      primaryLabel: '▶ TRIAL 1 LEVEL (AD)',
+      closeLabel: 'NOT NOW',
+      onPrimary: () => {
+        showRewardedAd(() => {
+          activateSuitTrial(suit, true);
+        }, REWARDED_PLACEMENT_ID);
+      }
+    });
+  }
   function renderSuitMilestoneTracker() {
     const row = document.getElementById('suitNodesRow');
     if (!row) return;
     const unlockedCount = getUnlockedSuitCount();
     const totalSuits = SUIT_CATALOG.length; // Exactly 5 suits
     const eqSuit = getEquippedSuit();
-    const comps = save.campaignCompletions || 0;
+    const clears = Math.max(save.gameClears || 0, save.campaignCompletions || 0);
     const countEl = document.getElementById('suitCountBadge');
     const runEl = document.getElementById('suitRunTierBadge');
+    const ngEl = document.getElementById('suitNgPlusBadge');
     const nextEl = document.getElementById('suitNextPreview');
     const progTrack = document.getElementById('suitProgressTrack');
     const progFill = document.getElementById('suitProgressFill');
@@ -9237,29 +10210,84 @@
     const labelTxt = `SUITS UNLOCKED: ${unlockedCount} / ${totalSuits}`;
     if (countEl) countEl.textContent = labelTxt;
     if (bannerPill) bannerPill.textContent = labelTxt;
-    if (runEl) runEl.textContent = comps === 0 ? 'RUN 1 · NG' : `NG+${comps} · RUN ${comps + 1}`;
+    if (runEl) runEl.textContent = clears === 0 ? 'RUN 1 · NG' : `RUN ${clears + 1} · NG+${clears}`;
+    if (ngEl) ngEl.classList.toggle('hidden', clears < 1);
     if (progFill) progFill.style.width = `${Math.max(20, Math.min(100, (unlockedCount / totalSuits) * 100))}%`;
     if (progTrack) {
       progTrack.setAttribute('aria-valuemax', String(totalSuits));
       progTrack.setAttribute('aria-valuenow', String(unlockedCount));
     }
     row.innerHTML = SUIT_CATALOG.map(s => {
-      const unlocked = isSuitUnlocked(s);
+      const permUnlocked = isSuitPermanentlyUnlocked(s);
+      const trialActive = isSuitTrialActive(s);
+      const freeTrialAvail = hasUnusedFreeTrial(s);
       const equipped = eqSuit.id === s.id;
-      const cls = `suit-node${unlocked ? ' unlocked' : ' locked'}${equipped ? ' equipped' : ''}`;
-      const badge = unlocked ? (equipped ? '★' : '✓') : '🔒';
-      return `<button type="button" class="${cls}" data-suit-node="${s.id}" aria-label="${s.name} ${unlocked ? 'unlocked' : 'locked'}">` +
-        `<span class="suit-swatch" style="background:${s.swatch};border-color:${s.emblemOuter};">${unlocked ? s.icon : '🔒'}</span>` +
-        `<span class="suit-node-num">0${s.idx + 1} ${badge}</span>` +
+      const isCrimson = s.id === 'crimson_fang';
+      let stateCls = 'locked';
+      let badgeTxt = `CLEAR ${s.runReq}`;
+      let badgeCls = 'locked';
+      let showCenterLock = !permUnlocked && !trialActive && !freeTrialAvail;
+      if (equipped) {
+        stateCls = trialActive ? 'unlocked equipped trial-active' : 'unlocked equipped';
+        badgeTxt = trialActive ? 'TRIAL ON' : 'EQUIPPED';
+        badgeCls = trialActive ? (isCrimson ? 'trial crimson' : 'trial') : 'equipped';
+      } else if (permUnlocked) {
+        stateCls = 'unlocked';
+        badgeTxt = 'OWNED';
+        badgeCls = 'unlocked';
+      } else if (trialActive) {
+        stateCls = 'unlocked trial-active';
+        badgeTxt = 'TRIAL ON';
+        badgeCls = isCrimson ? 'trial crimson' : 'trial';
+      } else if (freeTrialAvail) {
+        stateCls = isCrimson ? 'trial-available crimson' : 'trial-available';
+        badgeTxt = 'FREE TRIAL';
+        badgeCls = isCrimson ? 'trial crimson' : 'trial';
+      } else if (s.hasFreeTrial) {
+        stateCls = 'locked';
+        badgeTxt = 'AD TRIAL';
+        badgeCls = 'locked';
+      }
+      return `<button type="button" class="suit-node ${stateCls}" data-suit-node="${s.id}" style="--suit-accent:${s.emblemOuter};" aria-label="${s.name} — ${badgeTxt}">` +
+        `<img class="suit-node-img" src="${s.portrait}" alt="${s.name}" loading="lazy">` +
+        `<span class="suit-node-scrim" aria-hidden="true"></span>` +
+        `<span class="suit-node-top"><span class="suit-node-badge ${badgeCls}">${badgeTxt}</span></span>` +
+        `${showCenterLock ? '<span class="suit-node-lock-center" aria-hidden="true">🔒</span>' : ''}` +
+        `<span class="suit-node-meta"><span class="suit-node-num">0${s.idx + 1}</span><span class="suit-node-name">${s.shortName || s.name}</span></span>` +
       `</button>`;
     }).join('');
     row.querySelectorAll('[data-suit-node]').forEach(btn => {
-      btn.addEventListener('click', () => { sfx.unlock(); openWardrobe(); });
+      btn.addEventListener('click', () => {
+        sfx.unlock();
+        const sid = btn.getAttribute('data-suit-node');
+        const suit = SUIT_CATALOG.find(item => item.id === sid);
+        if (!suit) return;
+        if (isSuitPermanentlyUnlocked(suit) || isSuitTrialActive(suit)) {
+          save.equippedSuit = suit.id;
+          hero.maxHp = getMaxHp();
+          resetHeroActionState({ clearInputs: true });
+          persist();
+          ensureEquippedSuitSheet();
+          sfx.coin();
+          showAdToast(`EQUIPPED: ${suit.name.toUpperCase()} (${suit.weapon.toUpperCase()})`);
+          renderSuitMilestoneTracker();
+        } else if (hasUnusedFreeTrial(suit)) {
+          activateSuitTrial(suit, false);
+        } else if (suit.hasFreeTrial) {
+          promptSuitAdTrial(suit);
+        } else {
+          openWardrobeMuseum(suit.id);
+        }
+      });
     });
     if (nextEl) {
-      const nextSuit = SUIT_CATALOG.find(s => !isSuitUnlocked(s));
-      if (nextSuit) {
-        nextEl.innerHTML = `Complete Game ${nextSuit.runReq}X to Unlock: <strong>${nextSuit.name}</strong> · <span class="ab">${nextSuit.weapon}</span>`;
+      if (save.activeTrialSuit) {
+        const ts = SUIT_CATALOG.find(x => x.id === save.activeTrialSuit);
+        nextEl.innerHTML = `Active 1-Level Trial: <strong>${ts ? ts.name : 'Trial Suit'}</strong> · <span class="ab">Locks again after level clear</span>`;
+      } else if (clears === 0) {
+        nextEl.innerHTML = `Try <strong>Cyber Cobalt / Crimson Fang</strong> free for 1 level · Clear Game 1X to unlock <strong>Biohazard Neon</strong>!`;
+      } else if (clears === 1) {
+        nextEl.innerHTML = `<strong>NEW GAME+ UNLOCKED!</strong> · Complete Run 2 to claim <strong style="color:#ffe066;">Sovereign Gold</strong>!`;
       } else {
         nextEl.innerHTML = `<strong>ALL 5 SUITS UNLOCKED!</strong> · Equipped: <span class="ab">${eqSuit.name} (${eqSuit.weapon})</span>`;
       }
@@ -9270,7 +10298,6 @@
     document.getElementById('wardrobeModal').classList.remove('hidden');
   }
   function closeWardrobe() {
-    // Release miniature preview canvas buffers immediately when closing Wardrobe to keep RAM lean
     const grid = document.getElementById('wardrobeGrid');
     if (grid) {
       grid.querySelectorAll('canvas').forEach(cv => { cv.width = 0; cv.height = 0; });
@@ -9285,20 +10312,48 @@
     if (!grid) return;
     ensureSuitStoryboardLoaded();
     const eqSuit = getEquippedSuit();
-    const comps = save.campaignCompletions || 0;
+    const clears = Math.max(save.gameClears || 0, save.campaignCompletions || 0);
     const unlockedCount = getUnlockedSuitCount();
-    const testNote = UNLOCK_ALL_SUITS_FOR_TESTING ? ' · TEST MODE: ALL UNLOCKED' : '';
-    if (sub) sub.textContent = `SUITS UNLOCKED: ${unlockedCount} / 5 · Campaign Clears: ${comps}${testNote}. Every suit swaps sprite sheet, weapon & fighting style.`;
+    if (sub) sub.textContent = `SUITS UNLOCKED: ${unlockedCount} / 5 · Game Clears: ${clears}. Try Cyber Cobalt & Crimson Fang free for 1 level, or clear the game for permanent trophies!`;
     grid.innerHTML = SUIT_CATALOG.map(s => {
-      const unlocked = isSuitUnlocked(s);
+      const permUnlocked = isSuitPermanentlyUnlocked(s);
+      const trialActive = isSuitTrialActive(s);
+      const freeTrialAvail = hasUnusedFreeTrial(s);
       const equipped = eqSuit.id === s.id;
+      const isCrimson = s.id === 'crimson_fang';
+      const unlocked = permUnlocked || trialActive;
       const cls = `suit-card${unlocked ? ' unlocked' : ' locked'}${equipped ? ' equipped' : ''}`;
-      const pillTxt = s.runReq === 0 ? 'DEFAULT UNLOCKED' : (unlocked ? (UNLOCK_ALL_SUITS_FOR_TESTING && comps < s.runReq ? `TEST UNLOCK · ${s.runReq}X` : `CLEARED ${s.runReq}X`) : `COMPLETE GAME ${s.runReq}X`);
-      const btnLabel = equipped ? 'EQUIPPED' : (unlocked ? 'EQUIP' : 'LOCKED');
+      let pillTxt = s.runReq === 0 ? 'DEFAULT UNLOCKED' : `CLEAR GAME ${s.runReq}X`;
+      if (permUnlocked && s.runReq > 0) pillTxt = `PERMANENT · CLEAR ${s.runReq}X`;
+      else if (trialActive) pillTxt = '1-LEVEL TRIAL ACTIVE';
+      else if (freeTrialAvail) pillTxt = '1 FREE TRIAL READY';
+      else if (s.hasFreeTrial) pillTxt = 'AD TRIAL OR CLEAR 1X';
+      let btnLabel = 'LOCKED';
+      let btnCls = 'suit-equip-btn';
+      let btnDisabled = false;
+      let btnAction = 'locked';
+      if (equipped) {
+        btnLabel = trialActive ? 'TRIAL ON' : 'EQUIPPED';
+        btnCls += ' equipped';
+        btnDisabled = true;
+      } else if (permUnlocked || trialActive) {
+        btnLabel = 'EQUIP';
+        btnAction = 'equip';
+      } else if (freeTrialAvail) {
+        btnLabel = 'FREE TRIAL';
+        btnCls += isCrimson ? ' trial crimson' : ' trial';
+        btnAction = 'free_trial';
+      } else if (s.hasFreeTrial) {
+        btnLabel = 'TRIAL 1 LEVEL';
+        btnCls += isCrimson ? ' trial crimson' : ' trial';
+        btnAction = 'ad_trial';
+      } else {
+        btnDisabled = true;
+      }
       return `<div class="${cls}">` +
         `<div class="suit-mini-wrap" style="border-color:${equipped ? '#ffd84d' : s.emblemOuter};">` +
-          `<canvas class="suit-mini-canvas" width="144" height="192" data-suit-canvas="${s.id}" aria-label="${s.name} portrait"></canvas>` +
-          `${unlocked ? '' : '<span class="suit-lock-badge" aria-label="Locked">🔒</span>'}` +
+          `<img src="${s.portrait}" alt="${s.name} portrait" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;${unlocked || freeTrialAvail ? '' : 'filter:grayscale(1) brightness(0.45);'}">` +
+          `${unlocked || freeTrialAvail ? '' : '<span class="suit-lock-badge" aria-label="Locked">🔒</span>'}` +
         `</div>` +
         `<div class="suit-card-info">` +
           `<div class="suit-card-name">0${s.idx + 1}. ${s.name}</div>` +
@@ -9306,22 +10361,28 @@
           `<div class="suit-card-weapon">${s.weapon}</div>` +
           `<div class="suit-card-ability">${s.ability}</div>` +
         `</div>` +
-        `<button type="button" class="suit-equip-btn${equipped ? ' equipped' : ''}" data-equip-suit="${s.id}" ${!unlocked || equipped ? 'disabled aria-disabled="true"' : ''}>${btnLabel}</button>` +
+        `<button type="button" class="${btnCls}" data-equip-suit="${s.id}" data-suit-action="${btnAction}" ${btnDisabled ? 'disabled aria-disabled="true"' : ''}>${btnLabel}</button>` +
       `</div>`;
     }).join('');
-    grid.querySelectorAll('[data-suit-canvas]').forEach(cv => {
-      const sid = cv.getAttribute('data-suit-canvas');
-      const suit = SUIT_CATALOG.find(item => item.id === sid);
-      if (suit) renderSuitMiniPreview(cv, suit);
-    });
     grid.querySelectorAll('[data-equip-suit]').forEach(btn => {
       btn.addEventListener('click', () => {
         sfx.unlock();
         const sid = btn.getAttribute('data-equip-suit');
+        const action = btn.getAttribute('data-suit-action');
         const found = SUIT_CATALOG.find(s => s.id === sid);
-        if (!found || !isSuitUnlocked(found)) return;
+        if (!found) return;
+        if (action === 'free_trial') {
+          activateSuitTrial(found, false);
+          return;
+        }
+        if (action === 'ad_trial') {
+          promptSuitAdTrial(found);
+          return;
+        }
+        if (action !== 'equip' || !isSuitUnlocked(found)) return;
         save.equippedSuit = found.id;
         hero.maxHp = getMaxHp();
+        resetHeroActionState({ clearInputs: true });
         persist();
         ensureEquippedSuitSheet();
         sfx.coin();
@@ -9331,9 +10392,17 @@
       });
     });
   }
-  function openWardrobeMuseum() {
-    renderWardrobeMuseum();
+  function openWardrobeMuseum(focusSuitId = null) {
+    renderWardrobeMuseum(focusSuitId);
     document.getElementById('wardrobeMuseumModal').classList.remove('hidden');
+    if (focusSuitId) {
+      setTimeout(() => {
+        const card = document.querySelector(`[data-museum-suit="${focusSuitId}"]`);
+        if (card && typeof card.scrollIntoView === 'function') {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 60);
+    }
   }
   function closeWardrobeMuseum() {
     const grid = document.getElementById('museumGrid');
@@ -9343,21 +10412,23 @@
     }
     document.getElementById('wardrobeMuseumModal').classList.add('hidden');
   }
-  function renderWardrobeMuseum() {
+  function renderWardrobeMuseum(focusSuitId = null) {
     const grid = document.getElementById('museumGrid');
     if (!grid) return;
     ensureSuitStoryboardLoaded();
     grid.innerHTML = SUIT_CATALOG.map(s => {
-      const reqTxt = s.runReq === 0 ? 'DEFAULT' : `COMPLETE GAME ${s.runReq}X`;
-      const reqCls = s.runReq === 0 ? 'museum-unlock-pill default' : 'museum-unlock-pill';
-      return `<div class="museum-card">` +
+      const perm = isSuitPermanentlyUnlocked(s);
+      const reqTxt = s.runReq === 0 ? 'DEFAULT' : (s.hasFreeTrial ? `FREE TRIAL / CLEAR ${s.runReq}X` : `CLEAR GAME ${s.runReq}X`);
+      const reqCls = (s.runReq === 0 || perm) ? 'museum-unlock-pill default' : 'museum-unlock-pill';
+      const focusedCls = focusSuitId === s.id ? ' focused' : '';
+      return `<div class="museum-card${focusedCls}" data-museum-suit="${s.id}">` +
         `<div class="museum-portrait-wrap" style="border-color:${s.emblemOuter};">` +
-          `<canvas class="museum-portrait-canvas" width="164" height="220" data-suit-canvas="${s.id}" aria-label="${s.name} portrait"></canvas>` +
+          `<img src="${s.portrait}" alt="${s.name} portrait" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;">` +
         `</div>` +
         `<div class="museum-info">` +
           `<div class="museum-head">` +
             `<span class="museum-name">0${s.idx + 1}. ${s.name}</span>` +
-            `<span class="${reqCls}">${reqTxt}</span>` +
+            `<span class="${reqCls}">${perm && s.runReq > 0 ? 'UNLOCKED' : reqTxt}</span>` +
           `</div>` +
           `<div class="museum-meta-row"><strong>Weapon:</strong> ${s.weapon}</div>` +
           `<div class="museum-meta-row"><strong>Fighting Style:</strong> ${s.fightingStyle || s.ability}</div>` +
@@ -9365,14 +10436,12 @@
         `</div>` +
       `</div>`;
     }).join('');
-    grid.querySelectorAll('[data-suit-canvas]').forEach(cv => {
-      const sid = cv.getAttribute('data-suit-canvas');
-      const suit = SUIT_CATALOG.find(item => item.id === sid);
-      if (suit) renderSuitMiniPreview(cv, suit);
-    });
   }
   function hideAllOverlays() {
-    ['startScreen','wardrobeModal','wardrobeMuseumModal','storyArchiveModal','shopModal','pauseModal','shrineModal','defeatModal','clearModal'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['startScreen','wardrobeModal','wardrobeMuseumModal','suitPromoModal','storyArchiveModal','shopModal','pauseModal','shrineModal','defeatModal','clearModal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    });
     if (typeof syncHomeBgVideo === 'function') syncHomeBgVideo();
   }
   function setGameplayChrome(show) {
@@ -10304,7 +11373,7 @@
       this._build();
     }
     _build() {
-      musicManager.pauseForVideo(this.musicCue);
+      musicManager.pauseForVideo(null);
       const overlay = document.createElement('div');
       overlay.className = 'vc-overlay' + (this.visionMode ? ' vc-vision' : '');
       overlay.setAttribute('role', 'dialog');
@@ -11384,6 +12453,7 @@
       btn.addEventListener('pointerup', clearP);
       btn.addEventListener('pointercancel', clearP);
       btn.addEventListener('pointerleave', clearP);
+      btn.addEventListener('lostpointercapture', clearP);
     });
     positionSuperSkillBar();
     updateSuperSkillHud();
@@ -11487,7 +12557,7 @@
         isViperBolt: true, isOvercharged: isOver, isEmpCore: isEmp, chainCount, phase: Math.random() * 6
       });
     }
-    sfx.serpentHiss();
+    playAbilitySFX('viper_blaster', 'cast');
   }
   function fireCrimsonArrowVolley(count = 1) {
     const dir = hero.facing;
@@ -11511,7 +12581,7 @@
         isHeavy: count >= 3, isCrimsonArrow: true, isElectricArrow: isElectric, isBombArrow: isBomb
       });
     }
-    sfx.whoosh('jab');
+    playAbilitySFX('crimson_bow', 'cast');
   }
   function triggerSuperSkill(id) {
     if (state !== 'playing' || !hasSkill(id)) return false;
@@ -11525,25 +12595,22 @@
     skillCooldowns[id] = def.cooldown * getCooldownMult();
     hero.action = 'skill';
     hero.atkType = null;
-    hero.skillAnim = { id, elapsed: 0, dur: def.dur, hitTriggered: false };
+    hero.skillAnim = { id, elapsed: 0, dur: def.dur, startedAt: nowMs, hitTriggered: false };
     heroEyeGleam = 0.7;
+    sfx.unlock();
+    playAbilitySFX(id, 'cast');
     if (id === 'venom_parry') {
       hero.venomParryTimer = 0.80;
-      sfx.clang(); sfx.serpentHiss();
       addFloater(hero.x, hero.y - 224, 'VENOM PARRY!', '#ffe866', 1.2);
     } else if (id === 'coil_storm') {
       hero.vy = Math.min(hero.vy, -190);
       hero.grounded = false;
-      sfx.lightning(); sfx.serpentHiss();
       addFloater(hero.x, hero.y - 224, 'COIL STORM!', '#6effe2', 1.25);
     } else if (id === 'fang_breaker') {
-      sfx.whoosh('heavy'); sfx.serpentHiss();
       addFloater(hero.x, hero.y - 224, 'FANG BREAKER!', '#5cff9e', 1.2);
     } else if (id === 'serpent_spit') {
-      sfx.serpentHiss();
       addFloater(hero.x, hero.y - 224, 'SERPENT SPIT!', '#b4ff36', 1.2);
     } else if (id === 'tidal_venom') {
-      sfx.whoosh('heavy'); sfx.serpentHiss();
       addFloater(hero.x, hero.y - 224, 'TIDAL VENOM!', '#48ff94', 1.25);
     }
     updateSuperSkillHud();
@@ -11569,7 +12636,8 @@
     spawnBurst(hitX, hero.y - 115, 14, '#5cff9e', 340);
     addShockwave({ x: hitX, y: hero.y - 115, r: 16, maxR: 175, speed: 680, color: '#5cff9e', dmg: 0, radial: true, hitIds: new Set() });
     triggerFlash('#3eff94', 0.24); addShake(hitAny ? 13 : 7);
-    if (hitAny) sfx.shieldBreak(); else sfx.anacondaSlam();
+    playAbilitySFX('fang_breaker', 'hit');
+    if (hitAny) sfx.shieldBreak();
   }
   function execSerpentSpitStream() {
     const dir = hero.facing;
@@ -11594,7 +12662,7 @@
       hazards.push({ type: 'acid', x: Math.max(60, Math.min(roomWidth - 60, puddleX)), y: GROUND_Y, r: 88, life: 4.0, maxLife: 4.0, dmg: Math.max(5, Math.round(getBaseDmg() * 0.48 * getVenomMult())), tick: 0.2, hurtsEnemies: true });
     }
     spawnBurst(puddleX, GROUND_Y - 24, 12, '#a8ff2e', 250);
-    addShake(7); sfx.serpentHiss();
+    addShake(7); playAbilitySFX('serpent_spit', 'hit');
   }
   function execCoilStormDischarge() {
     const dmg = Math.round(getBaseDmg() * 2.35 * getVenomMult());
@@ -11612,7 +12680,7 @@
     }
     addShockwave({ x: hero.x, y: hero.y - 120, r: 24, maxR: 360, speed: 820, color: '#4dff9a', dmg: 0, radial: true, hitIds: new Set() });
     triggerFlash('#4dff9a', 0.26); addShake(struck > 0 ? 12 : 6);
-    sfx.lightning();
+    playAbilitySFX('coil_storm', 'hit');
   }
   function execTidalVenomWave() {
     const dir = hero.facing;
@@ -11623,7 +12691,7 @@
     });
     spawnBurst(hero.x + dir * 80, GROUND_Y - 18, 16, '#48ff94', 360);
     triggerFlash('#2eff94', 0.28); addShake(14);
-    sfx.anacondaSlam(); sfx.serpentHiss();
+    playAbilitySFX('tidal_venom', 'hit');
   }
   function updateSuperSkillFX(dt) {
     for (let i = acidBeams.length - 1; i >= 0; i--) {
@@ -11643,6 +12711,7 @@
         if (Math.abs(e.x - tw.x) < 110 + e.w * 0.5 && e.y > GROUND_Y - tw.h) {
           tw.hitIds.add(e.id);
           e.poisonTimer = Math.max(e.poisonTimer || 0, 3.0);
+          playAbilitySFX('tidal_venom', 'hit');
           applyHitToEnemy(e, tw.dmg, tw.dir * 360, -290, tw.dir, { isHeavy: true, breaksShield: true, launcher: true, sparkColor: '#48ff94', textColor: '#9effc8', noProc: true });
         }
       }
@@ -12025,11 +13094,14 @@
       const done = prog.completedChapters.includes(ch.id);
       const isCur = ch.id === prog.currentChapter;
       const cls = `ch-card${done ? ' completed' : ''}${isCur ? ' current' : ''}${!unlocked ? ' locked' : ''}`;
-      const badge = done ? 'SEAL ✓' : (unlocked ? 'PLAY' : 'LOCKED');
+      const badge = done ? 'SEAL ✓' : (unlocked ? 'PLAY' : '🔒 LOCKED');
+      const thumbSrc = ch.cityBackground || '';
       return `<button type="button" class="${cls}" data-ch-id="${ch.id}" ${unlocked ? '' : 'disabled'} aria-label="Chapter ${ch.id} ${ch.city} ${badge}">` +
+        (thumbSrc ? `<img class="ch-thumb" src="${thumbSrc}" alt="" loading="lazy" decoding="async" />` : '') +
+        `<span class="ch-scrim" aria-hidden="true"></span>` +
+        `<span class="ch-badge">${badge}</span>` +
         `<span class="ch-num">CH. ${ch.id}</span>` +
         `<span class="ch-city">${ch.city}</span>` +
-        `<span class="ch-badge">${badge}</span>` +
       `</button>`;
     }).join('');
     strip.querySelectorAll('[data-ch-id]').forEach(btn => {
@@ -12038,6 +13110,7 @@
         if (campaignManager.isChapterUnlocked(cid)) beginChapter(cid);
       });
     });
+    if (typeof updateHomeScrollHint === 'function') setTimeout(updateHomeScrollHint, 60);
   }
 
   let ch1SecondCutsceneShown = false;
@@ -12464,7 +13537,7 @@
     }
   }
 
-  function playChapter6EndingSequence(ch) {
+  function playChapter6EndingSequence(ch, onAfterReturn) {
     const returnToTitle = () => {
       releaseUnusedChapterAssets();
       hideAllOverlays();
@@ -12475,6 +13548,9 @@
       syncMenuStats();
       document.getElementById('startScreen').classList.remove('hidden');
       if (typeof syncHomeBgVideo === 'function') syncHomeBgVideo();
+      if (typeof onAfterReturn === 'function') {
+        setTimeout(onAfterReturn, 180);
+      }
     };
     const showCredits = () => {
       closeStoryOverlays();
@@ -12538,12 +13614,30 @@
       }
     }
     save.pendingUpgradeGuide = true;
-    // Full 6-chapter campaign clear: increment campaignCompletions, unlock next suit (Clear 1 = Cyber Cobalt!), and reset run Super Skills for NG+!
+    // If a 1-level trial was active (and this wasn't a permanent unlock clear), end the trial cleanly now!
+    const endedTrialSuit = ch.id !== 6 ? consumeActiveSuitTrialAfterLevel() : null;
+    if (endedTrialSuit) {
+      showAdToast(`${endedTrialSuit.name.toUpperCase()} TRIAL ENDED — AD OR CLEAR GAME`);
+    }
+    // Full 6-chapter campaign clear: increment gameClears, permanently unlock trophies, and reset run Super Skills for NG+!
     if (ch.id === 6) {
-      save.campaignCompletions = (save.campaignCompletions || 0) + 1;
-      const newlyUnlocked = SUIT_CATALOG.find(s => s.runReq === save.campaignCompletions);
-      if (newlyUnlocked) {
-        save.equippedSuit = newlyUnlocked.id;
+      const nextClears = Math.max(save.gameClears || 0, save.campaignCompletions || 0) + 1;
+      save.gameClears = nextClears;
+      save.campaignCompletions = nextClears;
+      save.activeTrialSuit = '';
+      if (!Array.isArray(save.unlockedSuits)) save.unlockedSuits = ['classic_viper'];
+      let celebratedSuit = null;
+      if (nextClears === 1) {
+        ['cyber_cobalt', 'crimson_fang', 'biohazard_neon'].forEach(id => {
+          if (!save.unlockedSuits.includes(id)) save.unlockedSuits.push(id);
+        });
+        celebratedSuit = SUIT_CATALOG.find(s => s.id === 'biohazard_neon');
+      } else if (nextClears === 2) {
+        if (!save.unlockedSuits.includes('golden_sovereign')) save.unlockedSuits.push('golden_sovereign');
+        celebratedSuit = SUIT_CATALOG.find(s => s.id === 'golden_sovereign');
+      }
+      if (celebratedSuit) {
+        save.equippedSuit = celebratedSuit.id;
         ensureEquippedSuitSheet();
       }
       try { localStorage.setItem('runUnlockedSkills', '[]'); } catch (_) {}
@@ -12552,16 +13646,34 @@
       persist();
       renderSuperSkillButtons();
       syncMenuStats();
-      console.log('[SKILLS]', { level: 6, bossDefeated: true, campaignCompletions: save.campaignCompletions, runUnlockedSkills: [] });
+      console.log('[SKILLS]', { level: 6, bossDefeated: true, gameClears: nextClears, unlockedSuits: [...save.unlockedSuits], runUnlockedSkills: [] });
       sfx.fanfare();
-      if (newlyUnlocked) {
-        showSkillUnlockToast(`New Suit Unlocked & Equipped: ${newlyUnlocked.name} (${newlyUnlocked.weapon})! Super skills reset for NG+.`);
-        showAdToast(`NEW SUIT: ${newlyUnlocked.name.toUpperCase()}!`);
+      if (celebratedSuit) {
+        showSkillUnlockToast(`${celebratedSuit.name} Permanently Unlocked! Super skills reset for NG+.`);
+        showAdToast(nextClears === 1 ? 'NEW GAME+ · BIOHAZARD NEON UNLOCKED!' : 'PRESTIGE UNLOCK: SOVEREIGN GOLD!');
       } else {
-        showSkillUnlockToast(`Campaign Clear #${save.campaignCompletions}! All 5 Suits Unlocked — Super skills reset for NG+.`);
-        showAdToast(`NG+${save.campaignCompletions} COMPLETE!`);
+        showSkillUnlockToast(`Campaign Clear #${nextClears}! All 5 Suits Unlocked — Super skills reset for NG+.`);
+        showAdToast(`NG+${nextClears} COMPLETE!`);
       }
-      playChapter6EndingSequence(ch);
+      const showClearCelebration = celebratedSuit ? () => {
+        openSuitPromoModal({
+          title: nextClears === 1 ? 'NEW GAME+ · SUITS UNLOCKED!' : 'SOVEREIGN GOLD UNLOCKED!',
+          suit: celebratedSuit,
+          sub: nextClears === 1
+            ? 'You beat Level 6! Cyber Cobalt, Crimson Fang & Biohazard Neon are now permanently unlocked for NEW GAME+.'
+            : 'You conquered New Game+! The prestige Sovereign Gold suit is now permanently yours.',
+          perkText: `${celebratedSuit.weapon} · ${celebratedSuit.ability}`,
+          primaryLabel: 'EQUIP & PLAY NG+',
+          closeLabel: 'CONTINUE',
+          onPrimary: () => {
+            save.equippedSuit = celebratedSuit.id;
+            persist();
+            ensureEquippedSuitSheet();
+            syncMenuStats();
+          }
+        });
+      } : null;
+      playChapter6EndingSequence(ch, showClearCelebration);
       return;
     }
     // Chapters 1–5 boss clear: append & persist that boss's Super Skill (idempotent with handleEnemyDeath!)
@@ -12597,13 +13709,67 @@
   let launchIntroActive = false;
   let launchIntroSafetyTimer = null;
   let launchIntroFadeTimer = null;
-  const AVATARS_INTRO_WEBM = 'cobra_man_assets/videos/avatars_intro.webm';
-  const AVATARS_INTRO_MP4 = 'cobra_man_assets/videos/avatars_intro.mp4';
+  const GAME_INTRO_WEBM = 'cobra_man_assets/videos/game_intro.webm';
+  const GAME_INTRO_MP4 = 'cobra_man_assets/videos/game_intro.mp4';
+  const INTRO_PLAYLIST = [
+    { webm: 'cobra_man_assets/videos/avatars_intro.webm', mp4: 'cobra_man_assets/videos/avatars_intro.mp4' },
+    { webm: 'cobra_man_assets/videos/major_rampage_intro.webm', mp4: 'cobra_man_assets/videos/major_rampage_intro.mp4' }
+  ];
+  let homeBgIdx = 0;
+  let homeBgUsedFallback = false;
+  let homeBgBound = false;
+  let homeBgConsecutiveErrors = 0;
+
+  function playHomeBgCurrent(bg) {
+    if (!bg) return;
+    const item = INTRO_PLAYLIST[homeBgIdx];
+    const targetSrc = homeBgUsedFallback ? item.mp4 : item.webm;
+    bg.loop = false;
+    bg.muted = true;
+    bg.playsInline = true;
+    if (bg.getAttribute('src') !== targetSrc) {
+      bg.src = targetSrc;
+      try { bg.load(); } catch (_) {}
+    }
+    try {
+      const p = bg.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (_) {}
+  }
+
+  function bindHomeBgVideo(bg) {
+    if (!bg || homeBgBound) return;
+    homeBgBound = true;
+    bg.loop = false;
+    bg.muted = true;
+    bg.playsInline = true;
+    bg.addEventListener('playing', () => { homeBgConsecutiveErrors = 0; });
+    bg.addEventListener('ended', () => {
+      if (state !== 'menu' || studioSplashActive || launchIntroActive || document.hidden) return;
+      homeBgIdx = (homeBgIdx + 1) % INTRO_PLAYLIST.length;
+      homeBgUsedFallback = false;
+      playHomeBgCurrent(bg);
+    });
+    bg.addEventListener('error', () => {
+      if (!homeBgUsedFallback) {
+        homeBgUsedFallback = true;
+        playHomeBgCurrent(bg);
+        return;
+      }
+      homeBgConsecutiveErrors++;
+      if (homeBgConsecutiveErrors < INTRO_PLAYLIST.length) {
+        homeBgIdx = (homeBgIdx + 1) % INTRO_PLAYLIST.length;
+        homeBgUsedFallback = false;
+        playHomeBgCurrent(bg);
+      }
+    });
+  }
 
   function syncHomeBgVideo() {
     const bg = document.getElementById('homeBgVideo');
     const startEl = document.getElementById('startScreen');
     if (!bg || !startEl) return;
+    bindHomeBgVideo(bg);
     const shouldPlay =
       state === 'menu' &&
       !startEl.classList.contains('hidden') &&
@@ -12611,12 +13777,8 @@
       !launchIntroActive &&
       !document.hidden;
     if (shouldPlay) {
-      bg.muted = true;
-      bg.loop = true;
-      try {
-        const p = bg.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      } catch (_) {}
+      if (homeBgConsecutiveErrors >= INTRO_PLAYLIST.length) homeBgConsecutiveErrors = 0;
+      playHomeBgCurrent(bg);
     } else {
       try { bg.pause(); } catch (_) {}
     }
@@ -12630,11 +13792,16 @@
     try { localStorage.setItem('hasSeenIntro', 'true'); } catch (_) {}
     const overlay = document.getElementById('launchIntroOverlay');
     const video = document.getElementById('launchIntroVideo');
+    const unmuteBtn = document.getElementById('btnLaunchIntroUnmute');
+    if (unmuteBtn) unmuteBtn.classList.add('hidden');
+    if (video) {
+      video.onended = null;
+      video.onerror = null;
+      try { video.pause(); } catch (_) {}
+      try { video.currentTime = 0; } catch (_) {}
+    }
     const cleanupVideo = () => {
       if (video) {
-        video.onended = null;
-        video.onerror = null;
-        try { video.pause(); } catch (_) {}
         try { video.removeAttribute('src'); } catch (_) {}
         try { video.load(); } catch (_) {}
       }
@@ -12658,6 +13825,7 @@
   function playLaunchIntro(isReplay = false) {
     const overlay = document.getElementById('launchIntroOverlay');
     const video = document.getElementById('launchIntroVideo');
+    const unmuteBtn = document.getElementById('btnLaunchIntroUnmute');
     if (!overlay || !video) {
       try { localStorage.setItem('hasSeenIntro', 'true'); } catch (_) {}
       syncHomeBgVideo();
@@ -12666,34 +13834,33 @@
     if (launchIntroActive) return;
     launchIntroActive = true;
     syncHomeBgVideo();
-    try { musicManager.pauseForVideo('menu'); } catch (_) {}
+    try { musicManager.pauseForVideo(null); } catch (_) {}
+    if (unmuteBtn) unmuteBtn.classList.add('hidden');
 
     let usedFallback = false;
+    let forceMuted = !!save.muted;
     const clearSafety = () => {
       if (launchIntroSafetyTimer) { clearTimeout(launchIntroSafetyTimer); launchIntroSafetyTimer = null; }
+    };
+    const showUnmutePill = () => {
+      if (unmuteBtn && launchIntroActive) unmuteBtn.classList.remove('hidden');
+    };
+    const onErr = () => {
+      if (!launchIntroActive) return;
+      clearSafety();
+      if (!usedFallback) {
+        usedFallback = true;
+        tryPlay(GAME_INTRO_MP4);
+      } else {
+        finishLaunchIntro({ instant: true });
+      }
     };
     const armSafety = () => {
       clearSafety();
       launchIntroSafetyTimer = setTimeout(() => {
         if (!launchIntroActive) return;
-        if (video.readyState === 0) {
-          if (!usedFallback) {
-            usedFallback = true;
-            tryPlay(AVATARS_INTRO_MP4);
-          } else {
-            finishLaunchIntro({ instant: true });
-          }
-        }
-      }, 6500);
-    };
-    const onErr = () => {
-      if (!launchIntroActive) return;
-      if (!usedFallback) {
-        usedFallback = true;
-        tryPlay(AVATARS_INTRO_MP4);
-      } else {
-        finishLaunchIntro({ instant: true });
-      }
+        if (video.readyState === 0) onErr();
+      }, 7500);
     };
     const tryPlay = (src) => {
       if (!launchIntroActive) return;
@@ -12703,7 +13870,9 @@
       video.playsInline = true;
       video.autoplay = true;
       video.controls = false;
-      video.muted = !!save.muted;
+      video.loop = false;
+      video.muted = forceMuted;
+      if (unmuteBtn) unmuteBtn.classList.add('hidden');
       video.src = src;
       armSafety();
       try {
@@ -12713,7 +13882,9 @@
           p.catch(() => {
             if (!launchIntroActive) return;
             if (!video.muted) {
+              forceMuted = true;
               video.muted = true;
+              showUnmutePill();
               const p2 = video.play();
               if (p2 && typeof p2.catch === 'function') {
                 p2.catch(() => onErr());
@@ -12733,9 +13904,23 @@
     if (isReplay) {
       try { sfx.unlock(); } catch (_) {}
     }
-    tryPlay(AVATARS_INTRO_WEBM);
+    tryPlay(GAME_INTRO_WEBM);
   }
 
+  document.getElementById('btnLaunchIntroUnmute').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const video = document.getElementById('launchIntroVideo');
+    const unmuteBtn = document.getElementById('btnLaunchIntroUnmute');
+    try { sfx.unlock(); } catch (_) {}
+    if (video) {
+      video.muted = false;
+      try {
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } catch (_) {}
+    }
+    if (unmuteBtn) unmuteBtn.classList.add('hidden');
+  });
   document.getElementById('btnSkipLaunchIntro').addEventListener('click', (e) => {
     e.stopPropagation();
     finishLaunchIntro();
@@ -12745,8 +13930,32 @@
     playLaunchIntro(true);
   });
   let _splashCleanup = null;
+  let _splashLockedUntil = 0;
+  function updateHomeScrollHint() {
+    const startEl = document.getElementById('startScreen');
+    const hint = document.getElementById('homeScrollHint');
+    if (!startEl || !hint) return;
+    const isMenuVisible = !startEl.classList.contains('hidden') && state === 'menu' && !studioSplashActive && !launchIntroActive;
+    if (!isMenuVisible) { hint.classList.add('hidden'); return; }
+    const remaining = startEl.scrollHeight - startEl.clientHeight - startEl.scrollTop;
+    hint.classList.toggle('hidden', remaining <= 28);
+  }
+  (function bindHomeScrollHint() {
+    const startEl = document.getElementById('startScreen');
+    const hint = document.getElementById('homeScrollHint');
+    if (startEl) startEl.addEventListener('scroll', updateHomeScrollHint, { passive: true });
+    if (hint && startEl) {
+      hint.addEventListener('click', (e) => {
+        e.stopPropagation();
+        try { startEl.scrollBy({ top: Math.max(180, startEl.clientHeight * 0.55), behavior: 'smooth' }); }
+        catch (_) { startEl.scrollTop += 220; }
+      });
+    }
+    window.addEventListener('resize', () => { setTimeout(updateHomeScrollHint, 80); });
+  })();
   function skipStudioSplash() {
     if (!studioSplashActive) return;
+    if (performance.now() < _splashLockedUntil) return;
     if (_splashCleanup) _splashCleanup(true);
   }
   function playStudioSplash() {
@@ -12754,13 +13963,20 @@
     const canvasEl = document.getElementById('splashEmberCanvas');
     if (!el || !canvasEl) {
       studioSplashActive = false;
+      let hasSeen = false;
+      try { hasSeen = localStorage.getItem('hasSeenIntro') === 'true'; } catch (_) {}
+      if (!hasSeen) playLaunchIntro(false);
+      else syncHomeBgVideo();
       return;
     }
 
-    const HOLD_MS = 2800;       // 2.8s display (within 2.5–3.0s cinematic window)
-    const FADE_OUT_MS = 600;    // 0.6s smooth cross-fade into Main Title Screen
-    const AUDIO_FADE_AT = 2300; // begin 0.5s audio fade-out & title BGM fade-in
+    const MIN_SPLASH_MS = 5000; // Strict minimum 5 full seconds before transition or skip
+    const HOLD_MS = 5000;
+    const FADE_OUT_MS = 600;    // 0.6s smooth cross-fade
+    const AUDIO_FADE_AT = 4400; // begin 0.5s audio fade-out before transition
     const FLARE_AT_MS = 500;    // 0.5s ember wave synchronized with lens flare
+    _splashLockedUntil = performance.now() + MIN_SPLASH_MS;
+    el.classList.remove('splash-gone', 'fade-out', 'skip-fade');
     let finished = false;
     let rafId = 0;
     let flareTimer = 0;
@@ -13033,14 +14249,17 @@
         playLaunchIntro(false);
       } else {
         syncHomeBgVideo();
+        updateHomeScrollHint();
       }
     }
     function onSkip(e) {
+      if (performance.now() < _splashLockedUntil) return;
       if (e) e.stopPropagation();
       cleanup(true);
     }
     function onSkipKey(e) {
       if (!studioSplashActive) return;
+      if (performance.now() < _splashLockedUntil) return;
       if (e.code === 'Space' || e.code === 'Enter' || e.code === 'Escape') {
         e.preventDefault();
         cleanup(true);
@@ -13083,6 +14302,8 @@
     if (launchIntroActive) { finishLaunchIntro(); return true; }
     if (studioSplashActive) { skipStudioSplash(); return true; }
     if (adActive) return true;
+    const suitPromo = document.getElementById('suitPromoModal');
+    if (suitPromo && !suitPromo.classList.contains('hidden')) { closeSuitPromoModal(); return true; }
     const wardrobe = document.getElementById('wardrobeModal');
     if (wardrobe && !wardrobe.classList.contains('hidden')) { closeWardrobe(); return true; }
     const museum = document.getElementById('wardrobeMuseumModal');
@@ -13102,11 +14323,18 @@
     return false;
   };
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && state === 'playing') togglePause();
+    if (document.hidden) {
+      releaseAllTouchInputs();
+      resetHeroActionState({ clearInputs: false });
+      if (state === 'playing') togglePause();
+    } else {
+      try { sfx.unlock(); } catch (_) {}
+    }
     syncHomeBgVideo();
   });
 
   syncMenuStats();
+  // Always display the Desk Ninja Studios logo splash for at least 5 full seconds on boot
   playStudioSplash();
   let lastT = performance.now();
   let loopRafId = 0;

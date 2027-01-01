@@ -210,7 +210,7 @@ export class MusicManager {
     // Create new track bus and smoothly fade in over ~0.4s
     const newBus = ctx.createGain();
     const theme = MUSIC_THEMES[key];
-    const targetVol = (this.isMuted() || this.isPaused()) ? 0.0001 : theme.vol;
+    const targetVol = (this.isMuted() || this.isPaused() || this.pausedForVideo) ? 0.0001 : theme.vol;
     newBus.gain.setValueAtTime(0.0001, now);
     newBus.gain.linearRampToValueAtTime(targetVol, now + CROSSFADE_SEC);
     newBus.connect(filter);
@@ -237,11 +237,29 @@ export class MusicManager {
     }
   }
 
+  pauseForVideo() {
+    this.pausedForVideo = true;
+    const ctx = this.getContext();
+    if (ctx && this.activeBus) {
+      try {
+        this.activeBus.gain.cancelScheduledValues(ctx.currentTime);
+        this.activeBus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.03);
+      } catch (_) {}
+    }
+    this.syncVolume();
+  }
+
+  resumeFromVideo() {
+    if (!this.pausedForVideo) return;
+    this.pausedForVideo = false;
+    this.syncVolume();
+  }
+
   syncVolume() {
     const ctx = this.getContext();
     if (!ctx || !this.activeBus || !this.currentKey) return;
     const theme = MUSIC_THEMES[this.currentKey];
-    const muted = this.isMuted() || this.isPaused();
+    const muted = this.isMuted() || this.isPaused() || !!this.pausedForVideo;
     const bossBoost = this.bossMode ? 1.08 : 1.0;
     const target = muted ? 0.0001 : Math.min(1.0, theme.vol * bossBoost);
     this.activeBus.gain.setTargetAtTime(target, ctx.currentTime, 0.08);
