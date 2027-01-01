@@ -5,7 +5,7 @@
 
 export const UNITY_GAME_ID = '800571830';
 export const UNITY_REWARDED_PLACEMENT_ID = 'Rewarded_Android';
-export const AD_TEST_MODE = true;
+export const AD_TEST_MODE = false;
 
 let _sdkInitialized = false;
 let _adInFlight = false;
@@ -51,7 +51,7 @@ export function isRewardedAdReady() {
 
 /**
  * Show a Rewarded Ad using UNITY_GAME_ID & UNITY_REWARDED_PLACEMENT_ID.
- * In AD_TEST_MODE = true, displays a 2-second in-game "Test Ad Preview" overlay
+ * In AD_TEST_MODE = false, displays a 2-second in-game "Test Ad Preview" overlay
  * and then grants the reward callback cleanly.
  *
  * @param {Function} callback - Called when the player earns the reward

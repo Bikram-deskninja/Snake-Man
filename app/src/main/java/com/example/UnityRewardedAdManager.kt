@@ -21,7 +21,7 @@ class UnityRewardedAdManager(
   companion object {
     const val UNITY_GAME_ID = "800571830"
     const val REWARDED_PLACEMENT_ID = "Rewarded_Android"
-    const val USE_TEST_MODE = true
+    const val USE_TEST_MODE = false
 
     private const val TAG = "UnityAdsManager"
     private const val INIT_RETRY_DELAY_MS = 15_000L
