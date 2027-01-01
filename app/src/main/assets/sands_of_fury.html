@@ -2153,9 +2153,6 @@
 (() => {
   'use strict';
 
-  // TODO: Flip DEBUG_UNLOCK_ALL_LEVELS back to false before final public release!
-  const DEBUG_UNLOCK_ALL_LEVELS = true;
-
   /* ═══════════════════════════════════════════════════════════
    *  PRE-SLICED & CACHED 4x4 MUAY THAI / CAPOEIRA SPRITE FRAMES
    *  Sliced ONCE on image load — NEVER draws from full sheet at 60fps!
@@ -2565,7 +2562,6 @@
     return [];
   }
   // Hybrid Suit Unlock & Replay Progression (persisted cleanly in localStorage)
-  const UNLOCK_ALL_SUITS_FOR_TESTING = false;
   const SUIT_STORYBOARD_SRC = 'cobra_man_assets/suits/cobra_man_other_costumes.webp';
   const SUIT_CATALOG = [
     {
@@ -2591,7 +2587,7 @@
       emblemOuter: '#42dcff', emblemInner: '#e8f9ff', swatch: '#155ec2', trim: '#66f0ff', icon: '💠'
     },
     {
-      id: 'crimson_fang', idx: 2, runReq: 1, hasFreeTrial: true, shortName: 'CRIMSON',
+      id: 'crimson_fang', idx: 2, runReq: 2, hasFreeTrial: true, shortName: 'CRIMSON',
       portrait: 'cobra_man_assets/suits/portrait_crimson_fang.webp',
       name: 'Crimson Fang', weapon: 'Crimson Bow & Arrows',
       fightingStyle: 'Acrobatic archery — piercing arrows & 3-arrow fan volleys; crits heal 3% HP',
@@ -2602,7 +2598,7 @@
       emblemOuter: '#ff4252', emblemInner: '#ffd866', swatch: '#991420', trim: '#ff7078', icon: '🏹'
     },
     {
-      id: 'biohazard_neon', idx: 3, runReq: 1, hasFreeTrial: false, shortName: 'BIOHAZARD',
+      id: 'biohazard_neon', idx: 3, runReq: 3, hasFreeTrial: false, shortName: 'BIOHAZARD',
       portrait: 'cobra_man_assets/suits/portrait_biohazard_neon.webp',
       name: 'Biohazard Neon', weapon: 'Toxic Saber & Riot Shield',
       fightingStyle: 'Fast acid-pool saber slashes; hold/dodge raises Riot Shield (70% block & reflect)',
@@ -2613,7 +2609,7 @@
       emblemOuter: '#a8ff2e', emblemInner: '#1c2b00', swatch: '#4a8c00', trim: '#c6ff4d', icon: '☣'
     },
     {
-      id: 'golden_sovereign', idx: 4, runReq: 2, hasFreeTrial: false, shortName: 'SOVEREIGN',
+      id: 'golden_sovereign', idx: 4, runReq: 4, hasFreeTrial: false, shortName: 'SOVEREIGN',
       portrait: 'cobra_man_assets/suits/portrait_golden_sovereign.webp',
       name: 'Sovereign Gold', weapon: 'Royal Battle Axe',
       fightingStyle: 'Heavy two-handed greataxe cleaves, shockwave slams & +25% armor reduction',
@@ -2635,7 +2631,7 @@
   function readGameClearsLS(legacyComps = 0) {
     let ls = 0;
     try {
-      const n = parseInt(localStorage.getItem('gameClears') || '0', 10);
+      const n = parseInt(localStorage.getItem('gameCompletions') || localStorage.getItem('gameClears') || '0', 10);
       if (Number.isFinite(n) && n >= 0) ls = n;
     } catch (_) {}
     return Math.max(ls, Number.isFinite(legacyComps) ? Math.max(0, Math.floor(legacyComps)) : 0);
@@ -2649,16 +2645,14 @@
   function persistSuitProgress() {
     try {
       const unlocked = [...new Set(['classic_viper', ...(Array.isArray(save.unlockedSuits) ? save.unlockedSuits : [])].filter(id => VALID_SUIT_IDS.includes(id)))];
-      const used = [...new Set((Array.isArray(save.usedFreeTrials) ? save.usedFreeTrials : []).filter(id => VALID_SUIT_IDS.includes(id)))];
       const clears = Math.max(0, Math.floor(save.gameClears || save.campaignCompletions || 0));
       const trial = VALID_SUIT_IDS.includes(save.activeTrialSuit) ? save.activeTrialSuit : '';
       save.unlockedSuits = unlocked;
-      save.usedFreeTrials = used;
       save.gameClears = clears;
       save.campaignCompletions = clears;
       save.activeTrialSuit = trial;
       localStorage.setItem('unlockedSuits', JSON.stringify(unlocked));
-      localStorage.setItem('usedFreeTrials', JSON.stringify(used));
+      localStorage.setItem('gameCompletions', String(clears));
       localStorage.setItem('gameClears', String(clears));
       localStorage.setItem('activeTrialSuit', trial);
     } catch (_) {}
@@ -2666,7 +2660,7 @@
   const defaultSave = () => ({
     coins: 0, level: 1, bestCombo: 0, muted: false, musicMuted: false, pendingUpgradeGuide: false,
     campaignCompletions: 0, gameClears: 0,
-    unlockedSuits: ['classic_viper'], usedFreeTrials: [], activeTrialSuit: '',
+    unlockedSuits: ['classic_viper'], activeTrialSuit: '',
     equippedSuit: 'classic_viper', runUnlockedSkills: [],
     upgrades: { hp: 0, dmg: 0, venom: 0, skills: 0 }
   });
@@ -2681,14 +2675,8 @@
       const lsClears = readGameClearsLS(p && p.campaignCompletions);
       const lsUnlocked = readSuitArrayLS('unlockedSuits', (p && Array.isArray(p.unlockedSuits)) ? p.unlockedSuits : []);
       const unlockedSet = new Set(['classic_viper', ...lsUnlocked]);
-      if (lsClears >= 1) {
-        unlockedSet.add('cyber_cobalt');
-        unlockedSet.add('crimson_fang');
-        unlockedSet.add('biohazard_neon');
-      }
-      if (lsClears >= 2) unlockedSet.add('golden_sovereign');
+      SUIT_CATALOG.forEach(s => { if (s.runReq > 0 && lsClears >= s.runReq) unlockedSet.add(s.id); });
       const unlockedArr = [...unlockedSet];
-      const usedTrials = [...new Set([...readSuitArrayLS('usedFreeTrials'), ...((p && Array.isArray(p.usedFreeTrials)) ? p.usedFreeTrials : [])])].filter(id => VALID_SUIT_IDS.includes(id));
       const activeTrial = readActiveTrialLS() || ((p && VALID_SUIT_IDS.includes(p.activeTrialSuit)) ? p.activeTrialSuit : '');
       const cleanTrial = (activeTrial && !unlockedArr.includes(activeTrial)) ? activeTrial : '';
       if (!p) {
@@ -2696,14 +2684,13 @@
         ds.gameClears = lsClears;
         ds.campaignCompletions = lsClears;
         ds.unlockedSuits = unlockedArr;
-        ds.usedFreeTrials = usedTrials;
         ds.activeTrialSuit = cleanTrial;
         ds.runUnlockedSkills = [...new Set(standaloneSkills.filter(id => VALID_SKILL_IDS.includes(id)))];
         return ds;
       }
       const up = p.upgrades || {};
       const legacyCrit = Number.isFinite(up.crit) ? up.crit : 0;
-      const canUseEq = (sid) => UNLOCK_ALL_SUITS_FOR_TESTING || unlockedArr.includes(sid) || cleanTrial === sid;
+      const canUseEq = (sid) => unlockedArr.includes(sid) || cleanTrial === sid;
       const eq = (SUIT_CATALOG.some(s => s.id === p.equippedSuit) && canUseEq(p.equippedSuit)) ? p.equippedSuit : 'classic_viper';
       const mergedSkills = [
         ...(Array.isArray(p.runUnlockedSkills) ? p.runUnlockedSkills : []),
@@ -2720,7 +2707,6 @@
         campaignCompletions: lsClears,
         gameClears: lsClears,
         unlockedSuits: unlockedArr,
-        usedFreeTrials: usedTrials,
         activeTrialSuit: cleanTrial,
         equippedSuit: eq,
         runUnlockedSkills: runSkills,
@@ -2749,17 +2735,12 @@
   function isSuitPermanentlyUnlocked(suit) {
     if (!suit) return false;
     if (suit.id === 'classic_viper') return true;
-    if (UNLOCK_ALL_SUITS_FOR_TESTING) return true;
     const clears = Math.max(save.gameClears || 0, save.campaignCompletions || 0);
     if (clears >= suit.runReq && suit.runReq > 0) return true;
     return Array.isArray(save.unlockedSuits) && save.unlockedSuits.includes(suit.id);
   }
   function isSuitTrialActive(suit) {
     return !!(suit && !isSuitPermanentlyUnlocked(suit) && save.activeTrialSuit === suit.id);
-  }
-  function hasUnusedFreeTrial(suit) {
-    if (!suit || !suit.hasFreeTrial || isSuitPermanentlyUnlocked(suit)) return false;
-    return !(Array.isArray(save.usedFreeTrials) && save.usedFreeTrials.includes(suit.id));
   }
   function isSuitUnlocked(suit) {
     return isSuitPermanentlyUnlocked(suit) || isSuitTrialActive(suit);
@@ -2771,12 +2752,8 @@
   function getUnlockedSuitCount() {
     return SUIT_CATALOG.filter(s => isSuitPermanentlyUnlocked(s)).length;
   }
-  function activateSuitTrial(suit, fromAd = false) {
+  function activateSuitTrial(suit) {
     if (!suit || !suit.hasFreeTrial) return false;
-    if (!fromAd) {
-      if (!Array.isArray(save.usedFreeTrials)) save.usedFreeTrials = [];
-      if (!save.usedFreeTrials.includes(suit.id)) save.usedFreeTrials.push(suit.id);
-    }
     save.activeTrialSuit = suit.id;
     save.equippedSuit = suit.id;
     hero.maxHp = getMaxHp();
@@ -2784,7 +2761,7 @@
     persist();
     ensureEquippedSuitSheet();
     sfx.fanfare();
-    showAdToast(fromAd ? `1-LEVEL AD TRIAL: ${suit.name.toUpperCase()}!` : `FREE 1-LEVEL TRIAL: ${suit.name.toUpperCase()}!`);
+    showAdToast(`1-LEVEL AD TRIAL: ${suit.name.toUpperCase()}!`);
     if (typeof renderSuitMilestoneTracker === 'function') renderSuitMilestoneTracker();
     if (typeof renderWardrobe === 'function') renderWardrobe();
     return true;
@@ -2847,12 +2824,12 @@
 
   /* ═══════════════════════════════════════════════════════════
    *  UNITY ADS REWARDED BRIDGE (TEST MODE ENABLED FOR PREVIEW)
-   *  Flip AD_TEST_MODE = false when releasing live production ads.
+   *  Live production ads: rewards grant ONLY inside the rewarded completion callback.
    * ═══════════════════════════════════════════════════════════ */
   const UNITY_GAME_ID = '800571830';
   const UNITY_REWARDED_PLACEMENT_ID = 'Rewarded_Android';
   const REWARDED_PLACEMENT_ID = UNITY_REWARDED_PLACEMENT_ID;
-  const AD_TEST_MODE = true;
+  const AD_TEST_MODE = false;
 
   let pendingAdCallback = null, pendingAdCancel = null, adActive = false, unityInitDone = false;
   let testAdTimer = null, testAdBarTimer = null;
@@ -2863,8 +2840,9 @@
   function initUnityAds() {
     if (unityInitDone) return;
     unityInitDone = true;
-    if (AD_TEST_MODE) return;
-    // TODO: Production Unity Ads SDK initialization when AD_TEST_MODE is flipped to false.
+    if (window.AndroidBridge && typeof window.AndroidBridge.initUnityAds === 'function') {
+      try { window.AndroidBridge.initUnityAds(UNITY_GAME_ID, UNITY_REWARDED_PLACEMENT_ID, false); } catch (_) {}
+    }
     // UnityAds.initialize(UNITY_GAME_ID, false, initListener);
   }
   function isNativeRewardedAdReady() {
@@ -10220,13 +10198,12 @@
     row.innerHTML = SUIT_CATALOG.map(s => {
       const permUnlocked = isSuitPermanentlyUnlocked(s);
       const trialActive = isSuitTrialActive(s);
-      const freeTrialAvail = hasUnusedFreeTrial(s);
       const equipped = eqSuit.id === s.id;
       const isCrimson = s.id === 'crimson_fang';
       let stateCls = 'locked';
       let badgeTxt = `CLEAR ${s.runReq}`;
       let badgeCls = 'locked';
-      let showCenterLock = !permUnlocked && !trialActive && !freeTrialAvail;
+      let showCenterLock = !permUnlocked && !trialActive;
       if (equipped) {
         stateCls = trialActive ? 'unlocked equipped trial-active' : 'unlocked equipped';
         badgeTxt = trialActive ? 'TRIAL ON' : 'EQUIPPED';
@@ -10238,10 +10215,6 @@
       } else if (trialActive) {
         stateCls = 'unlocked trial-active';
         badgeTxt = 'TRIAL ON';
-        badgeCls = isCrimson ? 'trial crimson' : 'trial';
-      } else if (freeTrialAvail) {
-        stateCls = isCrimson ? 'trial-available crimson' : 'trial-available';
-        badgeTxt = 'FREE TRIAL';
         badgeCls = isCrimson ? 'trial crimson' : 'trial';
       } else if (s.hasFreeTrial) {
         stateCls = 'locked';
@@ -10271,8 +10244,6 @@
           sfx.coin();
           showAdToast(`EQUIPPED: ${suit.name.toUpperCase()} (${suit.weapon.toUpperCase()})`);
           renderSuitMilestoneTracker();
-        } else if (hasUnusedFreeTrial(suit)) {
-          activateSuitTrial(suit, false);
         } else if (suit.hasFreeTrial) {
           promptSuitAdTrial(suit);
         } else {
@@ -10314,20 +10285,17 @@
     const eqSuit = getEquippedSuit();
     const clears = Math.max(save.gameClears || 0, save.campaignCompletions || 0);
     const unlockedCount = getUnlockedSuitCount();
-    if (sub) sub.textContent = `SUITS UNLOCKED: ${unlockedCount} / 5 · Game Clears: ${clears}. Try Cyber Cobalt & Crimson Fang free for 1 level, or clear the game for permanent trophies!`;
+    if (sub) sub.textContent = `SUITS UNLOCKED: ${unlockedCount} / 5 · Game Completions: ${clears}. Watch an ad to trial a suit for 1 level, or complete the game to unlock suits permanently!`;
     grid.innerHTML = SUIT_CATALOG.map(s => {
       const permUnlocked = isSuitPermanentlyUnlocked(s);
       const trialActive = isSuitTrialActive(s);
-      const freeTrialAvail = hasUnusedFreeTrial(s);
       const equipped = eqSuit.id === s.id;
       const isCrimson = s.id === 'crimson_fang';
       const unlocked = permUnlocked || trialActive;
       const cls = `suit-card${unlocked ? ' unlocked' : ' locked'}${equipped ? ' equipped' : ''}`;
-      let pillTxt = s.runReq === 0 ? 'DEFAULT UNLOCKED' : `CLEAR GAME ${s.runReq}X`;
-      if (permUnlocked && s.runReq > 0) pillTxt = `PERMANENT · CLEAR ${s.runReq}X`;
+      let pillTxt = s.runReq === 0 ? 'DEFAULT UNLOCKED' : (s.hasFreeTrial ? 'WATCH AD TO TRY (1 LEVEL)' : `COMPLETE GAME ${s.runReq}X TO UNLOCK`);
+      if (permUnlocked && s.runReq > 0) pillTxt = 'PERMANENTLY UNLOCKED';
       else if (trialActive) pillTxt = '1-LEVEL TRIAL ACTIVE';
-      else if (freeTrialAvail) pillTxt = '1 FREE TRIAL READY';
-      else if (s.hasFreeTrial) pillTxt = 'AD TRIAL OR CLEAR 1X';
       let btnLabel = 'LOCKED';
       let btnCls = 'suit-equip-btn';
       let btnDisabled = false;
@@ -10339,12 +10307,8 @@
       } else if (permUnlocked || trialActive) {
         btnLabel = 'EQUIP';
         btnAction = 'equip';
-      } else if (freeTrialAvail) {
-        btnLabel = 'FREE TRIAL';
-        btnCls += isCrimson ? ' trial crimson' : ' trial';
-        btnAction = 'free_trial';
       } else if (s.hasFreeTrial) {
-        btnLabel = 'TRIAL 1 LEVEL';
+        btnLabel = 'WATCH AD TO TRY (1 LEVEL)';
         btnCls += isCrimson ? ' trial crimson' : ' trial';
         btnAction = 'ad_trial';
       } else {
@@ -10352,8 +10316,8 @@
       }
       return `<div class="${cls}">` +
         `<div class="suit-mini-wrap" style="border-color:${equipped ? '#ffd84d' : s.emblemOuter};">` +
-          `<img src="${s.portrait}" alt="${s.name} portrait" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;${unlocked || freeTrialAvail ? '' : 'filter:grayscale(1) brightness(0.45);'}">` +
-          `${unlocked || freeTrialAvail ? '' : '<span class="suit-lock-badge" aria-label="Locked">🔒</span>'}` +
+          `<img src="${s.portrait}" alt="${s.name} portrait" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;${unlocked ? '' : 'filter:grayscale(1) brightness(0.45);'}">` +
+          `${unlocked ? '' : '<span class="suit-lock-badge" aria-label="Locked">🔒</span>'}` +
         `</div>` +
         `<div class="suit-card-info">` +
           `<div class="suit-card-name">0${s.idx + 1}. ${s.name}</div>` +
@@ -10371,10 +10335,6 @@
         const action = btn.getAttribute('data-suit-action');
         const found = SUIT_CATALOG.find(s => s.id === sid);
         if (!found) return;
-        if (action === 'free_trial') {
-          activateSuitTrial(found, false);
-          return;
-        }
         if (action === 'ad_trial') {
           promptSuitAdTrial(found);
           return;
@@ -10418,7 +10378,7 @@
     ensureSuitStoryboardLoaded();
     grid.innerHTML = SUIT_CATALOG.map(s => {
       const perm = isSuitPermanentlyUnlocked(s);
-      const reqTxt = s.runReq === 0 ? 'DEFAULT' : (s.hasFreeTrial ? `FREE TRIAL / CLEAR ${s.runReq}X` : `CLEAR GAME ${s.runReq}X`);
+      const reqTxt = s.runReq === 0 ? 'DEFAULT' : (s.hasFreeTrial ? 'WATCH AD TO TRY (1 LEVEL)' : `COMPLETE GAME ${s.runReq}X TO UNLOCK`);
       const reqCls = (s.runReq === 0 || perm) ? 'museum-unlock-pill default' : 'museum-unlock-pill';
       const focusedCls = focusSuitId === s.id ? ' focused' : '';
       return `<div class="museum-card${focusedCls}" data-museum-suit="${s.id}">` +
@@ -10754,6 +10714,11 @@
   }
   function onPlayerDefeat() {
     state = 'defeat';
+    // A 1-level ad trial ends on a level loss too — revert to the permanently unlocked default avatar
+    const endedTrialOnDefeat = consumeActiveSuitTrialAfterLevel();
+    if (endedTrialOnDefeat) {
+      showAdToast(`${endedTrialOnDefeat.name.toUpperCase()} TRIAL ENDED`);
+    }
     musicManager.fadeOut(0.45);
     const isBoss = roomIndex === 3;
     const isLvl2Plus = save.level >= 2;
@@ -12170,7 +12135,7 @@
         unlockedPowers: [...this.state.unlockedPowers]
       };
     },
-    isChapterUnlocked(id) { return DEBUG_UNLOCK_ALL_LEVELS || clampChapterId(id) <= this.state.unlockedChapter; },
+    isChapterUnlocked(id) { return clampChapterId(id) <= this.state.unlockedChapter; },
     isChapterCompleted(id) { return this.state.completedChapters.includes(clampChapterId(id)); },
     startChapter(id) {
       const cid = clampChapterId(id);
@@ -13090,7 +13055,7 @@
     if (!strip) return;
     const prog = campaignManager.getProgress();
     strip.innerHTML = STORY_CHAPTERS.map(ch => {
-      const unlocked = DEBUG_UNLOCK_ALL_LEVELS || ch.id <= prog.unlockedChapter;
+      const unlocked = ch.id <= prog.unlockedChapter;
       const done = prog.completedChapters.includes(ch.id);
       const isCur = ch.id === prog.currentChapter;
       const cls = `ch-card${done ? ' completed' : ''}${isCur ? ' current' : ''}${!unlocked ? ' locked' : ''}`;
@@ -13627,14 +13592,12 @@
       save.activeTrialSuit = '';
       if (!Array.isArray(save.unlockedSuits)) save.unlockedSuits = ['classic_viper'];
       let celebratedSuit = null;
-      if (nextClears === 1) {
-        ['cyber_cobalt', 'crimson_fang', 'biohazard_neon'].forEach(id => {
-          if (!save.unlockedSuits.includes(id)) save.unlockedSuits.push(id);
-        });
-        celebratedSuit = SUIT_CATALOG.find(s => s.id === 'biohazard_neon');
-      } else if (nextClears === 2) {
-        if (!save.unlockedSuits.includes('golden_sovereign')) save.unlockedSuits.push('golden_sovereign');
-        celebratedSuit = SUIT_CATALOG.find(s => s.id === 'golden_sovereign');
+      // One permanent avatar per full-game completion, strictly in order: 1st -> Cobalt, 2nd -> Crimson, 3rd -> Biohazard, 4th -> Sovereign
+      const completionOrder = ['cyber_cobalt', 'crimson_fang', 'biohazard_neon', 'golden_sovereign'];
+      const nextTargetId = completionOrder.find(id => !save.unlockedSuits.includes(id));
+      if (nextTargetId) {
+        save.unlockedSuits.push(nextTargetId);
+        celebratedSuit = SUIT_CATALOG.find(s => s.id === nextTargetId) || null;
       }
       if (celebratedSuit) {
         save.equippedSuit = celebratedSuit.id;
@@ -13650,18 +13613,16 @@
       sfx.fanfare();
       if (celebratedSuit) {
         showSkillUnlockToast(`${celebratedSuit.name} Permanently Unlocked! Super skills reset for NG+.`);
-        showAdToast(nextClears === 1 ? 'NEW GAME+ · BIOHAZARD NEON UNLOCKED!' : 'PRESTIGE UNLOCK: SOVEREIGN GOLD!');
+        showAdToast(`GAME COMPLETE #${nextClears} · ${celebratedSuit.name.toUpperCase()} UNLOCKED!`);
       } else {
         showSkillUnlockToast(`Campaign Clear #${nextClears}! All 5 Suits Unlocked — Super skills reset for NG+.`);
         showAdToast(`NG+${nextClears} COMPLETE!`);
       }
       const showClearCelebration = celebratedSuit ? () => {
         openSuitPromoModal({
-          title: nextClears === 1 ? 'NEW GAME+ · SUITS UNLOCKED!' : 'SOVEREIGN GOLD UNLOCKED!',
+          title: `${celebratedSuit.name.toUpperCase()} UNLOCKED!`,
           suit: celebratedSuit,
-          sub: nextClears === 1
-            ? 'You beat Level 6! Cyber Cobalt, Crimson Fang & Biohazard Neon are now permanently unlocked for NEW GAME+.'
-            : 'You conquered New Game+! The prestige Sovereign Gold suit is now permanently yours.',
+          sub: `You beat the final boss! ${celebratedSuit.name} is now permanently yours.`,
           perkText: `${celebratedSuit.weapon} · ${celebratedSuit.ability}`,
           primaryLabel: 'EQUIP & PLAY NG+',
           closeLabel: 'CONTINUE',
