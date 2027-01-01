@@ -9,6 +9,22 @@ export const CAMPAIGN_STORAGE_KEY = 'cobra_man_campaign_v1';
 
 const TOTAL_CHAPTERS = STORY_CHAPTERS.length; // 6
 
+export const BOSS_SUPER_SKILL_IDS = [
+  'fang_breaker', // Level 1: Shadow Fang
+  'serpent_spit', // Level 2: The Armory Warden
+  'venom_parry',  // Level 3: Bio-Lab Abomination
+  'coil_storm',   // Level 4: Iron Viper Mech
+  'tidal_venom',  // Level 5: Dock Captain Vane
+];
+
+export const BOSS_SKILL_BY_LEVEL = {
+  1: 'fang_breaker',
+  2: 'serpent_spit',
+  3: 'venom_parry',
+  4: 'coil_storm',
+  5: 'tidal_venom',
+};
+
 function defaultState() {
   return {
     unlockedChapter: 1,
@@ -16,6 +32,7 @@ function defaultState() {
     brokenSeals: 0,
     completedChapters: [],
     unlockedPowers: [],
+    runUnlockedSkills: [],
   };
 }
 
@@ -33,13 +50,27 @@ export class CampaignManager {
   _load() {
     try {
       const raw = JSON.parse(localStorage.getItem(this.storageKey) || 'null');
-      if (!raw || typeof raw !== 'object') return defaultState();
+      let standaloneSkills = [];
+      try {
+        const s = JSON.parse(localStorage.getItem('runUnlockedSkills') || '[]');
+        if (Array.isArray(s)) standaloneSkills = s;
+      } catch (_) {}
+      if (!raw || typeof raw !== 'object') {
+        const ds = defaultState();
+        ds.runUnlockedSkills = [...new Set(standaloneSkills.filter(id => BOSS_SUPER_SKILL_IDS.includes(id)))];
+        return ds;
+      }
       const completed = Array.isArray(raw.completedChapters)
         ? [...new Set(raw.completedChapters.map(clampChapter))].sort((a, b) => a - b)
         : [];
       const unlockedPowers = Array.isArray(raw.unlockedPowers)
         ? [...new Set(raw.unlockedPowers.filter(p => typeof p === 'string' && p.length > 0))]
         : [];
+      const mergedSkills = [
+        ...(Array.isArray(raw.runUnlockedSkills) ? raw.runUnlockedSkills : []),
+        ...standaloneSkills,
+      ];
+      const runUnlockedSkills = [...new Set(mergedSkills.filter(id => BOSS_SUPER_SKILL_IDS.includes(id)))];
       const unlockedChapter = Math.max(
         clampChapter(raw.unlockedChapter),
         completed.length > 0 ? Math.min(TOTAL_CHAPTERS, Math.max(...completed) + 1) : 1
@@ -50,6 +81,7 @@ export class CampaignManager {
         brokenSeals: Math.min(TOTAL_CHAPTERS, Math.max(completed.length, Math.floor(Number(raw.brokenSeals) || 0))),
         completedChapters: completed,
         unlockedPowers,
+        runUnlockedSkills,
       };
     } catch (_) {
       return defaultState();
@@ -59,6 +91,7 @@ export class CampaignManager {
   _persist() {
     try {
       localStorage.setItem(this.storageKey, JSON.stringify(this.state));
+      localStorage.setItem('runUnlockedSkills', JSON.stringify(this.state.runUnlockedSkills || []));
     } catch (_) {}
   }
 
@@ -67,6 +100,7 @@ export class CampaignManager {
       ...this.state,
       completedChapters: [...this.state.completedChapters],
       unlockedPowers: [...this.state.unlockedPowers],
+      runUnlockedSkills: [...this.state.runUnlockedSkills],
     };
   }
 
@@ -98,6 +132,28 @@ export class CampaignManager {
     this.state.brokenSeals = this.state.completedChapters.length;
     if (ch.powerUnlocked && !this.state.unlockedPowers.includes(ch.powerUnlocked)) {
       this.state.unlockedPowers.push(ch.powerUnlocked);
+    }
+    if (id >= 1 && id <= 5) {
+      const skillId = BOSS_SKILL_BY_LEVEL[id];
+      let unlocked = [];
+      try {
+        const raw = JSON.parse(localStorage.getItem('runUnlockedSkills') || '[]');
+        if (Array.isArray(raw)) unlocked = [...new Set(raw.filter(s => BOSS_SUPER_SKILL_IDS.includes(s)))];
+      } catch (_) {}
+      if (Array.isArray(this.state.runUnlockedSkills)) {
+        for (const sid of this.state.runUnlockedSkills) {
+          if (BOSS_SUPER_SKILL_IDS.includes(sid) && !unlocked.includes(sid)) unlocked.push(sid);
+        }
+      }
+      if (skillId && !unlocked.includes(skillId)) {
+        unlocked.push(skillId);
+        try { localStorage.setItem('runUnlockedSkills', JSON.stringify(unlocked)); } catch (_) {}
+      }
+      this.state.runUnlockedSkills = unlocked;
+    } else if (id === 6) {
+      // New Game+ reset after Level 6 clear
+      this.state.runUnlockedSkills = [];
+      try { localStorage.setItem('runUnlockedSkills', '[]'); } catch (_) {}
     }
     const nextChapterId = id < TOTAL_CHAPTERS ? id + 1 : null;
     if (nextChapterId && nextChapterId > this.state.unlockedChapter) {

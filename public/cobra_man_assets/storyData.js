@@ -87,14 +87,23 @@ export const STORY_CHAPTERS = [
     // Scene B (After extended Tokyo gameplay): Transport Convoy Cutscene — Cobra-Man meets Dr. Elena
     secondChapterLabel: 'CHAPTER 1 · DR. ELENA',
     secondStoryboard: COBRA_MAN_ASSETS.STORYBOARD_CH1_MID_SHADOW_FANG,
-    secondCaptions: [
-      'Rain falls over Sector 4 as Cobra-Man breaches the armored ViperCorp convoy.',
-      'Dr. Elena escaped the labs with the stolen drive containing Dr. Fang\'s plans.',
-      'Fang is unlocking Six Ancient Seals across six cities to wake the World-Serpent Titan.',
-      'Tokyo holds the first seal — stop it before the doomsday countdown begins.',
-      'Elena prepares to show the apocalyptic vision of what happens if Fang succeeds.',
-      'Brace yourself, Subject Zero — witness the World-Serpent Vision!',
+    secondCols: 2,
+    secondRows: 2,
+    secondSheetSize: { w: 2688, h: 1512 },
+    secondPanelRects: [
+      { x: 53,   y: 53,  w: 1277, h: 693 },
+      { x: 1358, y: 53,  w: 1277, h: 693 },
+      { x: 53,   y: 774, w: 1277, h: 686 },
+      { x: 1358, y: 774, w: 1277, h: 686 },
     ],
+    secondCaptions: [
+      'TOKYO SECTOR 4 — MID-MISSION: Cobra-Man breaches the armored ViperCorp convoy!',
+      'INSIDE THE TRANSPORT: "Wait! Don\'t strike! I\'m Dr. Elena... I escaped their labs with the data drive!"',
+      'THE SIX SEALS REVEALED: "Fang isn\'t just hunting you, Subject Zero — he\'s activating SIX ANCIENT SEALS across the globe to awaken the World-Serpent Titan!"',
+      '"Six cities... Six seals. That\'s why he dug up the relic." — "Yes! Tokyo is the first seal — if we don\'t destroy the node, the countdown begins!"',
+    ],
+    visionVideo: COBRA_MAN_ASSETS.VIDEO_WORLD_SERPENT,
+    visionVideoFallback: COBRA_MAN_ASSETS.VIDEO_WORLD_SERPENT_MP4,
     // Scene C (Immediately after Scene B, right before 1v1 Shadow Fang duel): World-Serpent Vision & Ambush
     visionChapterLabel: CH1_WORLD_SERPENT_VISION.chapterLabel,
     visionTitle: CH1_WORLD_SERPENT_VISION.title,

@@ -88,6 +88,69 @@ function ensureStyles() {
       width: 100%; height: 100%; max-width: 100%; aspect-ratio: auto; box-shadow: none;
     }
     .mc-panel-crop.no-anim .mc-sheet-img { transition: opacity 0.8s ease-in-out; }
+    .mc-panel-canvas-wrap {
+      position: relative; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px; box-sizing: border-box; overflow: hidden;
+    }
+    .mc-panel-canvas {
+      max-width: 100%; max-height: 100%; width: auto; height: auto;
+      border: 2.5px solid #090b0d; border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+      background: #0a0c10; will-change: transform, opacity;
+      transition: opacity 0.36s ease, transform 0.38s cubic-bezier(0.22, 0.85, 0.28, 1);
+      opacity: 1; transform: translate3d(0, 0, 0);
+    }
+    .mc-panel-canvas.mc-slide-out { opacity: 0; transform: translate3d(-32px, 0, 0) scale(0.985); }
+    .mc-panel-canvas.mc-slide-in { opacity: 0; transform: translate3d(32px, 0, 0) scale(0.985); }
+    .mc-next-btn {
+      pointer-events: auto; min-height: 48px; min-width: 116px; padding: 8px 20px;
+      border-radius: 10px; background: linear-gradient(180deg, #5cff9e 0%, #16b850 100%);
+      border: 2px solid #e6fff0; color: #051c0d; font-size: 12px; font-weight: 900;
+      letter-spacing: 1.4px; text-transform: uppercase; cursor: pointer; touch-action: manipulation;
+    }
+    .mc-next-btn:active { transform: scale(0.96); }
+    .mc-controls-row {
+      width: min(96%, 680px); display: flex; align-items: center; justify-content: space-between; gap: 10px; pointer-events: auto;
+    }
+    .mc-kb-wrap {
+      position: relative; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; will-change: transform;
+    }
+    .mc-kb-wrap.kb-a { animation: mcKbA 4.6s ease-out forwards; }
+    .mc-kb-wrap.kb-b { animation: mcKbB 4.6s ease-out forwards; }
+    .mc-kb-wrap.kb-c { animation: mcKbC 4.6s ease-out forwards; }
+    @keyframes mcKbA {
+      from { transform: scale(1.0) translate3d(0%, 0%, 0); }
+      to   { transform: scale(1.085) translate3d(-1.4%, -0.8%, 0); }
+    }
+    @keyframes mcKbB {
+      from { transform: scale(1.03) translate3d(1.2%, 0.4%, 0); }
+      to   { transform: scale(1.10) translate3d(-1.0%, -0.6%, 0); }
+    }
+    @keyframes mcKbC {
+      from { transform: scale(1.02) translate3d(-0.8%, 0.5%, 0); }
+      to   { transform: scale(1.095) translate3d(0.8%, -0.8%, 0); }
+    }
+    .mc-lines-box {
+      width: min(96%, 700px); display: flex; flex-direction: column; gap: 3px;
+      padding: 7px 14px; background: rgba(10, 14, 12, 0.92);
+      border: 2px solid #2eff94; border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.68); text-align: center;
+    }
+    .mc-line {
+      color: #fff6d6; font-size: clamp(11px, 2.1vw, 13.5px);
+      font-weight: 900; line-height: 1.25; letter-spacing: 0.3px; min-height: 1.2em;
+      opacity: 0; transform: translate3d(0, 4px, 0);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .mc-line.shown { opacity: 1; transform: translate3d(0, 0, 0); }
+    .mc-line.accent { color: #7cffb2; font-size: clamp(11.5px, 2.2vw, 14px); letter-spacing: 0.8px; }
+    .mc-tap-prompt {
+      font-size: 10px; font-weight: 900; letter-spacing: 1.3px; color: #ffe885;
+      text-transform: uppercase; animation: mcTitlePulse 1.25s ease-in-out infinite; white-space: nowrap;
+    }
     .mc-shake-wrap {
       position: absolute; inset: 0;
       will-change: transform;
@@ -356,20 +419,53 @@ export class MotionComicPlayer {
     ensureStyles();
     this.container = opts.container;
     this.storyboardSrc = resolvePath(opts.storyboardSrc, opts.assetBase || '');
-    this.captions = Array.isArray(opts.captions) ? opts.captions : [];
+    this.customPanels = Array.isArray(opts.customPanels) && opts.customPanels.length > 0 ? opts.customPanels : null;
+    this.showControls = !!opts.showControls;
+    this.kenBurns = !!opts.kenBurns;
+    this.tapPrompt = !!opts.tapPrompt;
+    this.captions = Array.isArray(opts.captions)
+      ? opts.captions
+      : (this.customPanels ? this.customPanels.map(p => p.caption || (Array.isArray(p.lines) ? p.lines.join(' ') : '')) : []);
     this.chapterLabel = opts.chapterLabel || 'STORY';
-    this.fullPage = !!opts.fullPage;
-    this.autoAdvanceMs = opts.autoAdvanceMs || (this.fullPage ? 11500 : 8000);
+    this.fullPage = !!opts.fullPage && !this.customPanels;
+    this.cols = opts.cols || 3;
+    this.rows = opts.rows || 2;
+    this.panelRects = Array.isArray(opts.panelRects) && opts.panelRects.length > 0 ? opts.panelRects : null;
+    this.sheetWidth = opts.sheetWidth || 2688;
+    this.sheetHeight = opts.sheetHeight || 1512;
+    this.autoAdvanceMs = opts.autoAdvanceMs || (this.customPanels ? 6500 : (this.fullPage ? 11500 : 8000));
     this.onComplete = opts.onComplete || (() => {});
     this.onPanelChange = opts.onPanelChange || null;
     this.index = 0;
-    this.panelCount = this.fullPage ? 1 : 6;
+    this.panelCount = this.customPanels ? this.customPanels.length : (this.fullPage ? 1 : (this.panelRects ? this.panelRects.length : this.cols * this.rows));
     this._timer = null;
     this._fadeTimer = null;
+    this._lineTimers = [];
+    this._typeTimers = [];
     this._raf = null;
     this._destroyed = false;
+    this._sourceImg = null;
+    this._sourceReady = false;
     this._build();
+    if (this.customPanels) {
+      const img = new Image();
+      img.onload = () => {
+        if (this._destroyed) return;
+        this._sourceImg = img;
+        this._sourceReady = true;
+        this._drawCustomPanel(this.index);
+      };
+      img.src = this.storyboardSrc;
+      this._sourceImg = img;
+    }
     this._showPanel(0, true);
+  }
+
+  _clearTextTimers() {
+    for (let i = 0; i < this._lineTimers.length; i++) clearTimeout(this._lineTimers[i]);
+    for (let i = 0; i < this._typeTimers.length; i++) clearInterval(this._typeTimers[i]);
+    this._lineTimers = [];
+    this._typeTimers = [];
   }
 
   _build() {
@@ -377,40 +473,144 @@ export class MotionComicPlayer {
     el.className = 'mc-overlay';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', `${this.chapterLabel} Motion Comic`);
-    const cropCls = this.fullPage ? 'mc-panel-crop full-page no-anim' : 'mc-panel-crop no-anim';
-    const imgCls = this.fullPage ? 'mc-sheet-img full-page mc-fading' : 'mc-sheet-img mc-fading';
+    const skipBtnHtml = this.showControls
+      ? `<button type="button" class="mc-skip-btn" data-mc-skip aria-label="Skip cutscene"><span>SKIP</span></button>`
+      : '';
+    const viewportHtml = this.customPanels
+      ? `<div class="mc-panel-canvas-wrap" data-mc-tap-area>` +
+          `<div class="mc-kb-wrap" data-mc-kb>` +
+            `<canvas class="mc-panel-canvas" data-mc-canvas width="960" height="540" aria-label="${this.chapterLabel} panel"></canvas>` +
+          `</div>` +
+        `</div>`
+      : `<div class="${this.fullPage ? 'mc-panel-crop full-page no-anim' : 'mc-panel-crop no-anim'}">` +
+          `<div class="mc-shake-wrap">` +
+            `<img class="${this.fullPage ? 'mc-sheet-img full-page mc-fading' : 'mc-sheet-img mc-fading'}" src="${this.storyboardSrc}" alt="${this.chapterLabel} storyboard" draggable="false" />` +
+          `</div>` +
+        `</div>`;
+    const hasMultiLines = this.customPanels && this.customPanels.some(p => Array.isArray(p.lines) && p.lines.length > 0);
+    const captionBoxHtml = this.fullPage ? '' : (
+      hasMultiLines
+        ? `<div class="mc-lines-box" data-mc-lines></div>`
+        : `<div class="mc-caption-box"><span data-mc-caption></span></div>`
+    );
+    const rightActionHtml = this.tapPrompt
+      ? `<span class="mc-tap-prompt" data-mc-next>TAP TO CONTINUE &#9654;</span>`
+      : `<button type="button" class="mc-next-btn" data-mc-next>NEXT &#9654;</button>`;
+    const controlsHtml = this.showControls
+      ? `<div class="mc-controls-row">` +
+          `<span data-mc-counter>PANEL 1 / ${this.panelCount}</span>` +
+          rightActionHtml +
+        `</div>`
+      : `<div class="mc-meta-row">` +
+          `<span data-mc-counter>${this.fullPage ? 'FINALE' : `PANEL 1 / ${this.panelCount}`}</span>` +
+          `<div class="mc-progress-track"><div class="mc-progress-fill" data-mc-fill></div></div>` +
+        `</div>`;
     el.innerHTML =
       `<div class="mc-topbar">` +
         `<div class="mc-chapter-tag">${this.chapterLabel}</div>` +
+        skipBtnHtml +
       `</div>` +
-      `<div class="mc-viewport">` +
-        `<div class="${cropCls}">` +
-          `<div class="mc-shake-wrap">` +
-            `<img class="${imgCls}" src="${this.storyboardSrc}" alt="${this.chapterLabel} storyboard" draggable="false" />` +
-          `</div>` +
-        `</div>` +
-      `</div>` +
+      `<div class="mc-viewport">${viewportHtml}</div>` +
       `<div class="mc-banner-wrap">` +
-        (this.fullPage ? '' : `<div class="mc-caption-box"><span data-mc-caption></span></div>`) +
-        `<div class="mc-meta-row">` +
-          `<span data-mc-counter>${this.fullPage ? 'FINALE' : `PANEL 1 / ${this.panelCount}`}</span>` +
-          `<div class="mc-progress-track"><div class="mc-progress-fill" data-mc-fill></div></div>` +
-        `</div>` +
+        captionBoxHtml +
+        controlsHtml +
+        (this.showControls ? `<div class="mc-meta-row" style="margin-top:2px;"><div class="mc-progress-track"><div class="mc-progress-fill" data-mc-fill></div></div></div>` : '') +
       `</div>`;
 
     this.el = el;
     this.cropEl = el.querySelector('.mc-panel-crop');
     this.shakeEl = el.querySelector('.mc-shake-wrap');
+    this.kbEl = el.querySelector('[data-mc-kb]');
     this.imgEl = el.querySelector('.mc-sheet-img');
+    this.canvasEl = el.querySelector('[data-mc-canvas]');
     this.captionEl = el.querySelector('[data-mc-caption]');
+    this.linesEl = el.querySelector('[data-mc-lines]');
     this.counterEl = el.querySelector('[data-mc-counter]');
     this.fillEl = el.querySelector('[data-mc-fill]');
+    this.nextBtn = el.querySelector('[data-mc-next]');
+    const skipBtn = el.querySelector('[data-mc-skip]');
+    const tapArea = el.querySelector('[data-mc-tap-area]');
 
-    // Swallow accidental taps/clicks so players never skip comic panels early
     const blockEarlyAdvance = (e) => { e.stopPropagation(); };
     el.addEventListener('click', blockEarlyAdvance);
     el.addEventListener('touchstart', blockEarlyAdvance, { passive: true });
+    if (skipBtn) skipBtn.addEventListener('click', (e) => { e.stopPropagation(); this.skip(); });
+    if (this.nextBtn) this.nextBtn.addEventListener('click', (e) => { e.stopPropagation(); this.advance(); });
+    if (tapArea) tapArea.addEventListener('click', (e) => { e.stopPropagation(); this.advance(); });
     this.container.appendChild(el);
+  }
+
+  _drawCustomPanel(idx) {
+    if (!this.canvasEl || !this.customPanels || !this._sourceReady || !this._sourceImg) return;
+    const p = this.customPanels[idx];
+    if (!p) return;
+    const c = this.canvasEl;
+    const maxW = 1280;
+    const scale = Math.min(1, maxW / p.w);
+    c.width = Math.max(1, Math.round(p.w * scale));
+    c.height = Math.max(1, Math.round(p.h * scale));
+    const cctx = c.getContext('2d');
+    if (!cctx) return;
+    cctx.clearRect(0, 0, c.width, c.height);
+    cctx.save();
+    if (Array.isArray(p.polygon) && p.polygon.length >= 3) {
+      cctx.fillStyle = '#06090c';
+      cctx.fillRect(0, 0, c.width, c.height);
+      cctx.beginPath();
+      for (let i = 0; i < p.polygon.length; i++) {
+        const px = (p.polygon[i][0] - p.x) * scale;
+        const py = (p.polygon[i][1] - p.y) * scale;
+        if (i === 0) cctx.moveTo(px, py);
+        else cctx.lineTo(px, py);
+      }
+      cctx.closePath();
+      cctx.clip();
+    }
+    cctx.imageSmoothingEnabled = true;
+    cctx.imageSmoothingQuality = 'high';
+    cctx.drawImage(this._sourceImg, p.x, p.y, p.w, p.h, 0, 0, c.width, c.height);
+    cctx.restore();
+  }
+
+  _renderAnimatedLines(lines) {
+    this._clearTextTimers();
+    if (!this.linesEl) return;
+    this.linesEl.innerHTML = '';
+    if (!Array.isArray(lines) || lines.length === 0) return;
+    const perLineDelay = Math.max(240, Math.min(620, Math.floor((this.autoAdvanceMs * 0.62) / lines.length)));
+    lines.forEach((txt, i) => {
+      const div = document.createElement('div');
+      const isSfx = /!$|KRA|ZRRR|THE VENOM STRIKE/.test(txt);
+      div.className = 'mc-line' + (isSfx ? ' accent' : '');
+      div.textContent = '';
+      this.linesEl.appendChild(div);
+      const startTimer = setTimeout(() => {
+        if (this._destroyed) return;
+        div.classList.add('shown');
+        let pos = 0;
+        const step = Math.max(1, Math.ceil(txt.length / 18));
+        const iv = setInterval(() => {
+          if (this._destroyed) { clearInterval(iv); return; }
+          pos = Math.min(txt.length, pos + step);
+          div.textContent = txt.slice(0, pos);
+          if (pos >= txt.length) clearInterval(iv);
+        }, 20);
+        this._typeTimers.push(iv);
+      }, i * perLineDelay);
+      this._lineTimers.push(startTimer);
+    });
+  }
+
+  advance() {
+    if (this._destroyed) return;
+    if (this.index < this.panelCount - 1) this._showPanel(this.index + 1, false);
+    else this.finish();
+  }
+
+  skip() {
+    if (this._destroyed) return;
+    this.destroy();
+    this.onComplete({ skipped: true });
   }
 
   _showPanel(idx, instant = false) {
@@ -418,26 +618,58 @@ export class MotionComicPlayer {
     this.index = idx;
     const applyPanel = () => {
       if (this._destroyed) return;
-      if (this.fullPage) {
+      const pObj = this.customPanels ? this.customPanels[idx] : null;
+      if (this.customPanels && this.canvasEl) {
+        this._drawCustomPanel(idx);
+        if (this.kenBurns && this.kbEl) {
+          this.kbEl.classList.remove('kb-a', 'kb-b', 'kb-c');
+          void this.kbEl.offsetWidth;
+          this.kbEl.classList.add((pObj && pObj.kb) || (['kb-a', 'kb-b', 'kb-c'][idx % 3]));
+        }
+        this.canvasEl.classList.remove('mc-slide-out');
+        this.canvasEl.classList.add('mc-slide-in');
+        void this.canvasEl.offsetWidth;
+        requestAnimationFrame(() => {
+          if (!this._destroyed && this.canvasEl) this.canvasEl.classList.remove('mc-slide-in');
+        });
+      } else if (this.fullPage) {
         this.imgEl.style.transform = 'none';
+        requestAnimationFrame(() => {
+          if (!this._destroyed && this.imgEl) this.imgEl.classList.remove('mc-fading');
+        });
       } else {
-        const col = idx % 3;
-        const row = Math.floor(idx / 3);
+        const rect = this.panelRects ? this.panelRects[idx] : null;
         this.cropEl.classList.add('no-anim');
-        this.imgEl.style.transform = panelTransform(col, row, 3, 2, 1.035);
+        if (rect) {
+          const sx = this.sheetWidth / rect.w;
+          const sy = this.sheetHeight / rect.h;
+          const tx = -(rect.x / this.sheetWidth) * 100;
+          const ty = -(rect.y / this.sheetHeight) * 100;
+          this.imgEl.style.transform = `scale(${sx.toFixed(4)}, ${sy.toFixed(4)}) translate3d(${tx.toFixed(4)}%, ${ty.toFixed(4)}%, 0)`;
+        } else {
+          const col = idx % this.cols;
+          const row = Math.floor(idx / this.cols);
+          this.imgEl.style.transform = panelTransform(col, row, this.cols, this.rows, 1.035);
+        }
         void this.imgEl.offsetWidth;
         this.cropEl.classList.remove('no-anim');
+        requestAnimationFrame(() => {
+          if (!this._destroyed && this.imgEl) this.imgEl.classList.remove('mc-fading');
+        });
+        if (idx >= 2 && this.shakeEl) {
+          this.shakeEl.classList.remove('shaking');
+          void this.shakeEl.offsetWidth;
+          this.shakeEl.classList.add('shaking');
+        }
       }
-      if (this.captionEl) this.captionEl.textContent = this.captions[idx] || '';
+      if (this.linesEl && pObj && Array.isArray(pObj.lines)) {
+        this._renderAnimatedLines(pObj.lines);
+      } else if (this.captionEl) {
+        this.captionEl.textContent = this.captions[idx] || '';
+      }
       this.counterEl.textContent = this.fullPage ? 'FINALE' : `PANEL ${idx + 1} / ${this.panelCount}`;
-      requestAnimationFrame(() => {
-        if (!this._destroyed && this.imgEl) this.imgEl.classList.remove('mc-fading');
-      });
-      if (!this.fullPage && idx >= 2) {
-        this.shakeEl.classList.remove('shaking');
-        void this.shakeEl.offsetWidth;
-        this.shakeEl.classList.add('shaking');
-      }
+      if (this.nextBtn && !this.tapPrompt) this.nextBtn.textContent = idx < this.panelCount - 1 ? 'NEXT \u25B6' : 'FINISH \u25B6';
+      else if (this.nextBtn && this.tapPrompt) this.nextBtn.textContent = idx < this.panelCount - 1 ? 'TAP TO CONTINUE \u25B6' : 'TAP TO BEGIN \u25B6';
       if (this.onPanelChange) this.onPanelChange(idx);
       this._startAutoTimer();
     };
@@ -445,8 +677,11 @@ export class MotionComicPlayer {
     clearTimeout(this._fadeTimer);
     if (instant) {
       applyPanel();
+    } else if (this.customPanels && this.canvasEl) {
+      this._clearTextTimers();
+      this.canvasEl.classList.add('mc-slide-out');
+      this._fadeTimer = setTimeout(applyPanel, 280);
     } else {
-      // Smooth 0.8s cross-fade between comic panels
       this.imgEl.classList.add('mc-fading');
       this._fadeTimer = setTimeout(applyPanel, 400);
     }
@@ -460,7 +695,7 @@ export class MotionComicPlayer {
     const tick = (now) => {
       if (this._destroyed) return;
       const pct = Math.min(100, ((now - start) / dur) * 100);
-      this.fillEl.style.width = pct.toFixed(1) + '%';
+      if (this.fillEl) this.fillEl.style.width = pct.toFixed(1) + '%';
       if (pct < 100) this._raf = requestAnimationFrame(tick);
     };
     this._raf = requestAnimationFrame(tick);
@@ -484,7 +719,10 @@ export class MotionComicPlayer {
     this._destroyed = true;
     clearTimeout(this._timer);
     clearTimeout(this._fadeTimer);
+    this._clearTextTimers();
     cancelAnimationFrame(this._raf);
+    if (this.canvasEl) { this.canvasEl.width = 0; this.canvasEl.height = 0; this.canvasEl = null; }
+    this._sourceImg = null;
     if (this.el && this.el.parentNode) this.el.parentNode.removeChild(this.el);
     this.el = null;
   }

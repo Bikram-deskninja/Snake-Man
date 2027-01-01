@@ -43,17 +43,103 @@ export const COBRA_MAN_ASSETS = {
   HERO_COBRA_MAN_SPRITES: '/cobra_man_assets/1798648736304_95d1ba8d.webp',
   HERO_MAJOR_RAMPAGE_SPRITES: '/cobra_man_assets/IMG_20261230_214210_a31ca549.webp',
   VIDEO_OPENING_INTRO: '/cobra_man_assets/videos/cobra_man_intro.webm',
+  VIDEO_AVATARS_INTRO: '/cobra_man_assets/videos/avatars_intro.webm',
+  VIDEO_AVATARS_INTRO_MP4: '/cobra_man_assets/videos/avatars_intro.mp4',
   VIDEO_WORLD_SERPENT: '/cobra_man_assets/videos/world_serpent.webm',
+  VIDEO_WORLD_SERPENT_MP4: '/cobra_man_assets/videos/world_serpent.mp4',
   VIDEO_BOSS_1_SHADOW_FANG: '/cobra_man_assets/videos/boss_1_shadow_fang.webm',
   VIDEO_BOSS_2_ARMORY_WARDEN: '/cobra_man_assets/videos/boss_2_armory_warden.webm',
   VIDEO_BOSS_3_ABOMINATION: '/cobra_man_assets/videos/boss_3_abomination.webm',
   VIDEO_BOSS_4_IRON_VIPER: '/cobra_man_assets/videos/boss_4_iron_viper.webm',
   VIDEO_BOSS_5_CAPTAIN_VANE: '/cobra_man_assets/videos/boss_5_captain_vane.webm',
   VIDEO_BOSS_6_DR_FANG: '/cobra_man_assets/videos/boss_6_dr_fang.webm',
+  COMIC_PROLOGUE_FIRST_CUT_SCENE: '/cobra_man_assets/comics/cobra_man_first_cut_scene.webp',
   COMIC_ENDING_DAWN: '/cobra_man_assets/comics/ending_dawn_storyboard.webp',
   VIDEO_ENDING_DAWN: '/cobra_man_assets/videos/ending_dawn.webm',
   STUDIO_SPLASH: '/cobra_man_assets/images/desk_ninja_studios.webp',
+  SKILL_FANG_BREAKER: '/cobra_man_assets/fang_breaker.webp',
+  SKILL_SERPENT_SPIT: '/cobra_man_assets/serpent_spit.webp',
+  SKILL_VENOM_PARRY: '/cobra_man_assets/venom_parry.webp',
+  SKILL_COIL_STORM: '/cobra_man_assets/coil_storm.webp',
+  SKILL_TIDAL_VENOM: '/cobra_man_assets/tidal_venom.webp',
+  SUIT_WARDROBE_SHOWCASE: '/cobra_man_assets/suits/cobra_man_other_costumes.webp',
+  SUIT_CYBER_COBALT: '/cobra_man_assets/suits/cyber_cobalt.webp',
+  SUIT_CRIMSON_FANG: '/cobra_man_assets/suits/crimson_fang.webp',
+  SUIT_BIOHAZARD_NEON: '/cobra_man_assets/suits/biohazard_neon.webp',
+  SUIT_GOLDEN_SOVEREIGN: '/cobra_man_assets/suits/golden_sovereign.webp',
 };
+
+export const UNLOCK_ALL_SUITS_FOR_TESTING = true;
+
+export const SHRINE_POOLS_BY_SUIT = {
+  cyber_cobalt:     ['overcharge_rounds', 'twin_barrel_split', 'chain_volt_ammo', 'explosive_plasma_core'],
+  crimson_fang:     ['electric_arrows', 'bomb_blaster_arrows', 'piercing_volley', 'crimson_draw'],
+  biohazard_neon:   ['acid_edge_mastery', 'phantom_flurry', 'reflective_aegis', 'venom_riposte'],
+  golden_sovereign: ['seismic_cleave', 'whirlwind_edge', 'gilded_juggernaut', 'royal_shatter'],
+};
+
+export const PROLOGUE_CINEMATIC_PANELS = [
+  {
+    x: 54, y: 54, w: 1272, h: 685, kb: 'kb-a',
+    lines: [
+      'DEEP BENEATH THE ANCIENT RUINS...',
+      'FOR CENTURIES, THE WORLD-SERPENT SLEPT...',
+      'UNTIL VIPERCORP UNEARTHED THE ANCIENT TITAN RELIC.'
+    ]
+  },
+  {
+    x: 1360, y: 54, w: 685, h: 685, kb: 'kb-b',
+    lines: [
+      'VIPERCORP BIO-LAB - CLASSIFIED PROJECT',
+      'DR. FANG SOUGHT THE ULTIMATE BIO-WEAPON...',
+      'BONDING COSMIC VENOM INTO A DYING SOLDIER.',
+      'Initiate Subject Zero... merge the Titan\'s blood.'
+    ]
+  },
+  {
+    x: 2077, y: 54, w: 557, h: 685, kb: 'kb-c',
+    lines: [
+      'SUBJECT ZERO AWAKENS.',
+      'ZRRR-KRAK!',
+      'AND HEARS THE SERPENT\'S WRATH.'
+    ]
+  },
+  {
+    x: 54, y: 772, w: 907, h: 686, kb: 'kb-a',
+    lines: [
+      'THE EXPERIMENT SHATTERS!',
+      'KRAAA-BOOOM!',
+      'HE\'S BREAKING OUT! CONTAIN HIM!',
+      'SUBJECT ZERO HAS GONE ROGUE!'
+    ]
+  },
+  {
+    x: 995, y: 772, w: 722, h: 686, kb: 'kb-b',
+    polygon: [[995, 772], [1714, 772], [1518, 1458], [995, 1458]],
+    lines: [
+      'ESCAPE INTO THE TOKYO NIGHT',
+      'THEY THOUGHT THEY BUILT A SLAVE...',
+      'THEY AWAKENED A FORCE OF NATURE.'
+    ]
+  },
+  {
+    x: 1534, y: 772, w: 1154, h: 740, kb: 'kb-c',
+    polygon: [[1745, 772], [2688, 772], [2688, 1512], [1534, 1512]],
+    lines: [
+      'COBRA-MAN: VENOM STRIKE - PROLOGUE',
+      'ViperCorp gave me this curse. Now I\'m coming to burn their empire down.',
+      'THE VENOM STRIKE BEGINS!'
+    ]
+  }
+];
+
+export const ENDING_DAWN_PANELS = [
+  { x: 78,  y: 282,  w: 1572, h: 518, caption: 'RIO DE JANEIRO — ViperCorp HQ Rooftop: Dr. Fang\'s Apex Mech crashes in ruins!' },
+  { x: 78,  y: 829,  w: 772,  h: 542, caption: '"Impossible... the World-Serpent Protocol was supposed to remake this world!"' },
+  { x: 879, y: 829,  w: 771,  h: 542, caption: '"The venom you used to build a monster... gave the world its cure."' },
+  { x: 78,  y: 1400, w: 1572, h: 393, caption: 'KRA-SHHH!! "It ends now."' },
+  { x: 78,  y: 1822, w: 1572, h: 405, caption: '"All containment grids offline! You did it." — TO BE CONTINUED...' },
+];
 
 export const VIDEO_CUTSCENE_LIST = [
   { key: 'VIDEO_OPENING_INTRO', chapter: 0, label: 'Opening Cinematic', path: COBRA_MAN_ASSETS.VIDEO_OPENING_INTRO },
@@ -96,7 +182,7 @@ export const STORYBOARD_LIST = [
     key: 'STORYBOARD_CH1_MID_SHADOW_FANG',
     filename: '1798693532917_870374c5.webp',
     path: COBRA_MAN_ASSETS.STORYBOARD_CH1_MID_SHADOW_FANG,
-    type: '6-panel storyboard',
+    type: '4-panel storyboard',
     chapter: 'Scene B · Chapter 1 Tokyo (Transport Convoy & Dr. Elena)',
     summary: 'Plays after extended Tokyo street waves: Cobra-Man breaches the convoy, meets Dr. Elena, and learns about Dr. Fang\'s Six Ancient Seals plot.',
   },
@@ -354,4 +440,12 @@ export const HERO_SPRITE_SHEETS = [
     type: 'hero combat sprite sheet',
     summary: 'Major Rampage minigun combat sheet on dark background (idle, hip fire, crouch fire, angled-up fire, walk fire, heavy burst, smoking barrel, shoulder-carry roar; small "AI" mark in bottom-right cell).',
   },
+];
+
+export const SUPER_SKILL_SPRITE_SHEETS = [
+  { key: 'SKILL_FANG_BREAKER', id: 'fang_breaker', bossId: 1, name: 'Fang Breaker', cooldown: 5.0, path: COBRA_MAN_ASSETS.SKILL_FANG_BREAKER, grid: '4x2', frames: 8 },
+  { key: 'SKILL_SERPENT_SPIT', id: 'serpent_spit', bossId: 2, name: 'Serpent Spit', cooldown: 6.0, path: COBRA_MAN_ASSETS.SKILL_SERPENT_SPIT, grid: '4x2', frames: 8 },
+  { key: 'SKILL_VENOM_PARRY',  id: 'venom_parry',  bossId: 3, name: 'Venom Parry',  cooldown: 7.0, path: COBRA_MAN_ASSETS.SKILL_VENOM_PARRY,  grid: '4x2', frames: 8 },
+  { key: 'SKILL_COIL_STORM',   id: 'coil_storm',   bossId: 4, name: 'Coil Storm',   cooldown: 10.0, path: COBRA_MAN_ASSETS.SKILL_COIL_STORM,  grid: '4x2', frames: 8 },
+  { key: 'SKILL_TIDAL_VENOM',  id: 'tidal_venom',  bossId: 5, name: 'Tidal Venom',  cooldown: 12.0, path: COBRA_MAN_ASSETS.SKILL_TIDAL_VENOM, grid: '4x2', frames: 8 },
 ];
