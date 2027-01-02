@@ -141,6 +141,7 @@
     box-shadow: 0 0 14px rgba(255, 184, 48, 0.24), inset 0 1px 0 rgba(255, 244, 196, 0.34), inset 0 -2px 6px rgba(0, 0, 0, 0.55);
     color: #fff3d1;
     cursor: pointer; touch-action: manipulation; pointer-events: auto;
+    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
     transition: transform 0.1s ease, opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.14s ease;
   }
   #rage-gun-ad-btn:active {
@@ -219,13 +220,14 @@
 
   /* ───── ALWAYS-VISIBLE BOTTOM FOOTER STRIP (EVERY SCREEN) ───── */
   #globalFooter {
-    flex-shrink: 0; width: 100%;
+    flex: 0 0 auto; width: 100%;
     background: #000;
     border-top: 1px solid rgba(255, 200, 90, 0.14);
-    padding: 1px 8px calc(1px + var(--safe-bottom));
+    padding: 4px 8px max(6px, var(--safe-bottom));
     text-align: center;
     z-index: 9999; position: relative;
-    line-height: 1.15;
+    line-height: 1.2;
+    overflow: visible;
   }
   .menu-footer-link {
     display: inline-block;
@@ -233,7 +235,8 @@
     font-size: 10px; font-weight: 600; letter-spacing: 0.35px;
     color: rgba(255, 228, 168, 0.86);
     text-decoration: none;
-    padding: 1px 8px;
+    padding: 2px 8px;
+    line-height: 1.2;
     cursor: pointer;
     touch-action: manipulation;
   }
@@ -356,25 +359,26 @@
     background: #07070a;
     border-top: 1px solid rgba(255, 204, 92, 0.58);
     box-shadow: inset 0 1px 0 rgba(255, 242, 194, 0.36), 0 -4px 16px rgba(0, 0, 0, 0.52);
-    padding: 6px calc(10px + var(--safe-right)) 10px calc(10px + var(--safe-left));
+    padding: 4px calc(10px + var(--safe-right)) 6px calc(10px + var(--safe-left));
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    pointer-events: auto; z-index: 15;
+    pointer-events: auto; z-index: 15; overflow: visible;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
   #controls::before {
     content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
     background:
-      linear-gradient(122deg, rgba(255, 240, 200, 0.065) 0%, rgba(255, 240, 200, 0.015) 28%, transparent 52%),
-      linear-gradient(180deg, rgba(16, 12, 10, 0.42) 0%, rgba(8, 9, 13, 0.68) 46%, rgba(3, 4, 6, 0.88) 100%);
+      linear-gradient(122deg, rgba(255, 240, 200, 0.085) 0%, rgba(255, 240, 200, 0.02) 28%, transparent 52%),
+      linear-gradient(180deg, rgba(28, 22, 18, 0.48) 0%, rgba(8, 9, 13, 0.72) 44%, rgba(3, 4, 6, 0.92) 100%);
   }
   #controls > :not(#deckReflectionCanvas) { position: relative; z-index: 2; }
   #deckReflectionCanvas {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    opacity: 0.24; pointer-events: none; z-index: 0;
-    transform: translateZ(0);
+    display: none;
   }
   #controls.hidden { display: none; }
   .move-pad {
     display: flex; gap: 10px; align-items: center; flex-shrink: 0;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none;
   }
   .ctrl-move {
     width: clamp(54px, 7.6vw, 64px); height: clamp(54px, 7.6vw, 64px);
@@ -391,7 +395,8 @@
       0 3px 8px rgba(0, 0, 0, 0.65);
     color: #f6d786;
     display: flex; align-items: center; justify-content: center;
-    cursor: pointer; touch-action: none;
+    cursor: pointer; touch-action: manipulation;
+    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
     transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease, color 0.08s ease;
   }
   .ctrl-move.pressed {
@@ -408,7 +413,6 @@
   }
   .ctrl-move svg {
     width: 28px; height: 28px; fill: currentColor; pointer-events: none;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
   }
 
   .action-diamond {
@@ -422,19 +426,21 @@
     justify-items: center;
     flex-shrink: 0;
     padding: 4px 4px 4px;
-    touch-action: manipulation;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none;
   }
   .ctrl-act {
     position: relative; border-radius: 50%;
     width: 48px; height: 48px;
     min-width: 48px; min-height: 48px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-    pointer-events: auto; touch-action: none; font-weight: 900; letter-spacing: 0.45px;
+    pointer-events: auto; touch-action: manipulation;
+    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    font-weight: 900; letter-spacing: 0.45px;
     border: 1.5px solid rgba(255, 224, 150, 0.72);
     box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.24), inset 0 -3px 6px rgba(0, 0, 0, 0.68), 0 3px 8px rgba(0, 0, 0, 0.62);
     transition: transform 0.08s ease, filter 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
   }
-  .ctrl-act svg { pointer-events: none; fill: currentColor; width: 20px; height: 20px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.82)); }
+  .ctrl-act svg { pointer-events: none; fill: currentColor; width: 20px; height: 20px; }
   .ctrl-act span { font-size: 7.5px; line-height: 1; opacity: 0.96; pointer-events: none; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
   .ctrl-act.pressed { transform: scale(0.9); filter: brightness(1.32); border-color: #fff; }
   #btnStrike {
@@ -541,7 +547,8 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    touch-action: none;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.66), 0 0 10px rgba(46, 255, 148, 0.36);
     transition: transform 0.08s ease, opacity 0.14s ease, filter 0.14s ease;
     overflow: hidden;
@@ -673,7 +680,7 @@
     position: relative; z-index: 2;
   }
   .home-bg-layer {
-    position: fixed; top: 0; left: 0; right: 0; bottom: calc(22px + var(--safe-bottom));
+    position: fixed; top: 0; left: 0; right: 0; bottom: calc(28px + max(6px, var(--safe-bottom)));
     z-index: 0; overflow: hidden; pointer-events: none; background: #000;
   }
   .home-bg-video {
@@ -2883,6 +2890,16 @@
       localStorage.setItem('runUnlockedSkills', JSON.stringify(cleanSkills));
     } catch (_) {}
   }
+  let _persistTimer = 0;
+  function persistSoon() {
+    if (_persistTimer) return;
+    _persistTimer = setTimeout(() => { _persistTimer = 0; persist(); }, 450);
+  }
+  function flushPendingPersist() {
+    if (_persistTimer) { clearTimeout(_persistTimer); _persistTimer = 0; persist(); }
+  }
+  window.addEventListener('pagehide', flushPendingPersist);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flushPendingPersist(); });
   function isSuitPermanentlyUnlocked(suit) {
     if (!suit) return false;
     if (suit.id === 'classic_viper') return true;
@@ -3263,58 +3280,58 @@
       return g;
     },
     whoosh(kind = 'jab') {
-      if (!this._ready()) return;
+      if (!this._ready('whoosh', 18, 95)) return;
       const t = this.ctx.currentTime;
+      const pitch = 0.95 + Math.random() * 0.20; // 0.95x–1.15x variation for crisp rapid combos
       const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
-      const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = kind === 'jab' ? 2.4 : 1.5;
+      const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = kind === 'jab' ? 2.6 : 1.7;
       const g = this.ctx.createGain();
-      const dur = kind === 'jab' ? 0.11 : 0.21;
-      f.frequency.setValueAtTime(kind === 'jab' ? 2200 : (kind === 'spin' ? 1150 : 880), t);
-      f.frequency.exponentialRampToValueAtTime(kind === 'jab' ? 520 : 210, t + dur);
+      const dur = kind === 'jab' ? 0.08 : (kind === 'spin' ? 0.13 : 0.15);
+      f.frequency.setValueAtTime((kind === 'jab' ? 2350 : (kind === 'spin' ? 1280 : 940)) * pitch, t);
+      f.frequency.exponentialRampToValueAtTime((kind === 'jab' ? 560 : 230) * pitch, t + dur);
       g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(kind === 'jab' ? 0.2 : 0.26, t + 0.025);
+      g.gain.linearRampToValueAtTime(kind === 'jab' ? 0.22 : 0.27, t + 0.008);
       g.gain.exponentialRampToValueAtTime(0.001, t + dur);
       src.connect(f); f.connect(g); g.connect(this.sfxGain || this.ctx.destination);
       this._cleanupOnEnd(src, [f, g]);
-      src.start(t); src.stop(t + dur + 0.02);
+      src.start(t); src.stop(t + dur + 0.015);
     },
     hit(heavy = false, combo = 1) {
-      if (!this._ready()) return;
+      if (!this._ready('hit', 18, 120)) return;
       const t = this.ctx.currentTime;
-      const boost = Math.min(1.32, 1 + combo * 0.022);
+      const pitch = 0.95 + Math.random() * 0.20; // 0.95x–1.15x crisp transient variation
+      const boost = Math.min(1.26, 1 + combo * 0.018) * pitch;
       const out = this.sfxGain || this.ctx.destination;
       if (heavy) {
-        if (typeof musicManager !== 'undefined') musicManager.duck(0.35, 120, 250);
-        // Heavy kick/finisher: deep sub-bass punch + snappy crack + low-mid body
+        if (typeof musicManager !== 'undefined') musicManager.duck(0.35, 100, 210);
         const sub = this.ctx.createOscillator(); const sg = this.ctx.createGain();
-        sub.type = 'sine'; sub.frequency.setValueAtTime(125, t); sub.frequency.exponentialRampToValueAtTime(36, t + 0.24);
-        sg.gain.setValueAtTime(0.68, t); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
-        sub.connect(sg); sg.connect(out); const r1 = this._sendRev(sg, 0.32);
+        sub.type = 'sine'; sub.frequency.setValueAtTime(128 * pitch, t); sub.frequency.exponentialRampToValueAtTime(38, t + 0.18);
+        sg.gain.setValueAtTime(0.68, t); sg.gain.exponentialRampToValueAtTime(0.001, t + 0.20);
+        sub.connect(sg); sg.connect(out); const r1 = this._sendRev(sg, 0.28);
         this._cleanupOnEnd(sub, [sg, r1]);
-        sub.start(t); sub.stop(t + 0.28);
+        sub.start(t); sub.stop(t + 0.22);
 
         const crack = this.ctx.createBufferSource(); crack.buffer = this.noiseBuf;
-        const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1400; bp.Q.value = 0.95;
-        const cg = this.ctx.createGain(); cg.gain.setValueAtTime(0.56, t); cg.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
-        crack.connect(bp); bp.connect(cg); cg.connect(out); const r2 = this._sendRev(cg, 0.42);
+        const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1480 * pitch; bp.Q.value = 1.05;
+        const cg = this.ctx.createGain(); cg.gain.setValueAtTime(0.58, t); cg.gain.exponentialRampToValueAtTime(0.001, t + 0.072);
+        crack.connect(bp); bp.connect(cg); cg.connect(out); const r2 = this._sendRev(cg, 0.36);
         this._cleanupOnEnd(crack, [bp, cg, r2]);
-        crack.start(t); crack.stop(t + 0.11);
+        crack.start(t); crack.stop(t + 0.085);
 
         const snap = this.ctx.createOscillator(); const ng = this.ctx.createGain();
-        snap.type = 'sawtooth'; snap.frequency.setValueAtTime(280 * boost, t); snap.frequency.exponentialRampToValueAtTime(62, t + 0.11);
-        ng.gain.setValueAtTime(0.28, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
-        snap.connect(ng); ng.connect(out); this._cleanupOnEnd(snap, [ng]); snap.start(t); snap.stop(t + 0.14);
+        snap.type = 'sawtooth'; snap.frequency.setValueAtTime(290 * boost, t); snap.frequency.exponentialRampToValueAtTime(68, t + 0.085);
+        ng.gain.setValueAtTime(0.28, t); ng.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
+        snap.connect(ng); ng.connect(out); this._cleanupOnEnd(snap, [ng]); snap.start(t); snap.stop(t + 0.105);
       } else {
-        // Punch / light kick: snappy transient crack + tight low-mid thud
         const thump = this.ctx.createOscillator(); const tg = this.ctx.createGain();
-        thump.type = 'triangle'; thump.frequency.setValueAtTime(165 * boost, t); thump.frequency.exponentialRampToValueAtTime(52, t + 0.095);
-        tg.gain.setValueAtTime(0.52, t); tg.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
-        thump.connect(tg); tg.connect(out); this._cleanupOnEnd(thump, [tg]); thump.start(t); thump.stop(t + 0.12);
+        thump.type = 'triangle'; thump.frequency.setValueAtTime(170 * boost, t); thump.frequency.exponentialRampToValueAtTime(56, t + 0.072);
+        tg.gain.setValueAtTime(0.52, t); tg.gain.exponentialRampToValueAtTime(0.001, t + 0.085);
+        thump.connect(tg); tg.connect(out); this._cleanupOnEnd(thump, [tg]); thump.start(t); thump.stop(t + 0.095);
 
         const crack = this.ctx.createBufferSource(); crack.buffer = this.noiseBuf;
-        const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 1.1;
-        const cg = this.ctx.createGain(); cg.gain.setValueAtTime(0.42, t); cg.gain.exponentialRampToValueAtTime(0.001, t + 0.042);
-        crack.connect(bp); bp.connect(cg); cg.connect(out); this._cleanupOnEnd(crack, [bp, cg]); crack.start(t); crack.stop(t + 0.055);
+        const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2500 * pitch; bp.Q.value = 1.2;
+        const cg = this.ctx.createGain(); cg.gain.setValueAtTime(0.44, t); cg.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+        crack.connect(bp); bp.connect(cg); cg.connect(out); this._cleanupOnEnd(crack, [bp, cg]); crack.start(t); crack.stop(t + 0.044);
       }
     },
     clang() {
@@ -4755,52 +4772,24 @@
   let VIEW_W = 924, DPR = 1;
   const GROUND_Y = 418;
 
-  function resizeDeckReflection() {
-    if (!deckRefCanvas) return;
-    const ctrl = document.getElementById('controls');
-    if (!ctrl || ctrl.classList.contains('hidden')) return;
-    const dw = ctrl.clientWidth || window.innerWidth;
-    const dh = ctrl.clientHeight || 88;
-    // Compact low-res target creates natural GPU bilinear blur at ultra-low 60 FPS cost
-    const rw = Math.min(280, Math.max(144, Math.round(dw * 0.28)));
-    const rh = Math.min(72, Math.max(32, Math.round(dh * 0.46)));
-    if (deckRefCanvas.width !== rw || deckRefCanvas.height !== rh) {
-      deckRefCanvas.width = rw;
-      deckRefCanvas.height = rh;
-    }
-  }
+  function resizeDeckReflection() { /* Static smoked-glass CSS deck avoids live canvas readbacks */ }
 
   function renderDeckReflection() {
-    if (!deckRefCtx || !deckRefCanvas) return;
-    const ctrl = document.getElementById('controls');
-    if (!ctrl || ctrl.classList.contains('hidden') || canvas.width < 4 || canvas.height < 4) return;
-    if (deckRefCanvas.width < 16 || deckRefCanvas.height < 16) resizeDeckReflection();
-    const rw = deckRefCanvas.width, rh = deckRefCanvas.height;
-    const srcH = Math.max(1, Math.round(canvas.height * 0.28));
-    const srcY = canvas.height - srcH;
-    deckRefCtx.save();
-    deckRefCtx.imageSmoothingEnabled = true;
-    deckRefCtx.imageSmoothingQuality = 'low';
-    deckRefCtx.translate(0, rh);
-    deckRefCtx.scale(1, -1);
-    deckRefCtx.drawImage(canvas, 0, srcY, canvas.width, srcH, 0, 0, rw, rh);
-    // Gentle 1px vertical double-pass softens specular edges into smoked-glass diffusion
-    deckRefCtx.globalAlpha = 0.34;
-    deckRefCtx.drawImage(canvas, 0, srcY, canvas.width, srcH, -1.5, -1, rw + 3, rh + 2);
-    deckRefCtx.restore();
+    // Disabled live drawImage(canvas, ...) framebuffer readback to eliminate 2-3s emulator/WebView stalls.
+    // Glass sheen is rendered purely via lightweight CSS gradients on #controls::before.
   }
 
   function resize() {
     const stage = document.getElementById('stageWrap');
     const w = (stage && stage.clientWidth) ? stage.clientWidth : window.innerWidth;
     const h = (stage && stage.clientHeight) ? stage.clientHeight : window.innerHeight;
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    // Cap DPR to 1.25 and use fast bilinear scaling to prevent multi-second CPU/GPU frame queueing
+    DPR = Math.min(window.devicePixelRatio || 1, 1.25);
     canvas.width = Math.max(1, Math.floor(w * DPR));
     canvas.height = Math.max(1, Math.floor(h * DPR));
     VIEW_W = Math.round(VIEW_H * (w / Math.max(1, h)));
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    resizeDeckReflection();
+    ctx.imageSmoothingQuality = 'low';
     if (typeof positionSuperSkillBar === 'function') positionSuperSkillBar();
   }
   window.addEventListener('resize', resize);
@@ -4815,9 +4804,9 @@
   let nowMs = 0;
 
   function pushInput(action) {
-    sfx.unlock();
     buffer.push({ action, expires: nowMs + BUFFER_MS });
-    if (buffer.length > 6) buffer.shift();
+    if (buffer.length > 10) buffer.shift();
+    if (sfx.ctx && sfx.ctx.state !== 'running') sfx.unlock();
   }
   function consumeInput(allowed) {
     for (let i = 0; i < buffer.length; i++) {
@@ -4833,26 +4822,62 @@
   function bindTouchBtn(id, onDown, onUp) {
     const el = document.getElementById(id);
     if (!el) return;
-    const activeIds = new Set();
+    const activePointers = new Set();
+    const activeTouches = new Set();
+    let lastTouchAt = 0;
+    const pressDown = () => {
+      onDown();
+      el.classList.add('pressed');
+      if (!sfx.ctx || sfx.ctx.state !== 'running') sfx.unlock();
+    };
     const forceRelease = () => {
-      if (activeIds.size > 0 || el.classList.contains('pressed')) {
-        activeIds.clear();
+      if (activePointers.size > 0 || activeTouches.size > 0 || el.classList.contains('pressed')) {
+        activePointers.clear();
+        activeTouches.clear();
         el.classList.remove('pressed');
         if (onUp) onUp();
       }
     };
     _touchCleanups.push(forceRelease);
+
+    // Zero-delay touchstart/touchend path for instant Android WebView response
+    el.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      lastTouchAt = performance.now();
+      const wasEmpty = activeTouches.size === 0 && activePointers.size === 0;
+      for (let i = 0; i < e.changedTouches.length; i++) activeTouches.add(e.changedTouches[i].identifier);
+      if (wasEmpty) pressDown();
+      else { sfx.unlock(); onDown(); }
+    }, { passive: false });
+    const touchEnd = (e) => {
+      e.preventDefault();
+      lastTouchAt = performance.now();
+      if (e.type === 'touchcancel') {
+        activeTouches.clear();
+      } else {
+        for (let i = 0; i < e.changedTouches.length; i++) activeTouches.delete(e.changedTouches[i].identifier);
+      }
+      if (activeTouches.size === 0 && activePointers.size === 0) {
+        el.classList.remove('pressed');
+        if (onUp) onUp();
+      }
+    };
+    el.addEventListener('touchend', touchEnd, { passive: false });
+    el.addEventListener('touchcancel', touchEnd, { passive: false });
+
+    // Pointer fallback for mouse/stylus/hybrid devices (deduplicates synthetic touch pointer events)
     el.addEventListener('pointerdown', (e) => {
-      e.preventDefault(); sfx.unlock();
-      activeIds.add(e.pointerId); el.classList.add('pressed');
+      if (e.pointerType === 'touch' && (performance.now() - lastTouchAt) < 180) return;
+      e.preventDefault();
+      activePointers.add(e.pointerId);
       if (el.setPointerCapture) { try { el.setPointerCapture(e.pointerId); } catch (_) {} }
-      onDown();
+      pressDown();
     }, { passive: false });
     const up = (e) => {
-      if (e && !activeIds.has(e.pointerId) && e.type !== 'pointercancel' && e.type !== 'lostpointercapture') return;
-      if (e && e.pointerId != null) activeIds.delete(e.pointerId);
-      if (activeIds.size === 0 || (e && (e.type === 'pointercancel' || e.type === 'lostpointercapture'))) {
-        activeIds.clear();
+      if (e && !activePointers.has(e.pointerId) && e.type !== 'pointercancel' && e.type !== 'lostpointercapture') return;
+      if (e && e.pointerId != null) activePointers.delete(e.pointerId);
+      if ((activePointers.size === 0 && activeTouches.size === 0) || (e && (e.type === 'pointercancel' || e.type === 'lostpointercapture') && activeTouches.size === 0)) {
+        activePointers.clear();
         el.classList.remove('pressed');
         if (onUp) onUp();
       }
@@ -5154,7 +5179,7 @@
     return slot;
   }
 
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0; i < 8; i++) {
     dustMotes.push({ x: Math.random() * 1400, y: Math.random() * GROUND_Y, r: 1.4 + Math.random() * 2.2, vx: -14 - Math.random() * 22, vy: -5 + Math.random() * 10, a: 0.25 + Math.random() * 0.45 });
   }
 
@@ -5394,6 +5419,8 @@
 
   function spawnWave(wave, scale) { for (const spec of wave) spawnEnemy(spec.type, spec.x, scale); }
   let nextEid = 1;
+  const ENEMY_HP_MULT = 1.20;
+  const BOSS_HP_MULT = 1.30;
   function spawnEnemy(type, x, scale = 1) {
     const diff = getChapterDifficulty(save.level);
     scale = Math.max(scale, diff.hpMult);
@@ -5411,29 +5438,29 @@
       bossPhase: 1, bossPattern: 0, deathTimer: 0, warnZone: null, flipCooldown: 0
     };
     if (type === 'assassin') {
-      e.w = 68; e.h = 190; e.maxHp = Math.round(50 * scale); e.dmg = Math.round(10 * scale); e.speed = 295; e.range = 95; e.atkCooldown = 0.25 + Math.random() * 0.25; e.coins = 10 + save.level * 2;
+      e.w = 68; e.h = 190; e.maxHp = Math.round(50 * ENEMY_HP_MULT * scale); e.dmg = Math.round(10 * scale); e.speed = 295; e.range = 95; e.atkCooldown = 0.25 + Math.random() * 0.25; e.coins = 10 + save.level * 2;
     } else if (type === 'halberd') {
-      e.w = 78; e.h = 212; e.maxHp = Math.round(72 * scale); e.dmg = Math.round(14 * scale); e.speed = 165; e.range = 215; e.coins = 14 + save.level * 3;
+      e.w = 78; e.h = 212; e.maxHp = Math.round(72 * ENEMY_HP_MULT * scale); e.dmg = Math.round(14 * scale); e.speed = 165; e.range = 215; e.coins = 14 + save.level * 3;
     } else if (type === 'brute') {
-      e.w = 104; e.h = 278; e.maxHp = Math.round(135 * scale); e.dmg = Math.round(20 * scale); e.speed = 112; e.range = 168; e.shieldUp = true; e.coins = 22 + save.level * 4;
+      e.w = 104; e.h = 278; e.maxHp = Math.round(135 * ENEMY_HP_MULT * scale); e.dmg = Math.round(20 * scale); e.speed = 112; e.range = 168; e.shieldUp = true; e.coins = 22 + save.level * 4;
     } else if (type === 'acrobat') {
       // Smoke-Bomb Acrobat: hops & hovers mid-air, drops stun smoke bombs!
-      e.w = 68; e.h = 186; e.maxHp = Math.round(56 * scale); e.dmg = Math.round(11 * scale); e.speed = 265; e.range = 240; e.coins = 15 + save.level * 3;
+      e.w = 68; e.h = 186; e.maxHp = Math.round(56 * ENEMY_HP_MULT * scale); e.dmg = Math.round(11 * scale); e.speed = 265; e.range = 240; e.coins = 15 + save.level * 3;
     } else if (type === 'riot') {
       // Riot Shield Enforcer: electrified tower shield blocks frontal light strikes & zaps!
-      e.w = 82; e.h = 218; e.maxHp = Math.round(108 * scale); e.dmg = Math.round(15 * scale); e.speed = 128; e.range = 148; e.shieldUp = true; e.coins = 18 + save.level * 3;
+      e.w = 82; e.h = 218; e.maxHp = Math.round(108 * ENEMY_HP_MULT * scale); e.dmg = Math.round(15 * scale); e.speed = 128; e.range = 148; e.shieldUp = true; e.coins = 18 + save.level * 3;
     } else if (type === 'alchemist') {
       // Venom Alchemist: lobs green acid flasks leaving toxic puddles for 4s!
-      e.w = 70; e.h = 198; e.maxHp = Math.round(58 * scale); e.dmg = Math.round(11 * scale); e.speed = 152; e.range = 490; e.coins = 16 + save.level * 3;
+      e.w = 70; e.h = 198; e.maxHp = Math.round(58 * ENEMY_HP_MULT * scale); e.dmg = Math.round(11 * scale); e.speed = 152; e.range = 490; e.coins = 16 + save.level * 3;
     } else if (type === 'gladiator') {
       // Chain-Whip Gladiator: long-range whip cracks across screen & pulls Cobra-Man!
-      e.w = 84; e.h = 222; e.maxHp = Math.round(92 * scale); e.dmg = Math.round(15 * scale); e.speed = 154; e.range = 390; e.coins = 19 + save.level * 4;
+      e.w = 84; e.h = 222; e.maxHp = Math.round(92 * ENEMY_HP_MULT * scale); e.dmg = Math.round(15 * scale); e.speed = 154; e.range = 390; e.coins = 19 + save.level * 4;
     } else if (type === 'monk') {
       // Rival Viper Monk (Mini-Boss): fast 1v1 tonfa duelist!
-      e.w = 78; e.h = 212; e.maxHp = Math.round(210 * scale); e.dmg = Math.round(17 * scale); e.speed = 245; e.range = 148; e.shieldUp = true; e.coins = 48 + save.level * 8;
+      e.w = 78; e.h = 212; e.maxHp = Math.round(210 * BOSS_HP_MULT * scale); e.dmg = Math.round(17 * scale); e.speed = 245; e.range = 148; e.shieldUp = true; e.coins = 48 + save.level * 8;
     } else {
       // Crossbow Sniper / Fire Archer
-      e.w = 68; e.h = 196; e.maxHp = Math.round(48 * scale); e.dmg = Math.round(12 * scale); e.speed = 155; e.range = 520; e.coins = 13 + save.level * 3;
+      e.w = 68; e.h = 196; e.maxHp = Math.round(48 * ENEMY_HP_MULT * scale); e.dmg = Math.round(12 * scale); e.speed = 155; e.range = 520; e.coins = 13 + save.level * 3;
     }
     if (isElite) {
       e.w = Math.round(e.w * eScale);
@@ -5452,7 +5479,7 @@
     const diff = getChapterDifficulty(ch.id);
     const isSF = ch.id === 1;
     if (activeBossSheet.src !== ch.bossSpriteSheet) loadChapterAssets(ch);
-    const bossHp = Math.round((isSF ? 1080 : 790) * diff.hpMult);
+    const bossHp = Math.round((isSF ? 1080 : 790) * BOSS_HP_MULT * diff.hpMult);
     const bossDmg = Math.round((isSF ? 32 : 26) * diff.dmgMult);
     enemies.push({
       id: nextEid++, type: 'boss', chapterId: ch.id, bossName: ch.bossName, bossSpriteSheet: ch.bossSpriteSheet,
@@ -5573,22 +5600,32 @@
   }
   function registerCombo(hits = 1) {
     comboCount += hits; comboTimer = 2.8; comboPop = 1.0;
-    if (comboCount > save.bestCombo) { save.bestCombo = comboCount; persist(); }
+    if (comboCount > save.bestCombo) { save.bestCombo = comboCount; persistSoon(); }
   }
 
   /* ═══════════════════════════════════════════════════════════
    *  HERO COMBAT ACTIONS (ALL 6 POWER-UPS INTEGRATED)
    * ═══════════════════════════════════════════════════════════ */
+  // Snappy attack timings: wind-up & recovery tightened ~33–37% (zero hit-stop, balance intact)
   const ATTACK_DEFS = {
-    c1:       { dur: 0.21, activeStart: 0.05, activeEnd: 0.16, reach: 162, dmgMult: 0.9,  kbX: 125, kbY: -60,  hitStop: 0.032, lunge: 165, color: '#ffd97a', whoosh: 'jab' },
-    c2:       { dur: 0.22, activeStart: 0.05, activeEnd: 0.16, reach: 176, dmgMult: 1.12, kbX: 160, kbY: -75,  hitStop: 0.035, lunge: 195, color: '#ff9d26', whoosh: 'jab' },
-    c3:       { dur: 0.28, activeStart: 0.06, activeEnd: 0.20, reach: 198, dmgMult: 1.4,  kbX: 230, kbY: -135, hitStop: 0.045, lunge: 230, color: '#ff5d1c', whoosh: 'spin' },
-    c4:       { dur: 0.36, activeStart: 0.07, activeEnd: 0.28, reach: 222, dmgMult: 1.95, kbX: 380, kbY: -310, hitStop: 0.055, lunge: 280, color: '#2eff94', whoosh: 'spin' },
-    heavy:    { dur: 0.35, activeStart: 0.08, activeEnd: 0.23, reach: 194, dmgMult: 1.75, kbX: 150, kbY: -520, hitStop: 0.055, lunge: 140, color: '#ffe052', launcher: true, breaksShield: true, whoosh: 'heavy' },
-    whip:     { dur: 0.30, activeStart: 0.05, activeEnd: 0.14, reach: 110, dmgMult: 0.85, kbX: 80,  kbY: -40,  hitStop: 0.032, lunge: 40,  color: '#2eff94', whoosh: 'jab' },
-    dive:     { dur: 0.36, activeStart: 0.03, activeEnd: 0.34, reach: 174, dmgMult: 1.5,  kbX: 240, kbY: 80,   hitStop: 0.05,  lunge: 0,   color: '#40ffa0', whoosh: 'spin' },
-    walldive: { dur: 0.38, activeStart: 0.02, activeEnd: 0.34, reach: 210, dmgMult: 2.4,  kbX: 400, kbY: -240, hitStop: 0.058, lunge: 0,   color: '#ffeb6b', breaksShield: true, whoosh: 'heavy' }
+    c1:       { dur: 0.14,  activeStart: 0.028, activeEnd: 0.105, reach: 162, dmgMult: 0.9,  kbX: 125, kbY: -60,  hitStop: 0, lunge: 180, color: '#ffd97a', whoosh: 'jab' },
+    c2:       { dur: 0.145, activeStart: 0.028, activeEnd: 0.108, reach: 176, dmgMult: 1.12, kbX: 160, kbY: -75,  hitStop: 0, lunge: 210, color: '#ff9d26', whoosh: 'jab' },
+    c3:       { dur: 0.18,  activeStart: 0.036, activeEnd: 0.132, reach: 198, dmgMult: 1.4,  kbX: 230, kbY: -135, hitStop: 0, lunge: 250, color: '#ff5d1c', whoosh: 'spin' },
+    c4:       { dur: 0.23,  activeStart: 0.042, activeEnd: 0.175, reach: 222, dmgMult: 1.95, kbX: 380, kbY: -310, hitStop: 0, lunge: 300, color: '#2eff94', whoosh: 'spin' },
+    heavy:    { dur: 0.225, activeStart: 0.048, activeEnd: 0.15,  reach: 194, dmgMult: 1.75, kbX: 150, kbY: -520, hitStop: 0, lunge: 175, color: '#ffe052', launcher: true, breaksShield: true, whoosh: 'heavy' },
+    whip:     { dur: 0.19,  activeStart: 0.03,  activeEnd: 0.095, reach: 110, dmgMult: 0.85, kbX: 80,  kbY: -40,  hitStop: 0, lunge: 48,  color: '#2eff94', whoosh: 'jab' },
+    dive:     { dur: 0.24,  activeStart: 0.02,  activeEnd: 0.225, reach: 174, dmgMult: 1.5,  kbX: 240, kbY: 80,   hitStop: 0, lunge: 0,   color: '#40ffa0', whoosh: 'spin' },
+    walldive: { dur: 0.25,  activeStart: 0.015, activeEnd: 0.23,  reach: 210, dmgMult: 2.4,  kbX: 400, kbY: -240, hitStop: 0, lunge: 0,   color: '#ffeb6b', breaksShield: true, whoosh: 'heavy' }
   };
+  function spawnStrikeSmearPair(x, y, facing, r, a0, a1, color, thick, durLead = 0.11, durEcho = 0.085) {
+    // 2 lightweight, low-opacity tapered arcs fading within 80–120 ms
+    addSlash(x, y, facing, r, a0, a1, color, durLead, thick);
+    addSlash(x - facing * 12, y + 6, facing, r * 0.82, a0 * 0.86, a1 * 0.88, color, durEcho, Math.max(10, thick * 0.62));
+  }
+  function pushHeroAfterimage(tintColor, life = 0.11) {
+    if (hero.afterimages.length >= 2) hero.afterimages.shift();
+    hero.afterimages.push({ x: hero.x - hero.facing * 12, y: hero.y, facing: hero.facing, frameIdx: pickHeroFrameIdx(hero), life, maxLife: life, tint: tintColor });
+  }
 
   function getHeroSpeedMult() {
     return hero.rageTimer > 0 ? 1.5 : 1.0;
@@ -5618,7 +5655,6 @@
     if (!barricade || barricade.broken) return;
     barricade.hp = Math.max(0, barricade.hp - dmg);
     barricade.shake = 0.22; barricade.flash = 0.12;
-    hitStop = Math.max(hitStop, 0.03);
     addShake(dmg > 32 ? 10 : 5);
     const hx = barricade.x - dir * 24, hy = barricade.y - 110;
     addImpactFlash(hx, hy, dmg > 32, '#ffd27a');
@@ -5736,7 +5772,6 @@
     playAbilitySFX('anaconda_crush', 'hit');
     addShake(20);
     triggerFlash('#2eff94', 0.44);
-    hitStop = Math.max(hitStop, 0.048); // Crisp 48ms constriction impact freeze!
     const dir = hero.facing;
     for (let idx = 0; idx < targets.length; idx++) {
       const t = targets[idx];
@@ -5932,12 +5967,12 @@
         return;
       }
       if (!hero.grounded || (!closeTarget && midLongTarget) || (!closeTarget && barricade && !barricade.broken && Math.abs(barricade.x - hero.x) < 600 && Math.abs(barricade.x - hero.x) > 155)) {
-        hero.action = 'attack'; hero.atkType = 'whip'; hero.atkDur = 0.28; hero.atkTimer = 0.28; hero.atkStartedAt = nowMs; hero.isRangedShot = true; hero.atkHitIds.clear();
+        hero.action = 'attack'; hero.atkType = 'whip'; hero.atkDur = 0.18; hero.atkTimer = 0.18; hero.atkStartedAt = nowMs; hero.isRangedShot = true; hero.atkHitIds.clear();
         fireWristSnake(false);
         return;
       }
       if (closeTarget) {
-        hero.action = 'attack'; hero.atkType = 'whip'; hero.atkDur = 0.28; hero.atkTimer = 0.28; hero.atkStartedAt = nowMs; hero.isRangedShot = true; hero.atkHitIds.clear();
+        hero.action = 'attack'; hero.atkType = 'whip'; hero.atkDur = 0.18; hero.atkTimer = 0.18; hero.atkStartedAt = nowMs; hero.isRangedShot = true; hero.atkHitIds.clear();
         playAbilitySFX('snake_tie', 'cast');
         playAbilitySFX('snake_tie', 'hit');
         closeTarget.bindTimer = 2.5; closeTarget.vx = 0; closeTarget.warnZone = null;
@@ -5964,45 +5999,46 @@
     if (type === 'c3' && activePower === 'hypno_rattle') emitHypnoRattle();
     const suitTrailCol = getSuitTrailColor(eqId);
     if (type === 'dive') {
-      hero.vx = hero.facing * 430; hero.vy = 560;
-      addSlash(hero.x + hero.facing * 32, hero.y - 78, hero.facing, 102, -0.55, 0.95, suitTrailCol, 0.2, 24);
+      hero.vx = hero.facing * 455; hero.vy = 580;
+      spawnStrikeSmearPair(hero.x + hero.facing * 32, hero.y - 78, hero.facing, 104, -0.55, 0.95, suitTrailCol, 22, 0.11, 0.085);
+      pushHeroAfterimage(suitTrailCol, 0.11);
     } else if (type === 'walldive') {
-      hero.vx = hero.facing * 650; hero.vy = 190; hero.wallKickWindow = 0;
-      addSlash(hero.x + hero.facing * 40, hero.y - 90, hero.facing, 130, -0.75, 0.72, suitTrailCol, 0.24, 28);
+      hero.vx = hero.facing * 680; hero.vy = 185; hero.wallKickWindow = 0;
+      spawnStrikeSmearPair(hero.x + hero.facing * 40, hero.y - 90, hero.facing, 130, -0.75, 0.72, suitTrailCol, 26, 0.115, 0.088);
+      pushHeroAfterimage(suitTrailCol, 0.12);
       addFloater(hero.x, hero.y - 210, 'VIPER DIVE!', suitTrailCol, 1.25);
     } else if (eqId === 'biohazard_neon') {
       // ── 04. BIOHAZARD NEON: Fast Glowing Green Toxic Saber Slashes ──
       playAbilitySFX('toxic_saber', 'cast');
       const isFlurryDash = bioFlurry && type === 'c3';
-      hero.vx = hero.facing * (isFlurryDash ? 760 : def.lunge * (bioFlurry ? 1.28 : 1.12));
-      if (isFlurryDash) {
-        if (hero.afterimages.length >= MAX_AFTERIMAGES) hero.afterimages.shift();
-        hero.afterimages.push({ x: hero.x, y: hero.y, facing: hero.facing, frameIdx: pickHeroFrameIdx(hero), life: 0.20, maxLife: 0.20, tint: 'gold' });
-        addFloater(hero.x, hero.y - 218, 'DASH-SLASH!', '#b8ff42', 1.02);
+      hero.vx = hero.facing * (isFlurryDash ? 780 : def.lunge * (bioFlurry ? 1.28 : 1.12));
+      if (isFlurryDash || type === 'c3' || type === 'c4' || type === 'heavy') {
+        pushHeroAfterimage(hero.riposteCharged ? '#e8ff66' : suitTrailCol, 0.11);
+        if (isFlurryDash) addFloater(hero.x, hero.y - 218, 'DASH-SLASH!', '#b8ff42', 1.02);
       }
       const isFin = type === 'c4' || type === 'heavy';
       const arcR = (isFin ? 156 : 132) * (bioAcid ? 1.32 : 1.0);
-      addSlash(hero.x + hero.facing * 46, hero.y - 108, hero.facing, arcR, type === 'c2' ? 0.7 : -1.05, type === 'c2' ? -1.05 : 0.95, hero.riposteCharged ? '#e8ff66' : suitTrailCol, bioAcid ? 0.22 : 0.17, bioAcid ? 34 : (isFin ? 28 : 22));
+      spawnStrikeSmearPair(hero.x + hero.facing * 46, hero.y - 108, hero.facing, arcR, type === 'c2' ? 0.7 : -1.05, type === 'c2' ? -1.05 : 0.95, hero.riposteCharged ? '#e8ff66' : suitTrailCol, bioAcid ? 28 : (isFin ? 24 : 18), 0.115, 0.088);
       if (isFin || bioAcid) {
         const px = hero.x + hero.facing * 124;
         spawnOrExpandAcidPuddle(px, Math.max(5, Math.round(getBaseDmg() * (bioAcid ? 0.56 : 0.36) * getVenomMult())), { maxR: bioAcid ? 165 : 120, hurtsEnemies: true });
-        spawnBurst(px, GROUND_Y - 12, bioAcid ? 9 : 6, '#9dff38', 210, 95);
+        spawnBurst(px, GROUND_Y - 12, bioAcid ? 7 : 5, '#9dff38', 220, 95);
       }
-      spawnDust(hero.x - hero.facing * 20, hero.y, 3, 110);
+      spawnDust(hero.x - hero.facing * 20, hero.y, 2, 110);
     } else if (eqId === 'golden_sovereign') {
       // ── 05. SOVEREIGN GOLD: Wide-Arc Royal Battle Axe & Ground-Slam Shockwave ──
       hero.vx = hero.facing * (def.lunge * (goldJugg ? 1.08 : 0.88));
       const isSlam = type === 'c4' || type === 'heavy';
+      if (isSlam || type === 'c3') pushHeroAfterimage(suitTrailCol, 0.115);
       if (goldWhirl) {
-        // Full 360-degree twin golden slash ring hitting both sides!
-        addSlash(hero.x, hero.y - 110, 1, 210, 0, Math.PI * 1.98, suitTrailCol, 0.32, 38);
-        addSlash(hero.x, hero.y - 110, -1, 178, 0, Math.PI * 1.98, '#ffe680', 0.28, 28);
+        addSlash(hero.x, hero.y - 110, 1, 206, 0, Math.PI * 1.98, suitTrailCol, 0.12, 32);
+        addSlash(hero.x, hero.y - 110, -1, 174, 0, Math.PI * 1.98, '#ffe680', 0.10, 24);
         addFloater(hero.x, hero.y - 226, 'WHIRLWIND!', '#ffe866', 1.24);
       } else {
-        addSlash(hero.x + hero.facing * 36, hero.y - 112, hero.facing, isSlam ? 178 : 154, -Math.PI * 0.82, Math.PI * 0.78, suitTrailCol, isSlam ? 0.28 : 0.22, isSlam ? 34 : 26);
+        spawnStrikeSmearPair(hero.x + hero.facing * 36, hero.y - 112, hero.facing, isSlam ? 174 : 150, -Math.PI * 0.82, Math.PI * 0.78, suitTrailCol, isSlam ? 28 : 22, 0.12, 0.09);
       }
       if (isSlam) {
-        hero.axeSlamFlash = 0.34;
+        hero.axeSlamFlash = 0.28;
         const slamX = goldWhirl ? hero.x : (hero.x + hero.facing * 118);
         addShake(goldSeismic ? 14 : 11, 0, 1);
         spawnGroundScorch(slamX, goldSeismic ? 150 : 112, '#ffe066');
@@ -6026,20 +6062,28 @@
         } else if (!goldWhirl) {
           addFloater(slamX, hero.y - 220, 'ROYAL SLAM!', '#ffe866', 1.24);
         }
-        spawnBurst(slamX, GROUND_Y - 14, goldSeismic ? 14 : 10, '#ffd84d', 340, 160);
-        spawnDebris(slamX, GROUND_Y - 8, 5, 'stone');
+        spawnBurst(slamX, GROUND_Y - 14, 5, '#ffd84d', 360, 140, { spark: true });
+        spawnDebris(slamX, GROUND_Y - 8, 4, 'stone');
       }
-      spawnDust(hero.x - hero.facing * 20, hero.y, 4, 125);
+      spawnDust(hero.x - hero.facing * 20, hero.y, 3, 125);
     } else {
       hero.vx = hero.facing * def.lunge * Math.min(1.45, spdMult);
       const col = activePower === 'king_cobra' ? '#2eff94' : suitTrailCol;
-      if (type === 'c4') addSlash(hero.x + hero.facing * 16, hero.y - 108, hero.facing, 134, -Math.PI * 0.9, Math.PI * 0.95, suitTrailCol, 0.24, 30);
-      else if (type === 'heavy') addSlash(hero.x + hero.facing * 34, hero.y - 96, hero.facing, 122, Math.PI * 0.55, -Math.PI * 0.62, suitTrailCol, 0.22, 28);
-      else if (type === 'c3') addSlash(hero.x + hero.facing * 26, hero.y - 110, hero.facing, 118, -1.05, 0.85, col, 0.18, 24);
-      else addSlash(hero.x + hero.facing * 42, hero.y - 116, hero.facing, 96, type === 'c2' ? 0.6 : -0.85, type === 'c2' ? -0.95 : 0.7, col, 0.14, 20);
-      spawnDust(hero.x - hero.facing * 22, hero.y, 3, 100);
+      if (type === 'c4') {
+        spawnStrikeSmearPair(hero.x + hero.facing * 16, hero.y - 108, hero.facing, 134, -Math.PI * 0.9, Math.PI * 0.95, suitTrailCol, 24, 0.118, 0.088);
+        pushHeroAfterimage(suitTrailCol, 0.115);
+      } else if (type === 'heavy') {
+        spawnStrikeSmearPair(hero.x + hero.facing * 34, hero.y - 96, hero.facing, 122, Math.PI * 0.55, -Math.PI * 0.62, suitTrailCol, 24, 0.115, 0.086);
+        pushHeroAfterimage(suitTrailCol, 0.11);
+      } else if (type === 'c3') {
+        spawnStrikeSmearPair(hero.x + hero.facing * 26, hero.y - 110, hero.facing, 118, -1.05, 0.85, col, 20, 0.108, 0.082);
+        pushHeroAfterimage(col, 0.10);
+      } else {
+        spawnStrikeSmearPair(hero.x + hero.facing * 42, hero.y - 116, hero.facing, 96, type === 'c2' ? 0.6 : -0.85, type === 'c2' ? -0.95 : 0.7, col, 16, 0.095, 0.08);
+      }
+      spawnDust(hero.x - hero.facing * 22, hero.y, 2, 100);
     }
-    if (type === 'c1' || type === 'c2' || type === 'c3') hero.comboReset = 0.66;
+    if (type === 'c1' || type === 'c2' || type === 'c3') hero.comboReset = 0.58;
     else if (type === 'c4') {
       hero.comboStep = 0; hero.comboReset = 0;
       if (eqId === 'classic_viper') {
@@ -6061,9 +6105,10 @@
     hero.dodgeTimer = 0.25; hero.dodgeStartedAt = nowMs;
     hero.invuln = Math.max(hero.invuln, 0.30);
     hero.dodgeCooldown = 0.34 * getCooldownMult();
-    hero.dodgeDidParry = false; hero.vx = hero.facing * 600;
+    hero.dodgeDidParry = false; hero.vx = hero.facing * 630;
     if (!hero.grounded) hero.vy = Math.min(hero.vy, 60);
-    spawnDust(hero.x, hero.y, 6, 210);
+    pushHeroAfterimage(getSuitTrailColor(getEquippedSuit().id), 0.12);
+    spawnDust(hero.x, hero.y, 4, 210);
     sfx.dodge(false);
     if (activePower === 'hypno_rattle') emitHypnoRattle();
     checkPerfectDodge();
@@ -6153,7 +6198,7 @@
     if (!shattered && e.type === 'riot' && e.shieldUp && isFromFront && !opts.breaksShield && !opts.isHeavy && opts.atkType !== 'dodge' && e.bindTimer <= 0) {
       const dmgChip = Math.max(1, Math.round(rawDmg * 0.15));
       e.hp -= dmgChip; e.flashTimer = 0.08; e.vx = dir * 32;
-      hitStop = Math.max(hitStop, 0.03); addShake(5);
+      addShake(5);
       addImpactFlash(e.x + e.facing * 42, e.y - 115, false, '#4de8ff');
       addFloater(e.x, e.y - e.h - 14, 'ZAP! BLOCKED', '#66eeff', 1.02);
       sfx.clang();
@@ -6181,7 +6226,7 @@
     if (!shattered && e.type === 'brute' && e.shieldUp && !opts.breaksShield && !opts.isHeavy) {
       const dmgChip = Math.max(2, Math.round(rawDmg * 0.25));
       e.hp -= dmgChip; e.flashTimer = 0.08;
-      e.vx = dir * 45; hitStop = Math.max(hitStop, 0.025); addShake(4);
+      e.vx = dir * 45; addShake(4);
       addImpactFlash(e.x - dir * 40, e.y - 140, false, '#cbd8e8');
       addFloater(e.x, e.y - e.h - 10, `ARMOR (${dmgChip})`, '#c9d6e8', 0.92);
       sfx.clang();
@@ -6255,15 +6300,15 @@
       }
     }
 
-    const baseHitStop = opts.hitStop || (isVenomStrike ? 0.052 : (isHeavy ? 0.046 : 0.028));
-    hitStop = Math.max(hitStop, Math.min(0.06, baseHitStop));
+    // Zero hit-stop so combat input and action updates never pause or queue frames
+    hitStop = 0;
     addShake(isHeavy ? 10.5 : 4.2, dir, isHeavy ? 0.32 : 0);
     const spCol = opts.sparkColor || (crit ? '#fff166' : getSuitTrailColor(suitId));
     addImpactFlash(hitPtX, hitPtY, isHeavy, spCol);
-    spawnBurst(hitPtX, hitPtY, isHeavy ? 13 : 7, spCol, isHeavy ? 420 : 280, 65, { spark: true, dir: dir > 0 ? 0 : Math.PI, spread: isHeavy ? 2.6 : 1.7 });
+    spawnBurst(hitPtX, hitPtY, isHeavy ? 5 : 3, spCol, isHeavy ? 460 : 340, 48, { spark: true, dir: dir > 0 ? 0 : Math.PI, spread: isHeavy ? 1.25 : 0.92 });
     if (isHeavy) {
-      spawnDebris(hitPtX, hitPtY, 5, (e.type === 'riot' || e.type === 'brute' || isBoss) ? 'metal' : 'stone');
-      addSlash(hitPtX, hitPtY, dir, 76, -0.82, 0.72, spCol, 0.14, 18);
+      spawnDebris(hitPtX, hitPtY, 3, (e.type === 'riot' || e.type === 'brute' || isBoss) ? 'metal' : 'stone');
+      addSlash(hitPtX, hitPtY, dir, 74, -0.82, 0.72, spCol, 0.095, 16);
     }
     addShockwave({ x: hitPtX, y: hitPtY, r: 10, maxR: isHeavy ? 108 : 58, speed: isHeavy ? 600 : 430, color: isHeavy ? '#a6ffd2' : '#36e885', dmg: 0, radial: true, hitIds: new Set() });
     addFloater(e.x, e.y - e.h - 10, crit ? `${dmg}!` : `${dmg}`, crit ? '#ffe44d' : (opts.textColor || '#d4ffe8'), crit ? 1.38 : (isHeavy ? 1.2 : 1.02));
@@ -6304,7 +6349,7 @@
       sfx.heal();
     }
     if (e.type === 'boss') {
-      slowMoTimer = 0.85; hitStop = 0.060; addShake(13, 0, 0.85); triggerFlash('#ffcf5e', 0.56);
+      slowMoTimer = 0.85; hitStop = 0; addShake(13, 0, 0.85); triggerFlash('#ffcf5e', 0.56);
       sfx.bossRoar(); sfx.meteor();
       dropCoins(e.x, e.y - 60, Math.round(e.coins * getCoinMult()));
       spawnBurst(e.x, e.y - 140, 18, '#2eff94', 480, 180, { spark: true });
@@ -6317,7 +6362,6 @@
       }
       console.log('[SKILLS]', { level: bossLevel, bossName: e.bossName || '', bossDefeated: true, runUnlockedSkills: [...(save.runUnlockedSkills || [])] });
     } else {
-      hitStop = Math.max(hitStop, 0.048);
       addShake(e.isElite ? 11 : 7);
       dropCoins(e.x, e.y, Math.round(e.coins * getCoinMult()));
       const orbChance = e.isElite ? 0.48 : (e.type === 'monk' ? 0.75 : 0.16);
@@ -6414,7 +6458,7 @@
     }
     if (state !== 'playing') { hero.animT += rawDt; return; }
     updateAmbientAtmosphere(rawDt);
-    if (hitStop > 0) { hitStop = Math.max(0, hitStop - rawDt); updateShake(rawDt); return; }
+    if (hitStop > 0) hitStop = 0;
 
     if (powerTimer > 0) {
       powerTimer = Math.max(0, powerTimer - rawDt);
@@ -6503,8 +6547,16 @@
     updateCamera(rawDt);
     updateRoomLogic(rawDt);
     updateShake(rawDt);
-    updateHud();
+    // Throttle HUD DOM sync to ~8 Hz (or immediately on state/HP/coin change) so rAF never stalls on DOM layout
+    _hudAccum += rawDt;
+    const hpKey = (Math.ceil(hero.hp) << 8) ^ (save.coins | 0);
+    if (_hudAccum >= 0.125 || hpKey !== _lastHudKey) {
+      _hudAccum = 0;
+      _lastHudKey = hpKey;
+      updateHud();
+    }
   }
+  let _hudAccum = 0, _lastHudKey = -1;
   function updateShake(dt) {
     if (shakeMag > 0.22) {
       // Crisp 2–3px directional micro screen shake with quick exponential decay
@@ -6658,10 +6710,9 @@
     if (comboTimer > 0) { comboTimer -= dt; if (comboTimer <= 0) comboCount = 0; }
     if (comboPop > 0) comboPop = Math.max(0, comboPop - dt * 4.5);
 
-    if ((hero.action === 'dodge' || hero.atkType === 'walldive' || hero.rageTimer > 0 || slowMoTimer > 0 || activePower === 'king_cobra') && Math.random() < 0.38) {
-      if (hero.afterimages.length >= MAX_AFTERIMAGES) hero.afterimages.shift();
-      const tint = (hero.rageTimer > 0 || slowMoTimer > 0) ? 'gold' : 'violet';
-      hero.afterimages.push({ x: hero.x, y: hero.y, facing: hero.facing, frameIdx: pickHeroFrameIdx(hero), life: 0.16, maxLife: 0.16, tint });
+    if ((hero.action === 'dodge' || hero.atkType === 'walldive' || hero.rageTimer > 0 || slowMoTimer > 0 || activePower === 'king_cobra') && Math.random() < 0.28) {
+      const tintCol = (hero.rageTimer > 0 || slowMoTimer > 0) ? '#ffd84d' : getSuitTrailColor(getEquippedSuit().id);
+      pushHeroAfterimage(tintCol, 0.11);
     }
     for (let i = hero.afterimages.length - 1; i >= 0; i--) {
       hero.afterimages[i].life -= dt; if (hero.afterimages[i].life <= 0) hero.afterimages.splice(i, 1);
@@ -6751,7 +6802,15 @@
       }
     }
 
-    const canCancelCombo = hero.action === 'attack' && ['c1','c2','c3'].includes(hero.atkType) && hero.atkTimer < hero.atkDur * 0.28;
+    const atkElapsed = hero.action === 'attack' ? (hero.atkDur - hero.atkTimer) : 0;
+    const atkDefCur = hero.action === 'attack' && hero.atkType ? ATTACK_DEFS[hero.atkType] : null;
+    // Instant input canceling during final recovery frames (or immediately into dodge/jump) so combos flow seamlessly
+    const canCancelCombo = hero.action === 'attack' && (
+      !atkDefCur ||
+      atkElapsed >= Math.min(atkDefCur.activeEnd, hero.atkDur * 0.65) ||
+      hero.atkTimer < hero.atkDur * (['c1','c2','c3'].includes(hero.atkType) ? 0.72 : 0.56)
+    );
+    const canInstantMobilityCancel = hero.action === 'attack' && hero.atkType !== 'walldive' && atkElapsed >= 0.025;
     if (hero.skillAnim) {
       // Lock out overlapping attacks while playing the Super Skill cast window
       consumeInput(['strike', 'heavy', 'jump', 'dodge', 'special']);
@@ -6762,7 +6821,7 @@
         if (nearest) hero.facing = nearest.x >= hero.x ? 1 : -1;
       }
       const wantFire = strikeHeld || consumeInput(['strike']) === 'strike';
-      if (wantFire && minigunFireTimer <= 0 && minigunIntroTimer <= 0.12) fireMinigunRound();
+      if (wantFire && minigunFireTimer <= 0 && minigunIntroTimer <= 0.18) fireMinigunRound();
       const act = consumeInput(['dodge', 'jump', 'heavy']);
       if (act === 'dodge') startDodge();
       else if (act === 'jump') executeJump();
@@ -6777,6 +6836,10 @@
         else if (!hero.grounded) startAttack('dive');
         else { const steps = ['c1','c2','c3','c4']; const atk = steps[hero.comboStep % 4]; hero.comboStep = (hero.comboStep + 1) % 4; startAttack(atk); }
       }
+    } else if (canInstantMobilityCancel) {
+      const mob = consumeInput(['dodge', 'jump']);
+      if (mob === 'dodge') startDodge();
+      else if (mob === 'jump') executeJump();
     }
 
     const moveDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
@@ -7859,7 +7922,7 @@
       const dx = hero.x - c.x, dy = (hero.y - 96) - c.y, d = Math.hypot(dx, dy);
       if (d < magnetRange) { const pull = 490; c.x += (dx / Math.max(1, d)) * pull * dt; c.y += (dy / Math.max(1, d)) * pull * dt; }
       if (d < 48 || c.life <= 0) {
-        save.coins += c.val; runCoins += c.val; persist();
+        save.coins += c.val; runCoins += c.val; persistSoon();
         if (d < 48) sfx.coin();
         coins.splice(i, 1);
       }
@@ -8195,6 +8258,7 @@
 
     // Subtle specular rain ripple glints on wet floor (Ch. 3 London & Ch. 5 Hong Kong)
     if (activeChapterId === 3 || activeChapterId === 5) {
+      ctx.save();
       ctx.strokeStyle = activeChapterId === 3 ? 'rgba(180, 232, 255, 0.34)' : 'rgba(120, 255, 224, 0.30)';
       ctx.lineWidth = 1;
       for (let i = 0; i < 6; i++) {
@@ -8204,7 +8268,7 @@
         ctx.globalAlpha = (1 - phase) * 0.55;
         ctx.beginPath(); ctx.ellipse(rx, ry, 5 + phase * 18, 1.5 + phase * 3.5, 0, 0, Math.PI * 2); ctx.stroke();
       }
-      ctx.globalAlpha = 1;
+      ctx.restore();
     }
   }
 
@@ -8258,142 +8322,23 @@
 
   function drawFloorReflections() {
     ensureRealismAssets();
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(camX - 24, GROUND_Y + 2, VIEW_W + 48, VIEW_H - GROUND_Y + 18);
-    ctx.clip();
-
-    // 0. Vertically flipped reflections of torches + shimmering wet-floor streaks
+    // Lightweight static wet-floor sheen + subtle tinted torch glows (zero per-frame sprite flipping/clipping!)
     const torchGKey = roomIndex === 2 ? 'cyan' : 'amber';
     for (let i = 0; i < torchSpots.length; i++) {
       const tx = torchSpots[i];
       if (tx < camX - 90 || tx > camX + VIEW_W + 90) continue;
-      const flick = Math.sin(worldTime * 19 + tx) * 0.14;
-      const flameH = 26 + flick * 30;
-      ctx.save();
-      ctx.globalAlpha = 0.22;
-      ctx.fillStyle = '#140806';
-      ctx.fillRect(tx - 5, GROUND_Y + 2, 10, 62);
-      ctx.fillStyle = roomIndex === 2 ? '#44e6ff' : '#ff6b1f';
-      ctx.beginPath();
-      ctx.ellipse(tx + flick * 8, GROUND_Y + 58 + flameH * 0.18, 9 + flick * 4, 14 + flameH * 0.25, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-      drawAdditiveGlow(torchGKey, tx, GROUND_Y + 34, 46 + flick * 12, 40, 0.24 + flick * 0.08);
+      drawAdditiveGlow(torchGKey, tx, GROUND_Y + 34, 48, 36, 0.22);
     }
-
-    // 1. Subtle vertically flipped reflection of Cobra-Man
-    const suit = getEquippedSuit();
-    const usingMinigun = minigunTimer > 0 && minigunReady;
-    const usingSuitSheet = !!(activeSuitSheet.ready && activeSuitSheet.id === suit.id && activeSuitSheet.frames.length >= 8);
-    let hTile = null, hW = 0, hH = 0, hBotPad = 0;
-    const hAlt = Math.max(0, GROUND_Y - hero.y);
-    if (hAlt < 185 && (heroSpritesReady || minigunReady)) {
-      if (usingMinigun) {
-        const mIdx = minigunIntroTimer > 0 ? 7 : (minigunTimer < 1.15 ? 6 : (!hero.grounded ? 3 : (Math.abs(hero.vx) > 35 ? 4 : (minigunFiringFlash > 0 ? (minigunShotCount % 2 === 0 ? 1 : 5) : 0))));
-        const ds = (activePower === 'king_cobra' ? 1.32 : 1.24) * 0.78;
-        hTile = minigunFrames[Math.max(0, Math.min(minigunFrames.length - 1, mIdx))];
-        hW = minigunCw * ds; hH = minigunCh * ds; hBotPad = (MINIGUN_BOT_PAD[mIdx] || 12) * ds;
-      } else if (usingSuitSheet) {
-        const sIdx = pickSuitFrameIdx(suit.id, hero);
-        hTile = activeSuitSheet.frames[sIdx] || activeSuitSheet.frames[0];
-        if (hTile) {
-          const baseH = activeSuitSheet.baseH || Math.max(1, hTile.height);
-          const targetH = suit.id === 'golden_sovereign' ? 218 : (suit.id === 'biohazard_neon' ? 210 : 206);
-          const ss = targetH / Math.max(1, baseH);
-          hW = hTile.width * ss; hH = hTile.height * ss; hBotPad = ((activeSuitSheet.botPads && activeSuitSheet.botPads[sIdx]) || 0) * ss;
-        }
-      } else if (heroFrames.length) {
-        const fIdx = Math.max(0, Math.min(heroFrames.length - 1, pickHeroFrameIdx(hero)));
-        const ds = (activePower === 'king_cobra' ? 1.32 : 1.24);
-        hTile = heroFrames[fIdx];
-        hW = spriteCellW * ds; hH = spriteCellH * ds; hBotPad = (FRAME_BOT_PAD[fIdx] || 0) * ds;
-      }
-      if (hTile && hW > 0 && hH > 0) {
-        const fade = Math.max(0, 1 - hAlt / 185);
-        ctx.save();
-        ctx.globalAlpha = 0.21 * fade;
-        ctx.translate(hero.x, GROUND_Y + 5 + hAlt * 0.34);
-        ctx.scale(hero.facing, -0.44);
-        ctx.drawImage(hTile, -hW * 0.5, -hH + hBotPad + 2, hW, hH);
-        ctx.restore();
-      }
-    }
-
-    // 2. Vertically flipped reflections of visible enemies & bosses
-    for (let i = 0; i < enemies.length; i++) {
-      const e = enemies[i];
-      if (e.state === 'dead') continue;
-      if (Math.abs(e.x - (camX + VIEW_W * 0.5)) > VIEW_W * 0.72) continue;
-      const alt = Math.max(0, GROUND_Y - e.y);
-      if (alt > 180) continue;
-      const fade = Math.max(0, 1 - alt / 180);
-      if (e.type === 'boss' && activeBossSheet.ready && activeBossSheet.frames.length >= 8) {
-        const fIdx = pickBossFrameIdx(e);
-        const frame = activeBossSheet.frames[fIdx];
-        if (!frame) continue;
-        const bnd = activeBossSheet.bounds[fIdx] || { w: activeBossSheet.cw, h: activeBossSheet.ch };
-        const scale = (e.h * 1.12) / Math.max(1, activeBossSheet.ch);
-        const dw = bnd.w * scale, dh = bnd.h * scale;
-        const botPad = (activeBossSheet.botPads[fIdx] || 0) * scale;
-        ctx.save();
-        ctx.globalAlpha = 0.22 * fade;
-        ctx.translate(e.x, GROUND_Y + 5 + alt * 0.34);
-        ctx.scale(e.facing, -0.42);
-        ctx.drawImage(frame, -dw * 0.5, -dh + botPad + 4, dw, dh);
-        ctx.restore();
-      } else {
-        const sp = enemySprites[e.type];
-        if (!sp || !sp.ready) continue;
-        const idx = Math.max(0, Math.min(sp.frames.length - 1, pickEnemyFrameIdx(e)));
-        const tile = sp.frames[idx];
-        if (!tile) continue;
-        const ds = (ENEMY_DRAW_SCALE[e.type] || 0.9) * (e.isElite ? 1.15 : 1.0);
-        const dw = sp.cw * ds, dh = sp.ch * ds;
-        const padArr = ENEMY_BOT_PAD[e.type];
-        const botPad = (padArr ? (padArr[idx] || 0) : 18) * ds;
-        const nativeFace = ENEMY_NATIVE_FACING[e.type] || 1;
-        ctx.save();
-        ctx.globalAlpha = 0.17 * fade;
-        ctx.translate(e.x, GROUND_Y + 5 + alt * 0.34);
-        ctx.scale(e.facing * nativeFace, -0.42);
-        ctx.drawImage(tile, -dw * 0.5, -dh + botPad + 2, dw, dh);
-        ctx.restore();
-      }
-    }
-
-    // 3. Soft reflective light pools under glowing bullets & projectiles
-    if (_glowStamps) {
-      for (let i = 0; i < bullets.length; i++) {
-        const b = bullets[i];
-        const gKey = b.isViperBolt ? 'cyan' : (b.isCrimsonArrow ? 'crimson' : 'amber');
-        const alt = Math.max(0, GROUND_Y - b.y);
-        if (alt < 260) {
-          drawAdditiveGlow(gKey, b.x, GROUND_Y + 18 + alt * 0.12, 34, 14, (1 - alt / 260) * 0.32);
-        }
-      }
-      for (let i = 0; i < PROJECTILE_POOL_SIZE; i++) {
-        const p = projectiles[i];
-        if (!p.active) continue;
-        const alt = Math.max(0, GROUND_Y - p.y);
-        if (alt > 260) continue;
-        const gKey = (p.isAcidGlob || p.isFlask || p.isSerpentBolt) ? 'venom' : (p.isSmoke ? 'cyan' : 'amber');
-        drawAdditiveGlow(gKey, p.x, GROUND_Y + 18 + alt * 0.12, p.isWave ? 56 : 36, 16, (1 - alt / 260) * 0.34);
-      }
-    }
-
-    // 4. Subtle dark wet-floor sheen gradient over reflections so they melt into the surface
     if (!drawFloorReflections._sheen || drawFloorReflections._sheenH !== VIEW_H) {
       const sh = ctx.createLinearGradient(0, GROUND_Y, 0, VIEW_H);
-      sh.addColorStop(0, 'rgba(6, 8, 12, 0.08)');
-      sh.addColorStop(0.45, 'rgba(6, 8, 12, 0.42)');
+      sh.addColorStop(0, 'rgba(6, 8, 12, 0.10)');
+      sh.addColorStop(0.45, 'rgba(6, 8, 12, 0.44)');
       sh.addColorStop(1, 'rgba(4, 4, 8, 0.86)');
       drawFloorReflections._sheen = sh;
       drawFloorReflections._sheenH = VIEW_H;
     }
     ctx.fillStyle = drawFloorReflections._sheen;
     ctx.fillRect(camX - 24, GROUND_Y, VIEW_W + 48, VIEW_H - GROUND_Y + 18);
-    ctx.restore();
   }
 
   function render() {
@@ -8438,10 +8383,20 @@
     drawImpactsBehind();
     drawCoinsAndOrbs();
     drawShockwaves();
-    for (const ai of hero.afterimages) drawCachedHeroTile(ai.frameIdx, ai.x, ai.y, ai.facing, heroFrames, (ai.life / ai.maxLife) * 0.48, false, ai.tint === 'gold' ? '#ffd84d' : '#b96bff');
+    ctx.save();
+    for (let i = 0; i < hero.afterimages.length; i++) {
+      const ai = hero.afterimages[i];
+      const tint = ai.tint === 'gold' ? '#ffd84d' : (ai.tint === 'violet' ? '#b96bff' : ai.tint);
+      drawCachedHeroTile(ai.frameIdx, ai.x, ai.y, ai.facing, heroFrames, (ai.life / ai.maxLife) * 0.28, false, tint);
+    }
+    ctx.restore();
     drawSerpentBackFX();
     drawEnemies();
+    ctx.save();
+    ctx.globalAlpha = 1.0;
+    ctx.globalCompositeOperation = 'source-over';
     drawHeroMain();
+    ctx.restore();
     drawSerpentFrontFX();
     drawBullets();
     drawProjectiles();
@@ -8454,7 +8409,6 @@
     drawScreenEffects();
     drawComboCounter();
     ctx.restore();
-    renderDeckReflection();
   }
 
   function drawForegroundDepth() {
@@ -8488,9 +8442,9 @@
    *  POOLED CHAPTER-SPECIFIC ATMOSPHERIC MICRO-PARTICLES
    *  (Zero per-frame allocations, pre-baked radial stamps, 60 FPS)
    * ═══════════════════════════════════════════════════════════ */
-  const ATMO_RAIN_CAP = 24;
-  const ATMO_FOG_CAP = 10;
-  const ATMO_SPECK_CAP = 22;
+  const ATMO_RAIN_CAP = 8;
+  const ATMO_FOG_CAP = 4;
+  const ATMO_SPECK_CAP = 8;
 
   const CHAPTER_ATMO_PRESETS = {
     1: { // Tokyo (Urban Night) — fine rain, emerald neon floor fog, occasional sparks
@@ -9360,7 +9314,7 @@
     minigunTimer = dur;
     minigunMaxTimer = dur;
     minigunCooldown = 0;
-    minigunIntroTimer = 0.42;
+    minigunIntroTimer = 0.22;
     minigunFireTimer = 0;
     minigunRecoil = 0;
     minigunShotCount = 0;
@@ -9390,7 +9344,7 @@
   }
   function fireMinigunRound() {
     const boosted = reviveRageGunBoost > 0;
-    minigunFireTimer = boosted ? 0.062 : 0.083; // boosted ~16 shots/s during revive Rage Gun
+    minigunFireTimer = boosted ? 0.042 : 0.056; // ~18–24 crisp shots/s (33% faster rapid FIRE!)
     minigunShotCount++;
     minigunRecoil = 7;
     minigunFiringFlash = 0.09;
@@ -9655,7 +9609,8 @@
     const botPad = usingMinigun ? (MINIGUN_BOT_PAD[idx] || 12) : (FRAME_BOT_PAD[idx] || 0);
     const auraY = hero.y - 104;
 
-    // Fast translucent Cobra-Man Power / Rage Aura discs (zero shadowBlur!)
+    // Fast translucent Cobra-Man Power / Rage Aura discs (isolated in save/restore so alpha never leaks!)
+    ctx.save();
     if (minigunTimer > 0) {
       ctx.fillStyle = 'rgba(255, 190, 42, 0.24)'; ctx.beginPath(); ctx.arc(hero.x, auraY, 124, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = 'rgba(255, 92, 18, 0.16)'; ctx.beginPath(); ctx.arc(hero.x, auraY, 152, 0, Math.PI * 2); ctx.fill();
@@ -9689,9 +9644,9 @@
       ctx.globalAlpha = 0.42 + Math.sin(worldTime * 10) * 0.14;
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(hero.x, auraY, 96 + Math.sin(worldTime * 9) * 6, 0, Math.PI * 2); ctx.stroke();
-      ctx.globalAlpha = 1;
     }
     if (hero.riposteCharged) {
+      ctx.globalAlpha = 1;
       ctx.strokeStyle = 'rgba(226, 255, 92, 0.85)'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.arc(hero.x, auraY, 118 + Math.sin(worldTime * 16) * 8, 0, Math.PI * 2); ctx.stroke();
     }
@@ -9706,9 +9661,16 @@
     } else if (activePower === 'fanged_whip') {
       drawAdditiveGlow('cyan', hero.x, GROUND_Y + 8, 92, 20, 0.32);
     }
+    ctx.restore();
 
     ctx.save();
-    if (hero.invuln > 0 && Math.floor(worldTime * 22) % 2 === 0 && hero.action !== 'dodge') ctx.globalAlpha = 0.65;
+    // Always reset canvas alpha & blend mode right before drawing Cobra-Man so no effect can leak onto him
+    ctx.globalAlpha = 1.0;
+    ctx.globalCompositeOperation = 'source-over';
+    // Subtle, solid invulnerability cue (gentle 0.88–1.0 sheen — never strobes or drops near 0)
+    if (hero.invuln > 0 && hero.action !== 'dodge') {
+      ctx.globalAlpha = 0.88 + 0.12 * Math.sin(worldTime * 8);
+    }
     ctx.translate(hero.x - (usingMinigun ? hero.facing * minigunRecoil : 0), hero.y);
     ctx.scale(hero.facing, 1);
 
@@ -9718,16 +9680,9 @@
       : (activePower === 'king_cobra' ? '#4effa0' : getRoomRimColor());
     const usingSuitSheet = !!(activeSuitSheet.ready && activeSuitSheet.id === suit.id && activeSuitSheet.frames.length >= 8);
     const drawSuitTintedTile = (srcImg, dx, dy, tw, th, skipTint = false) => {
-      // Crisp directional HDRI-style rim-light silhouette behind hero armor & hood
-      const rimTile = getTintedTile(srcImg, rimCol);
-      if (rimTile) {
-        const prevA = ctx.globalAlpha;
-        ctx.globalAlpha = prevA * 0.34;
-        ctx.drawImage(rimTile, dx - 2.6, dy - 1.4, tw, th);
-        ctx.globalAlpha = prevA;
-      }
+      // Draw sprite directly (skipping expensive per-frame source-atop rimTile scratch copies)
       ctx.drawImage(srcImg, dx, dy, tw, th);
-      if (!skipTint && suit.tint && suit.tintAlpha > 0) {
+      if (!skipTint && !usingSuitSheet && suit.tint && suit.tintAlpha > 0) {
         const tinted = getTintedTile(srcImg, suit.tint);
         if (tinted) {
           const prevA = ctx.globalAlpha;
@@ -9908,17 +9863,19 @@
         ctx.restore();
       }
 
-      // Pulsing amber eye gleam with additive bloom during heavy attacks / serpent strikes
+      // Soft steady amber eye gleam wrapped in save/restore during heavy attacks / serpent strikes
       if (heroEyeGleam > 0 || hero.atkType === 'heavy' || hero.atkType === 'whip' || hero.atkType === 'c4') {
-        const gp = 0.7 + Math.sin(worldTime * 36) * 0.3;
+        ctx.save();
+        const gp = 0.84 + Math.sin(worldTime * 8) * 0.08;
         const ex = 15, ey = -162 + bobY + extraY;
-        drawAdditiveGlow('amber', ex, ey, 30, 22, 0.65 * gp);
-        ctx.strokeStyle = `rgba(255, 240, 145, ${0.9 * gp})`;
-        ctx.lineWidth = 2.6;
+        drawAdditiveGlow('amber', ex, ey, 28, 20, 0.48 * gp);
+        ctx.strokeStyle = `rgba(255, 240, 145, ${0.82 * gp})`;
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.moveTo(ex - 14, ey); ctx.lineTo(ex + 18, ey);
-        ctx.moveTo(ex, ey - 9); ctx.lineTo(ex, ey + 9);
+        ctx.moveTo(ex - 13, ey); ctx.lineTo(ex + 16, ey);
+        ctx.moveTo(ex, ey - 8); ctx.lineTo(ex, ey + 8);
         ctx.stroke();
+        ctx.restore();
       }
     }
     ctx.restore();
@@ -10031,15 +9988,6 @@
 
     ctx.save();
     ctx.scale(nativeFace, 1);
-    if (!isHitFlash && e.state !== 'dead' && Math.abs(e.x - (camX + VIEW_W * 0.5)) < VIEW_W * 0.72) {
-      const rimTile = getTintedTile(baseTile, getRoomRimColor());
-      if (rimTile) {
-        const prevA = ctx.globalAlpha;
-        ctx.globalAlpha = prevA * 0.24;
-        ctx.drawImage(rimTile, -dw * 0.5 - 2.2 * nativeFace, -dh + botPad * drawScale + 0.6 + bob, dw, dh);
-        ctx.globalAlpha = prevA;
-      }
-    }
     ctx.drawImage(tile, -dw * 0.5, -dh + botPad * drawScale + 2 + bob, dw, dh);
     if (!isHitFlash && (e.bindTimer > 0 || e.poisonTimer > 0) && e.state !== 'dead') {
       const shadeTile = getTintedTile(baseTile, '#0a2f1a');
@@ -10468,24 +10416,24 @@
         ctx.closePath();
       };
 
-      // Soft outer additive glow halo
+      // Soft outer additive glow halo (low-opacity crisp smear, zero shadowBlur/ctx.filter)
       ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = Math.min(0.45, p * 0.48);
+      ctx.globalAlpha = Math.min(0.28, p * 0.30);
       ctx.fillStyle = s.color;
-      traceCrescent(1.45);
+      traceCrescent(1.32);
       ctx.fill();
 
       // Main vibrant suit-tinted tapered smear arc
       ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = Math.min(0.95, p * 1.12);
+      ctx.globalAlpha = Math.min(0.62, p * 0.68);
       ctx.fillStyle = s.color;
-      traceCrescent(0.95);
+      traceCrescent(0.92);
       ctx.fill();
 
       // Razor-bright white core highlight hugging leading edge
-      ctx.globalAlpha = Math.min(1, p * 1.25);
+      ctx.globalAlpha = Math.min(0.78, p * 0.85);
       ctx.fillStyle = '#ffffff';
-      traceCrescent(0.36);
+      traceCrescent(0.34);
       ctx.fill();
       ctx.restore();
     }
@@ -10777,6 +10725,7 @@
     }
   }
   function drawParticles() {
+    ctx.save();
     for (let i = 0; i < PARTICLE_POOL_SIZE; i++) {
       const p = particles[i];
       if (!p.active) continue;
@@ -10809,9 +10758,10 @@
         ctx.beginPath(); ctx.arc(p.x, p.y, p.dust ? p.r * (1.2 - 0.3 * a) : p.r * (0.4 + 0.6 * a), 0, Math.PI * 2); ctx.fill();
       }
     }
-    ctx.globalAlpha = 1;
+    ctx.restore();
   }
   function drawFloaters() {
+    ctx.save();
     ctx.textAlign = 'center';
     for (let i = 0; i < FLOATER_POOL_SIZE; i++) {
       const f = floaters[i];
@@ -10822,10 +10772,10 @@
       ctx.strokeText(f.text, f.x, f.y);
       ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y);
     }
-    ctx.globalAlpha = 1;
+    ctx.restore();
   }
   function drawScreenEffects() {
-    if (flashAlpha > 0.01) { ctx.globalAlpha = flashAlpha; ctx.fillStyle = flashColor; ctx.fillRect(-20, -20, VIEW_W + 40, VIEW_H + 40); ctx.globalAlpha = 1; }
+    if (flashAlpha > 0.01) { ctx.save(); ctx.globalAlpha = flashAlpha; ctx.fillStyle = flashColor; ctx.fillRect(-20, -20, VIEW_W + 40, VIEW_H + 40); ctx.restore(); }
     if (slowMoTimer > 0) {
       ctx.fillStyle = `rgba(46, 255, 148, ${0.10 + Math.min(0.14, parryFlash * 0.22)})`;
       ctx.fillRect(0, 0, VIEW_W, VIEW_H);
@@ -10985,24 +10935,33 @@
       const bt = `${Math.max(0, (boss.hpTrail / boss.maxHp) * 100).toFixed(1)}%`;
       if (bw !== hudCache.bossW) { hudCache.bossW = bw; document.getElementById('bossHpFill').style.width = bw; }
       if (bt !== hudCache.bossTr) { hudCache.bossTr = bt; document.getElementById('bossHpTrail').style.width = bt; }
-      const bAdBtn = document.getElementById('btnBossAdBoost');
-      const bAdTxt = document.getElementById('bossAdBoostTxt');
-      if (bAdBtn && bAdTxt) {
-        if (bossBoostTimer > 0) {
-          bAdBtn.classList.add('active'); bAdBtn.disabled = true;
-          bAdTxt.textContent = `⚡ ${Math.ceil(bossBoostTimer)}s`;
-        } else {
-          bAdBtn.classList.remove('active'); bAdBtn.disabled = false;
-          bAdTxt.textContent = '⚡ AD BOOST';
+      const bAdState = bossBoostTimer > 0 ? `on:${Math.ceil(bossBoostTimer)}` : 'off';
+      if (bAdState !== hudCache.bAdState) {
+        hudCache.bAdState = bAdState;
+        const bAdBtn = document.getElementById('btnBossAdBoost');
+        const bAdTxt = document.getElementById('bossAdBoostTxt');
+        if (bAdBtn && bAdTxt) {
+          if (bossBoostTimer > 0) {
+            bAdBtn.classList.add('active'); bAdBtn.disabled = true;
+            bAdTxt.textContent = `⚡ ${Math.ceil(bossBoostTimer)}s`;
+          } else {
+            bAdBtn.classList.remove('active'); bAdBtn.disabled = false;
+            bAdTxt.textContent = '⚡ AD BOOST';
+          }
         }
       }
     }
-    // Chapters 3-6 Rewarded Powerup Triggers (Overdrive Venom + Emergency Antidote)
-    const pwDock = document.getElementById('powerupAdDock');
-    if (pwDock) {
-      const showDock = (state === 'playing' && save.level >= 3);
-      pwDock.classList.toggle('hidden', !showDock);
-      if (showDock) {
+    // Chapters 3-6 Rewarded Powerup Triggers (cached to avoid DOM writes every tick)
+    const showDock = (state === 'playing' && save.level >= 3);
+    if (showDock !== hudCache.showDock) {
+      hudCache.showDock = showDock;
+      const pwDock = document.getElementById('powerupAdDock');
+      if (pwDock) pwDock.classList.toggle('hidden', !showDock);
+    }
+    if (showDock) {
+      const ovState = overdriveTimer > 0 ? `on:${Math.ceil(overdriveTimer)}` : 'off';
+      if (ovState !== hudCache.ovState) {
+        hudCache.ovState = ovState;
         const ovBtn = document.getElementById('btnOverdriveAd');
         const ovTxt = document.getElementById('overdriveAdTxt');
         if (ovBtn && ovTxt) {
@@ -11014,11 +10973,12 @@
             ovTxt.textContent = '▶ OVERDRIVE VENOM (AD)';
           }
         }
+      }
+      const lowHp = hero.hp > 0 && (hero.hp / Math.max(1, hero.maxHp)) < 0.25;
+      if (lowHp !== hudCache.lowHpAn) {
+        hudCache.lowHpAn = lowHp;
         const anBtn = document.getElementById('btnAntidoteAd');
-        if (anBtn) {
-          const lowHp = hero.hp > 0 && (hero.hp / Math.max(1, hero.maxHp)) < 0.25;
-          anBtn.classList.toggle('hidden', !lowHp);
-        }
+        if (anBtn) anBtn.classList.toggle('hidden', !lowHp);
       }
     }
   }
@@ -12005,31 +11965,58 @@
   });
   document.getElementById('btnClearShop').addEventListener('click', () => { sfx.unlock(); document.getElementById('clearModal').classList.add('hidden'); openShop('clear'); });
 
-  document.getElementById('rage-gun-ad-btn').addEventListener('click', () => {
-    sfx.unlock();
-    if (state !== 'playing' || minigunTimer > 0 || minigunCooldown > 0 || adActive) return;
-    // Check live rewarded ad readiness before pausing gameplay
-    if (!AD_TEST_MODE && !isNativeRewardedAdReady()) {
-      showAdToast('Ad Ready Soon');
-      return;
-    }
-    const prev = state;
-    state = 'paused';
-    rockMusic.syncVolume();
-    const launched = showRewardedAd(() => {
-      state = prev;
+  (() => {
+    const rageBtn = document.getElementById('rage-gun-ad-btn');
+    if (!rageBtn) return;
+    let lastTouchAt = 0;
+    const onRageTrigger = () => {
+      if (rageBtn.disabled || state !== 'playing' || minigunTimer > 0 || minigunCooldown > 0 || adActive) return;
+      if (!sfx.ctx || sfx.ctx.state !== 'running') sfx.unlock();
+      // Check live rewarded ad readiness before pausing gameplay
+      if (!AD_TEST_MODE && !isNativeRewardedAdReady()) {
+        showAdToast('Ad Ready Soon');
+        return;
+      }
+      const prev = state;
+      state = 'paused';
       rockMusic.syncVolume();
-      activateMinigunRage(MINIGUN_DURATION);
-    }, REWARDED_PLACEMENT_ID, () => {
-      state = prev;
-      rockMusic.syncVolume();
-      showAdToast('Ad Ready Soon');
-    });
-    if (!launched) {
-      state = prev;
-      rockMusic.syncVolume();
-    }
-  });
+      const launched = showRewardedAd(() => {
+        state = prev;
+        rockMusic.syncVolume();
+        activateMinigunRage(MINIGUN_DURATION);
+      }, REWARDED_PLACEMENT_ID, () => {
+        state = prev;
+        rockMusic.syncVolume();
+        showAdToast('Ad Ready Soon');
+      });
+      if (!launched) {
+        state = prev;
+        rockMusic.syncVolume();
+      }
+    };
+    const clearRagePress = () => rageBtn.classList.remove('pressed');
+    rageBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      lastTouchAt = performance.now();
+      rageBtn.classList.add('pressed');
+      onRageTrigger();
+    }, { passive: false });
+    rageBtn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      lastTouchAt = performance.now();
+      clearRagePress();
+    }, { passive: false });
+    rageBtn.addEventListener('touchcancel', clearRagePress, { passive: false });
+    rageBtn.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' && (performance.now() - lastTouchAt) < 180) return;
+      e.preventDefault();
+      rageBtn.classList.add('pressed');
+      onRageTrigger();
+    }, { passive: false });
+    rageBtn.addEventListener('pointerup', clearRagePress);
+    rageBtn.addEventListener('pointercancel', clearRagePress);
+    rageBtn.addEventListener('lostpointercapture', clearRagePress);
+  })();
   document.getElementById('menuFooterLink').addEventListener('click', (e) => {
     e.preventDefault();
     const url = 'https://bikram-deskninja.itch.io';
@@ -13722,12 +13709,25 @@
     unlocked.forEach(s => {
       const btn = document.getElementById(`btnSkill_${s.id}`);
       if (!btn) return;
-      btn.addEventListener('pointerdown', (e) => {
-        e.preventDefault(); sfx.unlock();
+      let lastTouchAt = 0;
+      const fireSkill = () => {
         btn.classList.add('pressed');
         triggerSuperSkill(s.id);
+        if (!sfx.ctx || sfx.ctx.state !== 'running') sfx.unlock();
+      };
+      btn.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        lastTouchAt = performance.now();
+        fireSkill();
+      }, { passive: false });
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' && (performance.now() - lastTouchAt) < 180) return;
+        e.preventDefault();
+        fireSkill();
       }, { passive: false });
       const clearP = () => btn.classList.remove('pressed');
+      btn.addEventListener('touchend', clearP, { passive: false });
+      btn.addEventListener('touchcancel', clearP, { passive: false });
       btn.addEventListener('pointerup', clearP);
       btn.addEventListener('pointercancel', clearP);
       btn.addEventListener('pointerleave', clearP);
@@ -13740,25 +13740,26 @@
   function updateSuperSkillHud() {
     const bar = document.getElementById('superSkillBar');
     if (!bar) return;
-    const unlockedIds = [...new Set([
-      ...readRunUnlockedSkills(),
-      ...(Array.isArray(save.runUnlockedSkills) ? save.runUnlockedSkills.filter(id => VALID_SKILL_IDS.includes(id)) : [])
-    ])];
-    save.runUnlockedSkills = unlockedIds;
+    // Use in-memory save.runUnlockedSkills (avoid synchronous localStorage.getItem + JSON.parse inside game loop!)
+    const unlockedIds = Array.isArray(save.runUnlockedSkills) ? save.runUnlockedSkills : [];
     const unlockedCount = unlockedIds.length;
     const show = state === 'playing' && unlockedCount > 0;
-    bar.classList.toggle('hidden', !show);
-    if (!show) { bar.style.display = 'none'; return; }
-    bar.style.display = 'flex';
-    bar.style.visibility = 'visible';
-    bar.style.opacity = '1';
-    // Safety self-heal: rebuild if DOM count or exact button IDs ever diverge from runUnlockedSkills
-    const missingAny = bar.children.length !== unlockedCount || unlockedIds.some(id => !document.getElementById(`btnSkill_${id}`));
-    if (missingAny) {
+    if (show !== hudCache.skBarShow) {
+      hudCache.skBarShow = show;
+      bar.classList.toggle('hidden', !show);
+      bar.style.display = show ? 'flex' : 'none';
+      if (show) {
+        bar.style.visibility = 'visible';
+        bar.style.opacity = '1';
+      }
+    }
+    if (!show) return;
+    if (bar.children.length !== unlockedCount) {
       renderSuperSkillButtons();
       return;
     }
     const mult = getCooldownMult();
+    if (!hudCache.skStates) hudCache.skStates = {};
     for (let i = 0; i < SUPER_SKILLS.length; i++) {
       const s = SUPER_SKILLS[i];
       if (!unlockedIds.includes(s.id)) continue;
@@ -13767,16 +13768,18 @@
       const cd = skillCooldowns[s.id] || 0;
       const maxCd = Math.max(0.5, s.cooldown * mult);
       const cooling = cd > 0.01;
+      const secTxt = cooling ? String(Math.ceil(cd)) : '';
+      const degTxt = cooling ? `${Math.min(360, Math.max(0, (cd / maxCd) * 360)).toFixed(0)}deg` : '';
+      const stKey = cooling ? `c:${secTxt}:${degTxt}` : 'r';
+      if (hudCache.skStates[s.id] === stKey) continue;
+      hudCache.skStates[s.id] = stKey;
       btn.classList.toggle('cooling', cooling);
-      btn.style.display = 'flex';
-      btn.style.visibility = 'visible';
       btn.style.opacity = cooling ? '0.72' : '1';
       if (cooling) {
-        const deg = Math.min(360, Math.max(0, (cd / maxCd) * 360)).toFixed(1);
         const ring = btn.querySelector('.sk-cd-ring');
         const num = btn.querySelector('.sk-cd-num');
-        if (ring) ring.style.setProperty('--cd-deg', `${deg}deg`);
-        if (num) num.textContent = `${Math.ceil(cd)}`;
+        if (ring) ring.style.setProperty('--cd-deg', degTxt);
+        if (num) num.textContent = secTxt;
       }
     }
   }
@@ -13906,7 +13909,7 @@
         e.shieldUp = false; e.guardBrokenTimer = 3.5;
         e.stunTimer = Math.max(e.stunTimer || 0, 0.45);
         e.hurtTimer = Math.max(e.hurtTimer || 0, 0.75);
-        applyHitToEnemy(e, dmg, dir * 380, -180, dir, { isHeavy: true, breaksShield: true, sparkColor: '#5cff9e', textColor: '#8dffbe', hitStop: 0.045, noProc: true });
+        applyHitToEnemy(e, dmg, dir * 380, -180, dir, { isHeavy: true, breaksShield: true, sparkColor: '#5cff9e', textColor: '#8dffbe', hitStop: 0, noProc: true });
         hitAny = true;
       }
     }
@@ -14345,14 +14348,6 @@
       drawAdditiveGlow('amber', 0, -e.h * 0.52, e.w * 1.25, e.h * 0.58, 0.46);
     }
     const prevA = ctx.globalAlpha;
-    if (!isHitFlash && e.state !== 'dead') {
-      const rimTile = getTintedTile(frame, p2 ? '#ff5c3a' : getRoomRimColor());
-      if (rimTile) {
-        ctx.globalAlpha = prevA * (p2 ? 0.36 : 0.26);
-        ctx.drawImage(rimTile, -dw * 0.5 - 2.8, dy - 1.6, dw, dh);
-        ctx.globalAlpha = prevA;
-      }
-    }
     if (isHitFlash) {
       // Crisp 1–2 frame pure-white silhouette flash so every boss impact reads unmistakably
       const whiteTile = getTintedTile(frame, '#ffffff');
