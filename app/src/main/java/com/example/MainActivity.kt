@@ -218,10 +218,15 @@ private fun SandsOfFuryGameHost(
   DisposableEffect(lifecycleOwner, webView) {
     val observer = LifecycleEventObserver { _, event ->
       when (event) {
-        Lifecycle.Event.ON_PAUSE -> webView.onPause()
+        Lifecycle.Event.ON_PAUSE -> {
+          webView.evaluateJavascript("if (window.__suspendAllAudio) window.__suspendAllAudio();", null)
+          webView.onPause()
+          rewardedAdManager.onPause()
+        }
         Lifecycle.Event.ON_RESUME -> {
           webView.onResume()
-          rewardedAdManager.loadRewardedAd()
+          webView.evaluateJavascript("if (window.__resumeAllAudio) window.__resumeAllAudio();", null)
+          rewardedAdManager.onResume()
         }
         else -> Unit
       }
@@ -229,6 +234,8 @@ private fun SandsOfFuryGameHost(
     lifecycleOwner.lifecycle.addObserver(observer)
     onDispose {
       lifecycleOwner.lifecycle.removeObserver(observer)
+      webView.evaluateJavascript("if (window.__teardownAllAudio) window.__teardownAllAudio(); else if (window.__suspendAllAudio) window.__suspendAllAudio();", null)
+      webView.onPause()
       webView.stopLoading()
       webView.removeJavascriptInterface("AndroidBridge")
       webView.destroy()

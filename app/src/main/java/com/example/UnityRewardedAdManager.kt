@@ -24,14 +24,20 @@ class UnityRewardedAdManager(
     const val USE_TEST_MODE = false
 
     private const val TAG = "UnityAdsManager"
-    private const val INIT_RETRY_DELAY_MS = 15_000L
-    private const val LOAD_RETRY_DELAY_MS = 20_000L
+    private const val INIT_RETRY_DELAY_MS = 30_000L
+    private const val LOAD_RETRY_DELAY_MS = 30_000L
+    private const val NO_FILL_BASE_DELAY_MS = 60_000L
+    private const val NO_FILL_MAX_DELAY_MS = 300_000L
+    private const val MAX_AUTO_NO_FILL_RETRIES = 2
   }
 
   private val mainHandler = Handler(Looper.getMainLooper())
 
   @Volatile
   private var isDestroyed = false
+
+  @Volatile
+  private var isPaused = false
 
   @Volatile
   private var isInitialized = false
@@ -45,8 +51,14 @@ class UnityRewardedAdManager(
   @Volatile
   private var isShowing = false
 
-  private val retryInitRunnable = Runnable { initialize() }
-  private val retryLoadRunnable = Runnable { loadRewardedAd() }
+  @Volatile
+  private var consecutiveNoFillCount = 0
+
+  @Volatile
+  private var nextLoadAllowedAtMs = 0L
+
+  private val retryInitRunnable = Runnable { if (!isPaused) initialize() }
+  private val retryLoadRunnable = Runnable { if (!isPaused) loadRewardedAd() }
 
   fun initialize() {
     if (isDestroyed || isInitialized || UnityAds.isInitialized) {
@@ -78,21 +90,26 @@ class UnityRewardedAdManager(
             isInitialized = false
             Log.w(TAG, "Unity Ads init failed: $error - $message")
             mainHandler.removeCallbacks(retryInitRunnable)
-            mainHandler.postDelayed(retryInitRunnable, INIT_RETRY_DELAY_MS)
+            if (!isPaused) {
+              mainHandler.postDelayed(retryInitRunnable, INIT_RETRY_DELAY_MS)
+            }
           }
         }
       )
     }.onFailure { err ->
       Log.w(TAG, "Unity Ads init threw exception", err)
-      if (!isDestroyed) {
+      if (!isDestroyed && !isPaused) {
         mainHandler.removeCallbacks(retryInitRunnable)
         mainHandler.postDelayed(retryInitRunnable, INIT_RETRY_DELAY_MS)
       }
     }
   }
 
-  fun loadRewardedAd() {
-    if (isDestroyed || !isInitialized || isLoading || isAdLoaded || isShowing) return
+  fun loadRewardedAd(force: Boolean = false) {
+    if (isDestroyed || isPaused || !isInitialized || isLoading || isAdLoaded || isShowing) return
+    val now = android.os.SystemClock.elapsedRealtime()
+    if (!force && now < nextLoadAllowedAtMs) return
+    if (!force && consecutiveNoFillCount >= MAX_AUTO_NO_FILL_RETRIES) return
     isLoading = true
     mainHandler.removeCallbacks(retryLoadRunnable)
     runCatching {
@@ -103,6 +120,8 @@ class UnityRewardedAdManager(
             if (isDestroyed) return
             isLoading = false
             isAdLoaded = true
+            consecutiveNoFillCount = 0
+            nextLoadAllowedAtMs = 0L
             Log.i(TAG, "Rewarded ad loaded: $placementId")
           }
 
@@ -114,13 +133,38 @@ class UnityRewardedAdManager(
             if (isDestroyed) return
             isLoading = false
             isAdLoaded = false
-            Log.w(TAG, "Rewarded ad failed to load ($placementId): $error - $message")
             val isPlacementMissing = error == UnityAds.UnityAdsLoadError.INVALID_ARGUMENT ||
               message.contains("PLACEMENT_NOT_FOUND", ignoreCase = true) ||
               message.contains("Placement not found", ignoreCase = true)
-            if (!isPlacementMissing) {
+            val isNoFill = error == UnityAds.UnityAdsLoadError.NO_FILL ||
+              message.contains("NO_FILL", ignoreCase = true) ||
+              message.contains("No ad fill", ignoreCase = true)
+
+            if (isPlacementMissing) {
+              Log.w(TAG, "Rewarded ad placement unavailable ($placementId): $error - $message")
+              return
+            }
+
+            if (isNoFill) {
+              consecutiveNoFillCount++
+              val delayMs = (NO_FILL_BASE_DELAY_MS shl (consecutiveNoFillCount - 1).coerceAtMost(3))
+                .coerceAtMost(NO_FILL_MAX_DELAY_MS)
+              nextLoadAllowedAtMs = android.os.SystemClock.elapsedRealtime() + delayMs
+              Log.w(
+                TAG,
+                "Rewarded ad no fill ($placementId, attempt $consecutiveNoFillCount/$MAX_AUTO_NO_FILL_RETRIES): next auto retry paused (${delayMs / 1000}s)"
+              )
               mainHandler.removeCallbacks(retryLoadRunnable)
-              mainHandler.postDelayed(retryLoadRunnable, LOAD_RETRY_DELAY_MS)
+              if (!isPaused && consecutiveNoFillCount < MAX_AUTO_NO_FILL_RETRIES) {
+                mainHandler.postDelayed(retryLoadRunnable, delayMs)
+              }
+            } else {
+              nextLoadAllowedAtMs = android.os.SystemClock.elapsedRealtime() + LOAD_RETRY_DELAY_MS
+              Log.w(TAG, "Rewarded ad failed to load ($placementId): $error - $message")
+              mainHandler.removeCallbacks(retryLoadRunnable)
+              if (!isPaused) {
+                mainHandler.postDelayed(retryLoadRunnable, LOAD_RETRY_DELAY_MS)
+              }
             }
           }
         }
@@ -128,11 +172,25 @@ class UnityRewardedAdManager(
     }.onFailure { err ->
       isLoading = false
       isAdLoaded = false
+      nextLoadAllowedAtMs = android.os.SystemClock.elapsedRealtime() + LOAD_RETRY_DELAY_MS
       Log.w(TAG, "Unity Ads load threw exception", err)
-      if (!isDestroyed) {
+      if (!isDestroyed && !isPaused) {
         mainHandler.removeCallbacks(retryLoadRunnable)
         mainHandler.postDelayed(retryLoadRunnable, LOAD_RETRY_DELAY_MS)
       }
+    }
+  }
+
+  fun onPause() {
+    isPaused = true
+    mainHandler.removeCallbacks(retryInitRunnable)
+    mainHandler.removeCallbacks(retryLoadRunnable)
+  }
+
+  fun onResume() {
+    isPaused = false
+    if (!isDestroyed && isInitialized && !isAdLoaded) {
+      loadRewardedAd(force = false)
     }
   }
 
@@ -149,7 +207,15 @@ class UnityRewardedAdManager(
     activity.runOnUiThread {
       if (isDestroyed || !isReady()) {
         if (!isDestroyed) {
-          if (!isInitialized) initialize() else loadRewardedAd()
+          if (!isInitialized) initialize()
+          else {
+            // Allow one on-demand reload when the player taps a Watch Ad button once cooldown elapsed.
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (now >= nextLoadAllowedAtMs) {
+              consecutiveNoFillCount = 0
+              loadRewardedAd(force = true)
+            }
+          }
         }
         finishOnce(false)
         return@runOnUiThread
